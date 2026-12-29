@@ -1,0 +1,27 @@
+{
+ "key": "towel",
+ "brand": "그냥 잘 늙어가자꾸나",
+ "title": "수건, 언제 버릴까",
+ "pictures": [
+  "/workspace/longform/shorts/assets/new/towel/towel-2608073_1280.jpg",
+  "/workspace/longform/shorts/assets/new/towel/towels-2822910_1280.jpg",
+  "/workspace/longform/shorts/assets/new/towel/bathroom-615492_1280.jpg",
+  "vid:11-03-137603-767056172-.mp4",
+  "/workspace/longform/shorts/assets/new/towel/washing-machine-9262103_1280.jpg",
+  "vid:12-30-30704-383980332-.mp4",
+  "/workspace/longform/shorts/assets/new/towel/towel-4598135_1280.jpg",
+  "/workspace/longform/shorts/assets/new/towel/towels-4537954_1280.jpg",
+  "/workspace/longform/shorts/assets/new/towel/towel-1838210_1280.jpg",
+  "/workspace/longform/shorts/assets/new/towel/laundry-5937507_1280.jpg",
+  "/workspace/longform/shorts/assets/new/towel/clothesline-2639286_1280.jpg",
+  "vid:pan_towels-4537954.mp4"
+ ],
+ "broll": [
+  "vid:11-03-137603-767056172-.mp4",
+  "vid:12-30-30704-383980332-.mp4",
+  "vid:pan_towels-4537954.mp4"
+ ],
+ "broll_cuts": 3,
+ "pictures_unique": 12,
+ "duration": 36.833
+}

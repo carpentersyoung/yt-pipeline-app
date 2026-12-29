@@ -1,0 +1,409 @@
+/* 화면 로직. 데이터는 window.APP_CONFIG / window.APP_EPISODES 에서만 온다. */
+(function () {
+  "use strict";
+  var CFG = window.APP_CONFIG || {};
+  var RULES = CFG.rules || {};
+  var STAGES = CFG.stages || [];
+  var ROLES = (CFG.roles || {}).roles || {};
+  var TABLE = CFG.rulesTable || [];
+  var EPS = window.APP_EPISODES || [];
+
+  function el(tag, cls, txt) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (txt != null) e.textContent = txt;
+    return e;
+  }
+
+  /* ---------- 탭 ---------- */
+  function activate(id) {
+    document.querySelectorAll(".tab").forEach(function (x) {
+      x.setAttribute("aria-selected", String(x.dataset.tab === id));
+    });
+    document.querySelectorAll("section").forEach(function (s) {
+      s.classList.toggle("on", s.id === id);
+    });
+  }
+  document.querySelectorAll(".tab").forEach(function (t) {
+    t.addEventListener("click", function () {
+      activate(t.dataset.tab);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+  if (location.hash) {
+    var h = location.hash.slice(1);
+    if (document.getElementById(h)) activate(h);
+  }
+
+  /* ---------- 머리말 ---------- */
+  document.getElementById("ver").textContent = RULES.version || "-";
+  var stageCount = STAGES.length;
+  document.getElementById("subline").textContent =
+    "단계 " + stageCount + "개 · 채널 " + Object.keys((CFG.roles || {}).channels || {}).length +
+    "개 · 규칙 v" + (RULES.version || "-") + " · 음량 " + (RULES.audio ? RULES.audio.lufs + "±" + RULES.audio.lufs_tol : "-") +
+    " LUFS · 끝여운 " + (RULES.audio ? RULES.audio.tail_silence_s : "-") + "초";
+
+  /* ---------- 공정 보드 ---------- */
+  var sl = document.getElementById("stageList");
+  STAGES.forEach(function (s) {
+    var card = el("div", "card");
+    var row = el("div", "row");
+    row.appendChild(el("div", "num", String(s.n)));
+    var g = el("div", "grow");
+    g.appendChild(el("p", "stitle", s.name));
+    g.appendChild(el("p", "sname", s.id));
+    var bd = el("div", "badges");
+    var owner = (ROLES[s.id] && ROLES[s.id].owner) || "미지정";
+    bd.appendChild(el("span", "b", "담당 " + owner));
+    if (ROLES[s.id] && ROLES[s.id].label) bd.appendChild(el("span", "b", ROLES[s.id].label));
+    g.appendChild(bd);
+    var det = el("details");
+    det.appendChild(el("summary", null, "입력·출력·통과 조건 보기"));
+    var kv = el("div", "kv");
+    [["입력", s.input], ["출력", s.output], ["자동 통과", s.gate], ["실패하면", s.fail], ["사람이 할 일", s.human]].forEach(function (pair) {
+      var d = el("div");
+      d.appendChild(el("b", null, pair[0]));
+      d.appendChild(el("span", null, pair[1]));
+      kv.appendChild(d);
+    });
+    det.appendChild(kv);
+    g.appendChild(det);
+    row.appendChild(g);
+    card.appendChild(row);
+    sl.appendChild(card);
+  });
+
+  /* ---------- 컷 보기 ---------- */
+  var chips = document.getElementById("epChips");
+  var grid = document.getElementById("cutGrid");
+  var gateBox = document.getElementById("gateBox");
+  var curEp = EPS[0];
+
+  EPS.forEach(function (e) {
+    var b = el("button", "chip", e.brand + " · " + (e.duration ? Number(e.duration).toFixed(1) : "?") + "초");
+    b.setAttribute("aria-pressed", String(e === curEp));
+    b.addEventListener("click", function () {
+      curEp = e;
+      renderChips();
+      renderCuts();
+    });
+    chips.appendChild(b);
+  });
+  function renderChips() {
+    Array.prototype.forEach.call(chips.children, function (b, i) {
+      b.setAttribute("aria-pressed", String(EPS[i] === curEp));
+    });
+  }
+  function renderCuts() {
+    grid.innerHTML = "";
+    (curEp.cuts || []).forEach(function (c) {
+      var b = el("button", "cut");
+      var f = el("div", "frame");
+      f.appendChild(el("span", null, String(c.n)));
+      if (c.kind === "broll") f.appendChild(el("div", "vid", "영상"));
+      b.appendChild(f);
+      b.appendChild(el("p", "fname", c.asset));
+      b.addEventListener("click", function () {
+        gateBox.innerHTML = "";
+        var box = el("div", "card");
+        box.appendChild(el("h2", null, curEp.brand + " " + c.n + "번 컷"));
+        var kv = el("div", "kv");
+        [["자산", c.asset], ["종류", c.kind === "broll" ? "짧은 영상(B-roll)" : "실사진"],
+         ["편 상태", curEp.status], ["길이", (curEp.duration ? Number(curEp.duration).toFixed(1) : "?") + "초"],
+         ["게이트 음량", curEp.gate.lufs + " LUFS / TP " + curEp.gate.tp],
+         ["끝여운", curEp.gate.tail_silence + "초"], ["암전", (curEp.gate.dark_ratio * 100).toFixed(1) + "%"],
+         ["자막 행", curEp.gate.caption_rows + "개"], ["합쇼체", curEp.gate.formal_lines + "건"]
+        ].forEach(function (p) {
+          var d = el("div");
+          d.appendChild(el("b", null, p[0]));
+          d.appendChild(el("span", null, String(p[1])));
+          kv.appendChild(d);
+        });
+        box.appendChild(kv);
+        var note = el("div", "note", "사진 자리는 이 화면에 넣지 않았습니다. 실제 프레임은 team_inbox의 mp4에서 뽑아 '기준 프레임 비교' 칸에 넣으면 슬롯 좌표로 확인할 수 있습니다.");
+        note.style.marginTop = "10px";
+        box.appendChild(note);
+        gateBox.appendChild(box);
+      });
+      grid.appendChild(b);
+    });
+  }
+  renderCuts();
+
+  /* ---------- 규칙표 ---------- */
+  var rc = document.getElementById("ruleChips");
+  var tbody = document.querySelector("#ruleTable tbody");
+  var LABEL = { code: ["코드", "code"], eye: ["눈", "eye"], doc: ["문서", "warn"], old: ["폐기", "bad"] };
+  var FILTERS = [["all", "전체"], ["code", "코드"], ["eye", "눈"], ["doc", "문서"], ["old", "폐기"]];
+  var curF = "all";
+  FILTERS.forEach(function (f) {
+    var b = el("button", "chip", f[1]);
+    b.setAttribute("aria-pressed", String(f[0] === curF));
+    b.addEventListener("click", function () {
+      curF = f[0];
+      Array.prototype.forEach.call(rc.children, function (x, i) {
+        x.setAttribute("aria-pressed", String(FILTERS[i][0] === curF));
+      });
+      renderRules();
+    });
+    rc.appendChild(b);
+  });
+  function renderRules() {
+    tbody.innerHTML = "";
+    TABLE.filter(function (r) { return curF === "all" || r.state === curF; }).forEach(function (r) {
+      var tr = el("tr");
+      var td1 = el("td");
+      td1.appendChild(el("b", null, r.item));
+      tr.appendChild(td1);
+      tr.appendChild(el("td", null, r.std));
+      tr.appendChild(el("td", "mono", r.src));
+      var td4 = el("td");
+      var lb = LABEL[r.state] || ["?", ""];
+      td4.appendChild(el("span", "b " + lb[1], lb[0]));
+      tr.appendChild(td4);
+      tbody.appendChild(tr);
+    });
+  }
+  renderRules();
+
+  /* ---------- 기준 프레임 비교 ---------- */
+  var tpl = "card";
+  var slotsSpec = function () {
+    return tpl === "card" ? (RULES.card ? RULES.card.slots : {}) : (RULES.photo_template ? RULES.photo_template.slots : {});
+  };
+  function drawSlots(container) {
+    container.innerHTML = "";
+    var slots = slotsSpec();
+    Object.keys(slots).forEach(function (name) {
+      var s = slots[name];
+      var d = el("div", "slot");
+      d.style.left = (s.x[0] * 100) + "%";
+      d.style.width = ((s.x[1] - s.x[0]) * 100) + "%";
+      d.style.top = (s.y[0] * 100) + "%";
+      d.style.height = ((s.y[1] - s.y[0]) * 100) + "%";
+      var em = el("em", null, name);
+      d.appendChild(em);
+      container.appendChild(d);
+    });
+  }
+  drawSlots(document.getElementById("refSlots"));
+
+  document.querySelectorAll("#tplChips .chip").forEach(function (b) {
+    b.addEventListener("click", function () {
+      tpl = b.dataset.tpl;
+      document.querySelectorAll("#tplChips .chip").forEach(function (x) {
+        x.setAttribute("aria-pressed", String(x === b));
+      });
+      drawSlots(document.getElementById("refSlots"));
+      drawSlots(document.getElementById("cmpSlots"));
+      if (cmpImage) measure();
+    });
+  });
+
+  var cmpImage = null;
+  var fileIn = document.getElementById("fileIn");
+  var cmpImg = document.getElementById("cmpImg");
+  var cmpEmpty = document.getElementById("cmpEmpty");
+  function loadFrame(url) {
+    var img = new Image();
+    img.onload = function () {
+      cmpImage = img;
+      cmpImg.src = url;
+      cmpEmpty.style.display = "none";
+      drawSlots(document.getElementById("cmpSlots"));
+      measure();
+    };
+    img.src = url;
+  }
+  fileIn.addEventListener("change", function () {
+    var f = fileIn.files && fileIn.files[0];
+    if (!f) return;
+    loadFrame(URL.createObjectURL(f));
+  });
+  // 링크로 프레임을 바로 열 수 있게 (예: app/index.html?frame=../tests/frames/good_card.png#compare)
+  var qFrame = new URLSearchParams(location.search).get("frame");
+  if (qFrame) loadFrame(qFrame);
+
+  function metrics(data, W, H, slot, bg, tol) {
+    var x0 = Math.round(slot.x[0] * W), x1 = Math.round(slot.x[1] * W);
+    var y0 = Math.round(slot.y[0] * H), y1 = Math.round(slot.y[1] * H);
+    var navy = 0, fill = 0, ink = 0, white = 0, n = 0;
+    var lum = [];
+    for (var y = y0; y < y1; y++) {
+      for (var x = x0; x < x1; x++) {
+        var i = (y * W + x) * 4;
+        var r = data[i], g = data[i + 1], b = data[i + 2];
+        var d = Math.abs(r - bg[0]) + Math.abs(g - bg[1]) + Math.abs(b - bg[2]);
+        var L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        n++;
+        lum.push(L);
+        if (d <= tol * 3) { navy++; }
+        else { fill++; if (L > 60) ink++; }
+        if (Math.min(r, g, b) > 200) white++;
+      }
+    }
+    var mean = lum.reduce(function (a, b) { return a + b; }, 0) / Math.max(1, lum.length);
+    var vr = lum.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / Math.max(1, lum.length);
+    return { n: n, navy: navy / n, fill: fill / n, ink: ink / n, white: white / n, stddev: Math.sqrt(vr) };
+  }
+
+  function measure() {
+    var out = document.getElementById("cmpResult");
+    out.innerHTML = "";
+    try {
+      measureInner(out);
+    } catch (err) {
+      var box = el("div", "card");
+      box.appendChild(el("h2", null, "슬롯 측정을 못 했습니다"));
+      box.appendChild(el("p", "warnline", String(err && err.name) + ": 브라우저가 이 파일의 픽셀 읽기를 막았습니다."));
+      box.appendChild(el("div", "note", "file:// 로 열면 캔버스가 막힙니다. 폴더에서 python3 -m http.server 8000 을 실행하고 http://localhost:8000/app/ 로 열어 주세요. GitHub Pages에 올리면 그냥 됩니다."));
+      out.appendChild(box);
+    }
+  }
+
+  function measureInner(out) {
+    var img = cmpImage;
+    if (!img) return;
+    var W = RULES.targets && RULES.targets.shorts ? RULES.targets.shorts.width : 1080;
+    var H = RULES.targets && RULES.targets.shorts ? RULES.targets.shorts.height : 1920;
+    var cv = document.createElement("canvas");
+    cv.width = W; cv.height = H;
+    var ctx = cv.getContext("2d");
+    ctx.drawImage(img, 0, 0, W, H);
+    var data = ctx.getImageData(0, 0, W, H).data;
+    var bg = (RULES.card && RULES.card.background_rgb) || [9, 19, 31];
+    var tol = (RULES.card && RULES.card.background_tol) || 26;
+    var th = tpl === "card" ? RULES.card.thresholds : RULES.photo_template.thresholds;
+    var slots = slotsSpec();
+    var box = el("div", "card");
+    box.appendChild(el("h2", null, "슬롯 측정 (참고용)"));
+    var tbl = el("table");
+    var thead = el("thead");
+    var hr = el("tr");
+    ["슬롯", "요구", "측정", "판정"].forEach(function (t) { hr.appendChild(el("th", null, t)); });
+    thead.appendChild(hr);
+    tbl.appendChild(thead);
+    var tb = el("tbody");
+    var fail = 0;
+    Object.keys(slots).forEach(function (name) {
+      var s = slots[name];
+      var m = metrics(data, W, H, s, bg, tol);
+      var req = s.require;
+      var ok, detail;
+      if (tpl === "card") {
+        if (req === "navy_band") { ok = m.navy >= th.navy_band_min_ratio; detail = "navy " + m.navy.toFixed(2); }
+        else if (req === "content") { ok = m.fill >= th.content_min_ratio && m.stddev >= th.content_min_stddev; detail = "fill " + m.fill.toFixed(2) + " / stddev " + m.stddev.toFixed(1); }
+        else if (req === "fill") { ok = m.fill >= th.fill_min_ratio; detail = "fill " + m.fill.toFixed(2); }
+        else { ok = m.ink >= th.ink_min_ratio; detail = "ink " + m.ink.toFixed(3); }
+      } else {
+        var need = name === "title_bar" ? th.title_white_min : th.subtitle_white_min;
+        ok = m.white >= need;
+        detail = "white " + m.white.toFixed(4);
+        if (name === "subtitle" && !ok && !(RULES.photo_template.subtitle_required)) { detail += " (자막 없는 컷으로 봄)"; ok = true; }
+      }
+      if (!ok) fail++;
+      var tr = el("tr");
+      tr.appendChild(el("td", null, name));
+      tr.appendChild(el("td", null, req));
+      tr.appendChild(el("td", "mono", detail));
+      var td = el("td");
+      td.appendChild(el("span", "b " + (ok ? "ok" : "bad"), ok ? "통과" : "어긋남"));
+      tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+    tbl.appendChild(tb);
+    var tw = el("div", "tablewrap");
+    tw.appendChild(tbl);
+    box.appendChild(tw);
+    var note = el("div", "note", "이 표는 브라우저에서 같은 좌표로 다시 잰 값입니다. 막는 판정은 tools/check_card_layout.py 가 하고, 이 화면은 눈으로 확인하는 보조입니다.");
+    note.style.marginTop = "10px";
+    box.appendChild(note);
+    if (fail) {
+      var w = el("p", "warnline", "어긋난 슬롯 " + fail + "개. 게이트를 돌려 확정하세요.");
+      box.appendChild(w);
+    }
+    out.appendChild(box);
+  }
+
+  /* ---------- 승인·반려 ---------- */
+  var epSel = document.getElementById("epSel");
+  EPS.forEach(function (e) {
+    var o = document.createElement("option");
+    o.value = e.key;
+    o.textContent = e.brand + " · " + (e.duration ? Number(e.duration).toFixed(1) : "?") + "초";
+    epSel.appendChild(o);
+  });
+  var out = document.getElementById("out");
+  var apprNote = document.getElementById("apprNote");
+
+  function makeRecord(action) {
+    var ep = EPS.filter(function (e) { return e.key === epSel.value; })[0];
+    var n = document.getElementById("cutNo").value.trim();
+    var memo = document.getElementById("memo").value.trim();
+    if (!n) { apprNote.textContent = "컷 번호를 먼저 넣어 주세요."; return; }
+    if (action === "반려" && !memo) { apprNote.textContent = "반려할 때는 메모가 있어야 합니다."; return; }
+    var rec = {
+      episode: ep ? ep.brand : "",
+      episode_key: epSel.value || "",
+      cut: Number(n),
+      action: action,
+      memo: memo,
+      actor: (ROLES.owner_approval && ROLES.owner_approval.owner) || "대표님",
+      at: new Date().toISOString().slice(0, 16).replace("T", " ")
+    };
+    out.value = JSON.stringify(rec, null, 1);
+    apprNote.textContent = "만들었습니다. 파일 이름은 " + recFileName(rec) + " 입니다. team_inbox에 이 이름으로 올리면 그게 원본이 됩니다. 이 화면은 저장하지 않습니다.";
+  }
+  // 승인 기록 파일 이름 규칙: approval_<편키>_<컷번호>_<승인|반려>_<YYYYMMDD-HHMM>.json
+  function recFileName(rec) {
+    var at = String(rec.at || "");
+    var stamp = at.slice(0, 10).replace(/-/g, "") + "-" + at.slice(11, 16).replace(":", "");
+    return "approval_" + (rec.episode_key || "episode") + "_" + rec.cut + "_" + rec.action + "_" + stamp + ".json";
+  }
+  var APPR = window.APP_APPROVALS || [];
+  (function renderApprovals() {
+    var tb = document.querySelector("#apprTable tbody");
+    if (!APPR.length) {
+      var tr = el("tr");
+      var td = el("td", null, "아직 가져온 기록이 없습니다.");
+      td.colSpan = 6;
+      td.style.color = "var(--muted)";
+      tr.appendChild(td);
+      tb.appendChild(tr);
+      return;
+    }
+    APPR.slice().reverse().forEach(function (r) {
+      var tr = el("tr");
+      [r.episode, r.cut, r.action, r.memo || "", r.actor, r.at].forEach(function (v, i) {
+        var td = el("td", i === 5 ? "mono" : null, String(v));
+        if (i === 2) {
+          td.innerHTML = "";
+          td.appendChild(el("span", "b " + (r.action === "승인" ? "ok" : "bad"), r.action));
+        }
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  })();
+
+  document.getElementById("btnOk").addEventListener("click", function () { makeRecord("승인"); });
+  document.getElementById("btnNo").addEventListener("click", function () { makeRecord("반려"); });
+  document.getElementById("btnCopy").addEventListener("click", function () {
+    if (!out.value) return;
+    navigator.clipboard.writeText(out.value).then(function () {
+      apprNote.textContent = "복사했습니다. team_inbox 파일에 붙여 넣으세요.";
+    }, function () {
+      out.select();
+      apprNote.textContent = "복사 권한이 없어 글자를 선택해 두었습니다. 직접 복사해 주세요.";
+    });
+  });
+  document.getElementById("btnDl").addEventListener("click", function () {
+    if (!out.value) return;
+    var blob = new Blob([out.value], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = recFileName(JSON.parse(out.value));
+    a.click();
+    apprNote.textContent = "파일로 내려받았습니다. team_inbox에 올리면 원본이 됩니다.";
+  });
+})();

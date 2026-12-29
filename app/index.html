@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유튜브 제작 파이프라인</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>유튜브 제작 파이프라인</h1>
+    <p class="sub" id="subline">설정을 불러오는 중입니다.</p>
+  </header>
+
+  <nav><div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="board" aria-selected="true">① 공정 보드</button>
+    <button class="tab" role="tab" data-tab="cuts" aria-selected="false">② 컷 보기</button>
+    <button class="tab" role="tab" data-tab="compare" aria-selected="false">③ 기준 프레임 비교</button>
+    <button class="tab" role="tab" data-tab="rules" aria-selected="false">④ 규칙표</button>
+    <button class="tab" role="tab" data-tab="approve" aria-selected="false">⑤ 승인·반려</button>
+  </div></nav>
+
+  <section id="board" class="on">
+    <h2>한 편이 나가기까지 10단계</h2>
+    <p class="lead">담당 이름은 <code>config/role_assignments.json</code>, 단계 내용은 <code>config/stages.json</code> 에서 읽습니다. 카드를 누르면 입력·출력·통과 조건이 열립니다.</p>
+    <div id="stageList"></div>
+  </section>
+
+  <section id="cuts">
+    <h2>컷 보기</h2>
+    <p class="lead">실제로 만든 편의 렌더 기록입니다. 사진 파일 이름과 컷 수는 <code>data/episodes/render_*.json</code> 그대로입니다.</p>
+    <div class="chips" id="epChips"></div>
+    <div class="grid" id="cutGrid"></div>
+    <div id="gateBox"></div>
+  </section>
+
+  <section id="compare">
+    <h2>기준 프레임 좌우 비교</h2>
+    <p class="lead">왼쪽은 기준 프레임(그냥 잘 늙어가자꾸나 '물건을 못 버리는 진짜 이유' 카드), 오른쪽은 확인할 프레임입니다. 네이비 3단 카드의 고정 슬롯 좌표는 <code>config/rules.json</code> 의 <code>card.slots</code> 를 그대로 씁니다. 오른쪽 칸에 프레임을 넣으면 슬롯별 측정값이 나옵니다. 여기 숫자는 참고용이고, 막는 판정은 <code>tools/check_card_layout.py</code> 가 합니다.</p>
+    <div class="cmp">
+      <figure class="pane">
+        <figcaption>기준 프레임</figcaption>
+        <div class="frame" id="refFrame"><img id="refImg" alt="기준 프레임" src="../reference/reference-card.png"><div class="slots" id="refSlots"></div></div>
+      </figure>
+      <figure class="pane">
+        <figcaption>확인할 프레임 <label class="pick">파일 넣기<input type="file" id="fileIn" accept="image/*"></label></figcaption>
+        <div class="frame" id="cmpFrame"><img id="cmpImg" alt="확인할 프레임"><div class="slots" id="cmpSlots"></div><div class="empty" id="cmpEmpty">프레임을 넣어 주세요</div></div>
+      </figure>
+    </div>
+    <div class="chips" id="tplChips">
+      <button class="chip" data-tpl="card" aria-pressed="true">네이비 카드 컷</button>
+      <button class="chip" data-tpl="photo" aria-pressed="false">전면 사진 컷</button>
+    </div>
+    <div id="cmpResult"></div>
+    <pre class="cmd">python3 tools/check_card_layout.py --frame tests/frames/good_card.png --template card</pre>
+  </section>
+
+  <section id="rules">
+    <h2>규칙표</h2>
+    <p class="lead">확정 숫자와 지금 상태입니다. <span class="b code">코드</span>는 스크립트가 막는 것, <span class="b eye">눈</span>은 사람이 보는 것, <span class="b warn">문서</span>는 문서에만 있는 것, <span class="b bad">폐기</span>는 옛 값입니다.</p>
+    <div class="chips" id="ruleChips"></div>
+    <div class="tablewrap"><table id="ruleTable"><thead><tr><th>항목</th><th>기준</th><th>근거</th><th>상태</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="approve">
+    <h2>승인·반려</h2>
+    <p class="lead">승인 원본은 <code>team_inbox</code> 한 곳입니다. 이 화면은 기록을 만들지 않고, 붙여 넣을 한 덩이만 만들어 줍니다. 승인 범위: 쇼츠·롱폼 모두 대표님 사전 승인, 티스토리는 QA 통과 후 자동 공개.</p>
+    <div class="card">
+      <div class="field"><label for="epSel">편</label><select id="epSel"></select></div>
+      <div class="field"><label for="cutNo">컷 번호</label><input id="cutNo" type="text" inputmode="numeric" placeholder="예: 2"></div>
+      <div class="field"><label for="memo">메모 (반려할 때는 꼭)</label><textarea id="memo" placeholder="예: 자막이 3줄로 접힘. 두 문장으로 나눠 주세요."></textarea></div>
+      <div class="btns">
+        <button class="btn ok" id="btnOk">승인 기록 만들기</button>
+        <button class="btn no" id="btnNo">반려 기록 만들기</button>
+      </div>
+      <div class="field"><label for="out">team_inbox에 저장할 내용</label><textarea id="out" rows="6" readonly placeholder="위에서 만들면 여기에 나옵니다."></textarea></div>
+      <div class="btns"><button class="btn ghost" id="btnCopy">복사</button><button class="btn ghost" id="btnDl">파일로 내려받기</button></div>
+      <div class="note" id="apprNote">아직 아무것도 만들지 않았습니다.</div>
+    </div>
+    <h2 style="margin-top:18px">team_inbox에서 가져온 기록</h2>
+    <p class="lead">승인 원본은 team_inbox입니다. 아래는 <code>tools/import_approvals.py</code> 로 모은 사본입니다.</p>
+    <div class="tablewrap"><table id="apprTable"><thead><tr><th>편</th><th>컷</th><th>판정</th><th>메모</th><th>기록자</th><th>시각</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <footer>
+    설정 <code>config/rules.json</code> v<span id="ver">-</span> · 이 화면은 표시 전용이며 어떤 기록도 저장하지 않습니다.
+  </footer>
+</div>
+<script src="data/config.js"></script>
+<script src="data/episodes.js"></script>
+<script src="data/approvals.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+ "key": "cartax",
+ "brand": "돈이 닿는 곳",
+ "title": "연납하면 얼마 아낄까",
+ "pictures": [
+  "vid:pan_cars-6381364.mp4",
+  "/workspace/longform/shorts/assets/new/cartax/park-4375072_1280.jpg",
+  "vid:01-18-253308-.mp4",
+  "/workspace/longform/shorts/assets/new/cartax/traffic-7859033_b_1280.jpg",
+  "/workspace/longform/shorts/assets/new/cartax/clock-7703664_1280.jpg",
+  "/workspace/longform/shorts/assets/new/cartax/computer-1185626_1280.jpg",
+  "/workspace/longform/shorts/assets/new/cartax/isetta-7210039_1280.jpg",
+  "/workspace/longform/shorts/assets/new/cartax/parking-825371_1280.jpg",
+  "/workspace/longform/shorts/assets/new/cartax/blank-792125_1280.jpg",
+  "/workspace/longform/shorts/assets/new/cartax/automotive-1866521_1280.jpg",
+  "/workspace/longform/shorts/assets/new/cartax/road-5707070_1280.jpg",
+  "/workspace/longform/shorts/assets/new/cartax/pencil-1891732_1280.jpg",
+  "/workspace/longform/shorts/assets/new/cartax/fuel-6999637_1280.jpg"
+ ],
+ "broll": [
+  "vid:pan_cars-6381364.mp4",
+  "vid:01-18-253308-.mp4"
+ ],
+ "broll_cuts": 2,
+ "pictures_unique": 13,
+ "duration": 39.633
+}

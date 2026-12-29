@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "note": "단계별 담당 이름만 담는다. 코드와 화면은 이름을 읽기만 하고, 이름이 바뀌면 이 파일만 고친다.",
+  "roles": {
+    "topic_script":  { "owner": "인스팅트", "label": "제작 공장" },
+    "visual_assets": { "owner": "인스팅트", "label": "제작 공장" },
+    "tts_synth":     { "owner": "몽실이",   "label": "음성 합성 (Supertonic 3 M2 로컬)" },
+    "video_render":  { "owner": "인스팅트", "label": "조립" },
+    "auto_gate":     { "owner": "스크립트", "label": "자동 게이트 (사람 아님)" },
+    "qa_round1":     { "owner": "몽실이",   "label": "1차 교차검수" },
+    "fix_round2":    { "owner": "인스팅트", "label": "2차 수정 + 재검수" },
+    "final_qa":      { "owner": "어이피클", "label": "최종 검수" },
+    "owner_approval":{ "owner": "대표님",   "label": "승인" },
+    "publish":       { "owner": "어이피클", "label": "배급" }
+  },
+  "channels": {
+    "justagewell":          { "name": "그냥 잘 늙어가자꾸나", "atempo": 1.0 },
+    "돈이닿는곳":            { "name": "돈이 닿는 곳",        "atempo": 1.1 },
+    "세상돌아가는꼴tv":      { "name": "세상 돌아가는 꼴",    "atempo": 1.1 },
+    "조선야사실록":          { "name": "조선야사실록",        "atempo": 1.1 },
+    "따라하며배우는AI":      { "name": "따라하며 배우는 AI",  "atempo": 1.1 }
+  }
+}

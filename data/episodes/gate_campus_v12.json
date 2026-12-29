@@ -1,0 +1,65 @@
+{
+ "file": "campus_final.mp4",
+ "errors": [],
+ "checks": {
+  "format": {
+   "w": 1080,
+   "h": 1920,
+   "fps": 30.0,
+   "duration": 34.7
+  },
+  "loudness": {
+   "lufs": -14.32,
+   "tp": -1.37,
+   "lra": 1.9
+  },
+  "tail": {
+   "duration": 34.7,
+   "last_speech_end": 33.84,
+   "tail_silence": 0.86,
+   "tail_rms_db": null
+  },
+  "dark": {
+   "ratio": 0.0,
+   "frames_sampled": 47
+  },
+  "captions": {
+   "rows": 9,
+   "last_end": 33.84
+  },
+  "sync": {
+   "rows": 9,
+   "rows_over_silence": []
+  },
+  "pauses": {
+   "gaps": [
+    3.167,
+    5.506,
+    1.79,
+    1.58,
+    2.543,
+    4.842,
+    1.283,
+    3.473,
+    4.592
+   ],
+   "min": 1.283,
+   "max": 5.506
+  },
+  "register": {
+   "formal_lines": []
+  },
+  "title_bar": {
+   "bright_px": 4767
+  },
+  "brand": {
+   "expected": "세상 돌아가는 꼴",
+   "rendered": "세상 돌아가는 꼴"
+  },
+  "pictures": {
+   "cuts": 9,
+   "unique": 9
+  }
+ },
+ "status": "PASS"
+}

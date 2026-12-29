@@ -1,0 +1,23 @@
+{
+ "key": "campus",
+ "brand": "세상 돌아가는 꼴",
+ "title": "총회가 열린 이유",
+ "pictures": [
+  "/workspace/longform/shorts/assets/new/campus/students-1807505_1280.jpg",
+  "/workspace/longform/shorts/assets/new/campus/lecture-3986809_1280.jpg",
+  "vid:pan_crystal710.mp4",
+  "/workspace/longform/shorts/assets/new/campus/library-1400313_1280.jpg",
+  "vid:04-15-159029-818026300-.mp4",
+  "/workspace/longform/shorts/assets/new/campus/auditorium-572776_1280.jpg",
+  "/workspace/longform/shorts/assets/new/campus/friend-2727307_1280.jpg",
+  "/workspace/longform/shorts/assets/new/campus/people-2557396_1280.jpg",
+  "/workspace/longform/shorts/assets/new/campus/academic-1822679_1280.jpg"
+ ],
+ "broll": [
+  "vid:pan_crystal710.mp4",
+  "vid:04-15-159029-818026300-.mp4"
+ ],
+ "broll_cuts": 2,
+ "pictures_unique": 9,
+ "duration": 34.7
+}

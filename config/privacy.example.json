@@ -1,0 +1,7 @@
+{
+  "note": "이 파일은 공개 저장소에 올리는 빈 예시입니다. 실제 차단 목록은 config/privacy.private.json 에 두고, 그 파일은 .gitignore 로 제외합니다. 이름(name)은 로그에 찍히고 실제 값(pattern)은 찍히지 않습니다.",
+  "patterns": [
+    { "name": "예시_실명", "pattern": "홍길동" },
+    { "name": "예시_전화", "pattern": "010-?0000-?0000" }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+ "file": "cartax_final.mp4",
+ "errors": [],
+ "checks": {
+  "format": {
+   "w": 1080,
+   "h": 1920,
+   "fps": 30.0,
+   "duration": 39.633008
+  },
+  "loudness": {
+   "lufs": -14.43,
+   "tp": -1.39,
+   "lra": 2.3
+  },
+  "tail": {
+   "duration": 39.633008,
+   "last_speech_end": 38.777,
+   "tail_silence": 0.856,
+   "tail_rms_db": null
+  },
+  "dark": {
+   "ratio": 0.0,
+   "frames_sampled": 45
+  },
+  "captions": {
+   "rows": 13,
+   "last_end": 38.777
+  },
+  "sync": {
+   "rows": 13,
+   "rows_over_silence": []
+  },
+  "pauses": {
+   "gaps": [
+    2.819,
+    0.91,
+    1.172,
+    3.453,
+    3.105,
+    2.651,
+    4.609,
+    2.339,
+    3.091,
+    2.222,
+    2.013,
+    2.163,
+    0.955
+   ],
+   "min": 0.91,
+   "max": 4.609
+  },
+  "register": {
+   "formal_lines": []
+  },
+  "title_bar": {
+   "bright_px": 6853
+  },
+  "brand": {
+   "expected": "돈이 닿는 곳",
+   "rendered": "돈이 닿는 곳"
+  },
+  "pictures": {
+   "cuts": 13,
+   "unique": 13
+  }
+ },
+ "status": "PASS"
+}
