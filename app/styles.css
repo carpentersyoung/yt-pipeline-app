@@ -218,3 +218,204 @@ nav{padding:6px 0 8px}
 .vcard-meta{font-size:12px;color:#cbd5e1;line-height:1.45;margin-bottom:11px}
 .vcard-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;background:#facc15;color:#0f1828;text-decoration:none;font-size:14px;font-weight:800;padding:11px 14px;border-radius:10px}
 .vcard-btn:active{opacity:.88}
+
+
+/* ========== 나미꼬 가즈아! 스타일 다크 네이비 프리미엄 리스킨 (2026-12-29) ========== */
+:root{
+  --bg: #081525;
+  --bg-2: #0d2138;
+  --card: rgba(16, 33, 56, 0.88);
+  --card-solid: #11243c;
+  --line: rgba(148, 163, 184, 0.20);
+  --ink: #f8fafc;
+  --muted: #9fb0c6;
+  --accent: #facc15;
+  --amber-ui: #f97316;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #ef4444;
+  --chip: rgba(255,255,255,0.08);
+  --navy: #060f1c;
+}
+html, body{
+  background: radial-gradient(ellipse at 50% 0%, #163354 0%, #0a1b2e 42%, #071220 100%) fixed !important;
+  color: var(--ink) !important;
+  min-height: 100vh;
+}
+.wrap{padding:0 14px 56px}
+header{
+  text-align:center;
+  padding:22px 12px 14px;
+  margin:0 -14px 8px;
+  background: linear-gradient(180deg, rgba(250,204,21,0.08) 0%, rgba(13,33,56,0.0) 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+h1{
+  font-size:23px !important;
+  font-weight:800;
+  letter-spacing:-.5px;
+  color:#fff;
+  margin:0 0 6px;
+}
+.sub{
+  color:#c6d4e6 !important;
+  font-size:12.5px !important;
+  font-weight:500;
+}
+nav{
+  background: rgba(8, 21, 37, 0.88) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line) !important;
+  padding:10px 0 !important;
+  margin:0 -14px 2px;
+  padding-left:14px !important;
+  padding-right:14px !important;
+}
+.tabs{gap:6px !important}
+.tab{
+  background: rgba(255,255,255,0.06) !important;
+  border: 1px solid rgba(255,255,255,0.14) !important;
+  color: #cbd5e1 !important;
+  border-radius: 999px !important;
+  font-weight:700 !important;
+  padding:9px 4px !important;
+  font-size:12.5px !important;
+  transition: all .15s ease;
+}
+.tab[aria-selected="true"]{
+  background: #f97316 !important;
+  border-color: #fb923c !important;
+  color: #0b1220 !important;
+  box-shadow: 0 4px 14px rgba(249,115,22,0.35) !important;
+}
+.tab[aria-selected="true"] .tn{opacity:1;color:#0b1220}
+h2{color:#f8fafc !important;font-size:16px !important;font-weight:800;margin:14px 0 6px}
+.lead{color:var(--muted) !important}
+code{
+  background: rgba(255,255,255,0.10) !important;
+  color: #fde047 !important;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* 진행률 요약 카드 */
+.summary{
+  background: linear-gradient(135deg, rgba(16,185,129,0.16) 0%, rgba(16,33,56,0.92) 70%) !important;
+  border: 1px solid rgba(52,211,153,0.35) !important;
+  border-radius: 18px !important;
+  padding: 16px 18px !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.28) !important;
+  margin: 0 0 14px !important;
+}
+.sum-pct{color:#ffffff !important;font-size:28px !important}
+.sum-sub{color:#a7f3d0 !important}
+.sum-bar{background:rgba(255,255,255,0.12) !important;height:9px !important}
+.sum-bar i{background:linear-gradient(90deg, #10b981, #34d399) !important}
+
+/* 완성 영상 바로 보기 카드 (히어로 CTA) */
+.vcard{
+  background: linear-gradient(145deg, #102a46 0%, #0b1b30 100%) !important;
+  border: 1px solid rgba(250,204,21,0.35) !important;
+  border-radius: 18px !important;
+  padding: 16px !important;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.32) !important;
+}
+.vcard-tag{background:#f97316 !important;color:#0b1220 !important}
+.vcard-title{font-size:17px !important;letter-spacing:-.2px}
+.vcard-meta{color:#cbd5e1 !important}
+.vcard-btn{
+  background: linear-gradient(90deg, #facc15 0%, #fbbf24 100%) !important;
+  color: #09131f !important;
+  border-radius: 12px !important;
+  padding: 13px 14px !important;
+  font-size: 14.5px !important;
+  box-shadow: 0 6px 18px rgba(250,204,21,0.28);
+}
+
+/* 일반 카드 & 단계 리스트 */
+.card{
+  background: var(--card) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 16px !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.22) !important;
+  color: var(--ink) !important;
+}
+.node{
+  background: rgba(17, 36, 60, 0.90) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.20) !important;
+}
+.node .nm{color:#f8fafc !important}
+.node .nn,.node .sl{color:#94a3b8 !important}
+.node .dot{background:rgba(148,163,184,0.35) !important;color:#e2e8f0 !important}
+.node.st-done{border-color:rgba(16,185,129,0.55) !important}
+.node.st-done .dot{background:#10b981 !important;color:#fff !important}
+.node.st-run{border-color:rgba(249,115,22,0.7) !important;box-shadow:0 0 0 2px rgba(249,115,22,0.22) !important}
+.node.st-run .dot{background:#f97316 !important;color:#fff !important}
+.node.st-block{border-color:rgba(239,68,68,0.65) !important}
+.node.st-block .dot{background:#ef4444 !important;color:#fff !important}
+.stepper li + li::before{color:#475569 !important}
+
+.card.stage{
+  background: rgba(17, 36, 60, 0.92) !important;
+  border: 1px solid rgba(148,163,184,0.18) !important;
+  border-radius: 15px !important;
+}
+.shead:active{background:rgba(255,255,255,0.05) !important}
+.sdot{background:rgba(148,163,184,0.28) !important;color:#cbd5e1 !important}
+.snum{color:#64748b !important}
+.sname-main{color:#f1f5f9 !important}
+.sbadge{background:rgba(255,255,255,0.08) !important;color:#cbd5e1 !important;border:1px solid rgba(255,255,255,0.08)}
+.stage.st-done .sbadge{background:rgba(16,185,129,0.18) !important;color:#6ee7b7 !important;border-color:rgba(16,185,129,0.35)}
+.stage.st-run .sbadge{background:rgba(249,115,22,0.20) !important;color:#fdba74 !important;border-color:rgba(249,115,22,0.40)}
+.stage.st-block .sbadge{background:rgba(239,68,68,0.20) !important;color:#fca5a5 !important;border-color:rgba(239,68,68,0.40)}
+.sdetail{border-top:1px solid rgba(255,255,255,0.08) !important}
+.kv div{border-bottom:1px solid rgba(255,255,255,0.07) !important}
+.kv b{color:#94a3b8 !important}
+.kv span{color:#e2e8f0 !important}
+
+/* 칩·버튼·입력창·테이블 */
+.chip{
+  background: rgba(255,255,255,0.07) !important;
+  border: 1px solid rgba(255,255,255,0.16) !important;
+  color: #e2e8f0 !important;
+}
+.chip[aria-pressed="true"]{
+  background: #f97316 !important;
+  border-color: #fb923c !important;
+  color: #0b1220 !important;
+}
+.cut{
+  background: rgba(17,36,60,0.92) !important;
+  border: 1px solid var(--line) !important;
+  color: #f8fafc !important;
+}
+.fname{color:#94a3b8 !important}
+table{
+  background: rgba(17,36,60,0.92) !important;
+  border: 1px solid var(--line) !important;
+  color: #f1f5f9 !important;
+}
+th{background:rgba(255,255,255,0.07) !important;color:#cbd5e1 !important}
+th,td{border-bottom:1px solid rgba(255,255,255,0.08) !important}
+td.mono{color:#94a3b8 !important}
+.b{background:rgba(255,255,255,0.10) !important;color:#e2e8f0 !important}
+.b.code{background:rgba(56,189,248,0.18) !important;color:#7dd3fc !important}
+.b.eye{background:rgba(167,139,250,0.20) !important;color:#c4b5fd !important}
+.b.warn{background:rgba(250,204,21,0.18) !important;color:#fde047 !important}
+.b.bad{background:rgba(239,68,68,0.20) !important;color:#fca5a5 !important}
+.b.ok{background:rgba(16,185,129,0.18) !important;color:#6ee7b7 !important}
+label{color:#cbd5e1 !important}
+input,select,textarea{
+  background: rgba(7,18,32,0.85) !important;
+  border: 1px solid rgba(148,163,184,0.28) !important;
+  color: #f8fafc !important;
+}
+.btn.ok{background:#10b981 !important;color:#052e16 !important}
+.btn.no{background:rgba(239,68,68,0.14) !important;color:#fca5a5 !important;border:1.5px solid #ef4444 !important}
+.btn.ghost{background:rgba(255,255,255,0.08) !important;color:#f8fafc !important;border:1px solid rgba(255,255,255,0.18) !important}
+.note{background:rgba(56,189,248,0.12) !important;border:1px solid rgba(56,189,248,0.28) !important;color:#bae6fd !important}
+.info{background:rgba(17,36,60,0.85) !important;border:1px solid var(--line) !important}
+.info summary,.info p{color:#9fb0c6 !important}
+footer{border-top:1px solid var(--line) !important;color:#64748b !important}
