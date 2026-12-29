@@ -49,6 +49,9 @@ def main() -> int:
     ap.add_argument("--task-id", default="UNSPECIFIED")
     ap.add_argument("--agent", default="인스팅트")
     ap.add_argument("--frames-dir", default=None)
+    ap.add_argument("--job-id", default=None, help="<YYYYMMDD>_<key>_v<N> 형식. 주면 data/episodes/<job_id>/ 아래에 남긴다.")
+    ap.add_argument("--out-dir", default=None, help="기본값: 이 저장소의 data/episodes")
+    ap.add_argument("--copy-video", action="store_true", help="mp4도 <job_id>/<job_id>.mp4 로 복사한다")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -97,10 +100,31 @@ def main() -> int:
         "failed": result.get("failed"),
         "results": result.get("results", []),
     }
-    report_path = os.path.join(video_dir, f"gate_report_{base}.json")
+    job_dir = None
+    if args.job_id:
+        out_root = args.out_dir or os.path.join(os.path.dirname(HERE), "data", "episodes")
+        job_dir = os.path.join(out_root, args.job_id)
+        os.makedirs(job_dir, exist_ok=True)
+    report_path = os.path.join(job_dir or video_dir, "gate_report.json" if job_dir else f"gate_report_{base}.json")
     with open(report_path, "w", encoding="utf-8") as f:
         json.dump(report, f, ensure_ascii=False, indent=1)
 
+    report["job_id"] = args.job_id
+    report["video"] = os.path.abspath(args.video)
+    if job_dir:
+        with open(os.path.join(job_dir, "source.json"), "w", encoding="utf-8") as f:
+            json.dump({
+                "job_id": args.job_id,
+                "video": os.path.abspath(args.video),
+                "video_sha256": sha256_file(args.video),
+                "srt": os.path.abspath(args.srt) if args.srt else None,
+                "template": args.template,
+                "agent": args.agent,
+                "created_at": datetime.datetime.now(KST).isoformat(timespec="seconds"),
+            }, f, ensure_ascii=False, indent=1)
+        if args.copy_video:
+            import shutil
+            shutil.copy2(args.video, os.path.join(job_dir, f"{args.job_id}.mp4"))
     receipt = {
         "task_id": args.task_id,
         "stage": "STAGE4_POST_RENDER",
@@ -111,7 +135,7 @@ def main() -> int:
         "timestamp_kst": now,
         "report_file": os.path.basename(report_path),
     }
-    receipt_path = os.path.join(video_dir, f"receipt_{args.task_id}_STAGE4_POST_RENDER.json")
+    receipt_path = os.path.join(job_dir or video_dir, f"receipt_{args.job_id or args.task_id}_STAGE4_POST_RENDER.json")
     with open(receipt_path, "w", encoding="utf-8") as f:
         json.dump(receipt, f, ensure_ascii=False, indent=1)
 

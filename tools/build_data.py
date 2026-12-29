@@ -77,6 +77,47 @@ def build_episodes() -> list[dict]:
     return out
 
 
+def build_job_episodes() -> list[dict]:
+    """data/episodes/<job_id>/gate_report.json 을 읽는다(렌더 훅이 남기는 형식)."""
+    ep_dir = os.path.join(ROOT, "data", "episodes")
+    out = []
+    if not os.path.isdir(ep_dir):
+        return out
+    for name in sorted(os.listdir(ep_dir)):
+        d = os.path.join(ep_dir, name)
+        rep = os.path.join(d, "gate_report.json")
+        if not os.path.isdir(d) or not os.path.exists(rep):
+            continue
+        with open(rep, encoding="utf-8") as f:
+            r = json.load(f)
+        src = {}
+        sp = os.path.join(d, "source.json")
+        if os.path.exists(sp):
+            with open(sp, encoding="utf-8") as f:
+                src = json.load(f)
+        cuts = []
+        for res in r.get("results", []):
+            cuts.append({
+                "n": res.get("cut"),
+                "asset": os.path.basename(str(res.get("frame", ""))),
+                "kind": res.get("template", ""),
+                "status": res.get("status"),
+                "at": res.get("at"),
+            })
+        out.append({
+            "key": name,
+            "brand": src.get("brand") or name,
+            "title": src.get("title") or "",
+            "duration": r.get("duration"),
+            "status": r.get("status", "NO_GATE"),
+            "source": "job_dir",
+            "job_id": name,
+            "gate": {},
+            "cuts": cuts,
+        })
+    return out
+
+
 def build_approvals():
     path = os.path.join(ROOT, "data", "approvals.json")
     if not os.path.exists(path):
@@ -92,7 +133,7 @@ def main() -> int:
         "roles": read("role_assignments.json"),
         "rulesTable": read("rules_table.json"),
     })
-    write_js("episodes.js", "APP_EPISODES", build_episodes())
+    write_js("episodes.js", "APP_EPISODES", build_episodes() + build_job_episodes())
     write_js("approvals.js", "APP_APPROVALS", build_approvals())
     return 0
 
