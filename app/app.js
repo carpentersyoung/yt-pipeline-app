@@ -191,7 +191,7 @@
   // 기준 프레임 그림은 개인 채널 화면 캡처라 공개 저장소에 넣지 않았다. 없으면 그 사실을 화면에 적는다.
   var refImg = document.getElementById("refImg");
   if (refImg) {
-    refImg.addEventListener("error", function () {
+    var refFailed = function () {
       refImg.style.display = "none";
       var box = document.getElementById("refFrame");
       if (box && !document.getElementById("refMissing")) {
@@ -199,7 +199,10 @@
         m.id = "refMissing";
         box.appendChild(m);
       }
-    });
+    };
+    refImg.addEventListener("error", refFailed);
+    // 이미 실패한 뒤에 스크립트가 붙는 경우가 있어 상태를 직접 확인한다
+    if (refImg.complete && refImg.naturalWidth === 0) { refFailed(); }
   }
 
   document.querySelectorAll("#tplChips .chip").forEach(function (b) {
@@ -213,7 +216,7 @@
   // 기준 프레임 그림은 개인 채널 화면 캡처라 공개 저장소에 넣지 않았다. 없으면 그 사실을 화면에 적는다.
   var refImg = document.getElementById("refImg");
   if (refImg) {
-    refImg.addEventListener("error", function () {
+    var refFailed = function () {
       refImg.style.display = "none";
       var box = document.getElementById("refFrame");
       if (box && !document.getElementById("refMissing")) {
@@ -221,7 +224,10 @@
         m.id = "refMissing";
         box.appendChild(m);
       }
-    });
+    };
+    refImg.addEventListener("error", refFailed);
+    // 이미 실패한 뒤에 스크립트가 붙는 경우가 있어 상태를 직접 확인한다
+    if (refImg.complete && refImg.naturalWidth === 0) { refFailed(); }
   }
       drawSlots(document.getElementById("cmpSlots"));
       if (cmpImage) measure();
