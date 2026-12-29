@@ -430,6 +430,31 @@ window.APP_CONFIG = {
     "슥픽": "https://www.youtube.com/@%EC%8A%A5-%ED%94%BD"
    },
    "scope": "개별 영상 1편이 아니라 벤치마크 채널 전체(최근 상위 3~5편 + 평균 톤/포맷/전환 호흡)"
+  },
+  "topic_selection_rubric": {
+   "total_points": 100,
+   "min_pass_score": 70,
+   "below_70_action": "AUTO_DROP",
+   "weights": {
+    "search_demand": 30,
+    "top_1_to_3_gap": 25,
+    "ai_irreplaceable_proof": 20,
+    "viewer_utility": 15,
+    "diversity": 10
+   },
+   "daily_rescan_kst": "08:00",
+   "trend_window_hours": [
+    24,
+    48
+   ],
+   "strategy": "Fast Follower +1 (최근 24~48h 급등 + 반드시 한 가지 다르게)",
+   "hook_formula": "[실명] + [구체 숫자/기간] + [들통난 반전]",
+   "auto_drop_if": [
+    "70점 미만",
+    "원문 복제",
+    "고유 계산/캡처/경험/기한 없음",
+    "선정/노출 묘사"
+   ]
   }
  },
  "stages": [
