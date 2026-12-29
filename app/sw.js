@@ -1,8 +1,8 @@
-const CACHE = "yt-pipeline-v2";
+const CACHE = "yt-pipeline-v3";
 const ASSETS = [
   "./index.html",
-  "./styles.css?v=20261229c",
-  "./app.js?v=20261229c",
+  "./styles.css?v=20261229d",
+  "./app.js?v=20261229d",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

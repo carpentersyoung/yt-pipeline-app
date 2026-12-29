@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=20261229c">
+<link rel="stylesheet" href="styles.css?v=20261229d">
 </head>
 <body>
 <div class="wrap">
@@ -35,6 +35,15 @@
         <span class="sum-sub" id="sumSub">0/10 완료</span>
       </div>
       <div class="sum-bar"><i id="progFill"></i></div>
+    </div>
+        <div class="card vcard">
+      <div class="vcard-top">
+        <span class="vcard-tag">최근 파일럿</span>
+        <span class="vcard-pill warn">자막 v12 대기</span>
+      </div>
+      <div class="vcard-title">수건, 언제 버릴까 (v11)</div>
+      <div class="vcard-meta">1080×1920 · 36.8초 · -14.51 LUFS · 끝무음 0.83초</div>
+      <a class="vcard-btn" href="https://drive.google.com/file/d/1sWTbrEzzzYZZOHKO3PprGvW9b3ADr-n-/view" target="_blank" rel="noopener">🎬 완성 영상 바로 보기</a>
     </div>
     <h2>한 편이 나가기까지 10단계</h2>
     <ol class="stepper" id="stepper" aria-label="10단계 진행"></ol>
@@ -87,6 +96,15 @@
 <section id="approve">
     <h2>승인·반려</h2>
     <p class="lead">승인 원본은 <code>team_inbox</code> 한 곳입니다. 이 화면은 기록을 만들지 않고, 붙여 넣을 한 덩이만 만들어 줍니다. 승인 범위: 쇼츠·롱폼 모두 대표님 사전 승인, 티스토리는 QA 통과 후 자동 공개.</p>
+        <div class="card vcard">
+      <div class="vcard-top">
+        <span class="vcard-tag">대표님 최종 확인</span>
+        <span class="vcard-pill warn">자막 v12 대기</span>
+      </div>
+      <div class="vcard-title">수건, 언제 버릴까 (v11)</div>
+      <div class="vcard-meta">먼저 아래 버튼으로 영상을 끝까지 보고, 통과되면 아래에서 승인해 주세요.</div>
+      <a class="vcard-btn" href="https://drive.google.com/file/d/1sWTbrEzzzYZZOHKO3PprGvW9b3ADr-n-/view" target="_blank" rel="noopener">🎬 완성 영상 바로 보기</a>
+    </div>
     <div class="card">
       <div class="field"><label for="epSel">편</label><select id="epSel"></select></div>
       <div class="field"><label for="cutNo">컷 번호</label><input id="cutNo" type="text" inputmode="numeric" placeholder="예: 2"></div>
@@ -111,7 +129,7 @@
 <script src="data/config.js"></script>
 <script src="data/episodes.js"></script>
 <script src="data/approvals.js"></script>
-<script src="app.js?v=20261229c"></script>
+<script src="app.js?v=20261229d"></script>
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(function(){});

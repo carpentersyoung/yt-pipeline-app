@@ -207,3 +207,14 @@ nav{padding:6px 0 8px}
   .node{min-width:92px;padding:7px 9px}
   .node .nm{font-size:12px}
 }
+
+/* 완성 영상 바로 보기 카드 */
+.vcard{border:1px solid #cbd5e1;background:#0f1828;color:#f8fafc;margin:0 0 14px;padding:14px 15px}
+.vcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.vcard-tag{font-size:11px;font-weight:800;letter-spacing:.2px;color:#0f1828;background:#facc15;border-radius:999px;padding:2px 9px}
+.vcard-pill{font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;background:rgba(255,255,255,.14);color:#e2e8f0}
+.vcard-pill.warn{background:rgba(250,204,21,.18);color:#fde047}
+.vcard-title{font-size:16px;font-weight:800;color:#fff;margin-bottom:4px}
+.vcard-meta{font-size:12px;color:#cbd5e1;line-height:1.45;margin-bottom:11px}
+.vcard-btn{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;background:#facc15;color:#0f1828;text-decoration:none;font-size:14px;font-weight:800;padding:11px 14px;border-radius:10px}
+.vcard-btn:active{opacity:.88}
