@@ -116,6 +116,28 @@ def draw_card(s: dict, photo: bool = True, photo_dy: int = 0, headline: bool = T
     return im
 
 
+def draw_card_sub(s: dict, subtitle_on_photo: bool = False) -> Image.Image:
+    """v12식: 사진 카드 + 그 아래 네이비 띠 자막. subtitle_on_photo=True 면 사진 위에만 자막을 둔다(결함)."""
+    im = draw_card(s)
+    d = ImageDraw.Draw(im)
+    text = "수건은 한 주에 한 번만 빨면 충분하다"
+    cfg = s["card"]["subtitle_below_card"]
+    y0 = cfg["band"]["y0"] * H
+    y1 = cfg["band"]["y1"] * H
+    f = fit_font(d, text, 0.86 * W, int((y1 - y0) * 0.42))
+    if subtitle_on_photo:
+        slots = s["card"]["slots"]
+        py1 = slots["photo"]["y"][1] * H
+        ty = py1 - (py1 - slots["photo"]["y"][0] * H) * 0.18
+    else:
+        ty = y0 + (y1 - y0) * 0.42
+    for dx in (-3, 0, 3):
+        for dy in (-3, 0, 3):
+            d.text((0.07 * W + dx, ty + dy), text, font=f, fill=(0, 0, 0))
+    d.text((0.07 * W, ty), text, font=f, fill=(255, 255, 255))
+    return im
+
+
 def draw_photo(s: dict, subtitle_low: bool = False) -> Image.Image:
     rng = np.random.default_rng(11)
     im = Image.fromarray((rng.random((H, W, 3)) * 90 + 90).astype("uint8"))
@@ -153,6 +175,8 @@ def main() -> int:
         "bad_card_shifted.png": draw_card(s, photo_dy=90),
         "bad_card_headline_swapped.png": draw_card(s, headline_order="wy"),
         "bad_card_caption_two_lines.png": draw_card(s, caption_lines=2, caption_font_ratio=0.35),
+        "good_card_sub.png": draw_card_sub(s),
+        "bad_card_sub_on_photo.png": draw_card_sub(s, subtitle_on_photo=True),
         "good_photo.png": draw_photo(s),
         "bad_photo_subtitle_low.png": draw_photo(s, subtitle_low=True),
     }

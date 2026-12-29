@@ -183,6 +183,16 @@ window.APP_CONFIG = {
     "font_min_px": 26,
     "white_min": 225,
     "band_gap_px": 3
+   },
+   "subtitle_below_card": {
+    "description": "자막은 사진 카드 바로 아래 네이비 띠(사진 카드 하단 ~ 채널 핸들 위)에 있어야 한다. 사진 위에만 있으면 막는다. 쇼츠 컨트롤에 가리지 않는 안전 구역 기준.",
+    "band": {
+     "y0": 0.753,
+     "y1": 0.945
+    },
+    "white_min_px": 900,
+    "note": "사진 영역 흰 픽셀로 막지 않는다(흰 수건처럼 밝은 사진은 오탐). 띠 안 자막 유무(흰 픽셀 900개)와 렌더 기록 subtitle_center_y 좌표로만 판정한다.",
+    "render_json_key": "subtitle_center_y"
    }
   },
   "photo_template": {
@@ -631,6 +641,12 @@ window.APP_CONFIG = {
    "item": "캡션 필 한 줄",
    "std": "한 줄 · 높이 0.038 이하 · 글자 높이 26px 이상 (넘치면 exit 1)",
    "src": "check_card_layout.py caption_pill_single_line",
+   "state": "code"
+  },
+  {
+   "item": "자막 위치(카드 아래 띠)",
+   "std": "사진 카드 아래 네이비 띠(0.753~0.945)에 흰 픽셀 900개 이상. 사진 위에만 있으면 exit 1",
+   "src": "check_card_layout.py subtitle_below_card",
    "state": "code"
   }
  ]

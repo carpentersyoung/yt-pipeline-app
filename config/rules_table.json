@@ -220,5 +220,11 @@
   "std": "한 줄 · 높이 0.038 이하 · 글자 높이 26px 이상 (넘치면 exit 1)",
   "src": "check_card_layout.py caption_pill_single_line",
   "state": "code"
+ },
+ {
+  "item": "자막 위치(카드 아래 띠)",
+  "std": "사진 카드 아래 네이비 띠(0.753~0.945)에 흰 픽셀 900개 이상. 사진 위에만 있으면 exit 1",
+  "src": "check_card_layout.py subtitle_below_card",
+  "state": "code"
  }
 ]

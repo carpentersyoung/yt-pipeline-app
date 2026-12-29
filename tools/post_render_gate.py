@@ -45,7 +45,7 @@ def main() -> int:
     ap.add_argument("--srt", default=None)
     ap.add_argument("--times", default=None)
     ap.add_argument("--every", type=float, default=None)
-    ap.add_argument("--template", choices=["card", "photo", "auto"], default="auto")
+    ap.add_argument("--template", choices=["card", "card_sub", "photo", "auto"], default="auto")
     ap.add_argument("--task-id", default="UNSPECIFIED")
     ap.add_argument("--agent", default="인스팅트")
     ap.add_argument("--frames-dir", default=None)

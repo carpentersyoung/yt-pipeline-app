@@ -77,7 +77,16 @@ def classify_template(a, spec: dict) -> str:
         mo = a[y0:y1, max(0, x_out - 8):x_out + 8].reshape(-1, 3).mean(0)
         mi = a[y0:y1, max(0, x_in - 8):x_in + 8].reshape(-1, 3).mean(0)
         jumps.append(float(abs(mo - mi).sum()))
-    return "card" if min(jumps) >= 60 else "photo"
+    if min(jumps) < 60:
+        return "photo"
+    # 카드 아래 띠(또는 사진 아래쪽)에 자막이 있으면 v12식 card_sub 로 본다
+    cfg = spec["card"].get("subtitle_below_card")
+    if cfg:
+        need = cfg["white_min_px"]
+        if gate.band_white_px(a, spec) >= need:
+            return "card_sub"
+
+    return "card"
 
 
 def grab(video: str, t: float, out: str) -> bool:
@@ -92,7 +101,7 @@ def main() -> int:
     ap.add_argument("--srt", default=None)
     ap.add_argument("--times", default=None, help="쉼표로 구분한 초")
     ap.add_argument("--every", type=float, default=None, help="초 간격으로 균등 추출")
-    ap.add_argument("--template", choices=["card", "photo", "auto"], required=True,
+    ap.add_argument("--template", choices=["card", "card_sub", "photo", "auto"], required=True,
                     help="auto: 위 10%% 띠와 아래 15%% 띠가 모두 네이비면 카드 컷, 아니면 사진 컷. 애매하면 --template card|photo 로 직접 지정")
     ap.add_argument("--spec", default=os.path.join(HERE, "..", "config", "rules.json"))
     ap.add_argument("--out", default=None, help="프레임 저장 폴더 (기본: 작업폴더/cut_frames)")
@@ -155,8 +164,10 @@ def main() -> int:
         tpl = args.template
         if tpl == "auto":
             tpl = classify_template(a, spec)
-        if tpl == "card":
+        if tpl in ("card", "card_sub"):
             errors, rows, warnings = gate.check_card(a, spec)
+            if tpl == "card_sub":
+                errors += gate.check_subtitle_below_card(a, spec)
         else:
             errors, rows, warnings = gate.check_photo(a, spec)
         if errors:

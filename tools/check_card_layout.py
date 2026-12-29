@@ -182,6 +182,52 @@ def check_caption_pill(a: np.ndarray, spec: dict) -> list[str]:
     return errs
 
 
+def band_white_px(a: np.ndarray, spec: dict) -> int:
+    """사진 카드 아래 네이비 띠(자막 자리)의 흰 픽셀 수."""
+    cfg = spec["card"].get("subtitle_below_card")
+    if not cfg:
+        return 0
+    h, w = a.shape[:2]
+    y0 = int(round(cfg["band"]["y0"] * h))
+    y1 = int(round(cfg["band"]["y1"] * h))
+    return int(white_text_mask(a[y0:y1, :]).sum())
+
+
+def check_subtitle_below_card(a: np.ndarray, spec: dict) -> list[str]:
+    """자막은 사진 카드 아래 띠에 있어야 한다. 사진 위에만 있으면 막는다."""
+    cfg = spec["card"].get("subtitle_below_card")
+    if not cfg:
+        return []
+    need = cfg["white_min_px"]
+    got = band_white_px(a, spec)
+    if got >= need:
+        return []
+    # 사진 영역의 흰 픽셀은 보지 않는다(흰 수건처럼 밝은 사진은 오탐). 띠 안 자막 유무만 본다.
+    return [f"SUBTITLE_BELOW_CARD_FAIL: 카드 아래 띠(자막 자리) 흰 픽셀 {got}개 < 기준 {need}개"]
+
+
+def check_subtitle_coords(render_json: str | None, spec: dict) -> list[str]:
+    """렌더 기록의 자막 좌표가 카드 아래 띠 안인지 본다."""
+    cfg = spec["card"].get("subtitle_below_card")
+    if not cfg or not render_json:
+        return []
+    if not os.path.exists(render_json):
+        return [f"SUBTITLE_COORDS_UNKNOWN: 렌더 기록을 찾을 수 없음 {render_json}"]
+    try:
+        with open(render_json, encoding="utf-8") as f:
+            rec = json.load(f)
+    except Exception as exc:
+        return [f"SUBTITLE_COORDS_UNKNOWN: 렌더 기록을 읽지 못함 ({exc})"]
+    key = cfg.get("render_json_key", "subtitle_center_y")
+    val = rec.get(key)
+    if val is None:
+        return [f"SUBTITLE_COORDS_UNKNOWN: 렌더 기록에 {key} 없음"]
+    y0, y1 = cfg["band"]["y0"], cfg["band"]["y1"]
+    if not (y0 <= float(val) <= y1):
+        return [f"SUBTITLE_COORDS_OUTSIDE_BAND: {key} {val} 가 띠({y0}~{y1}) 밖"]
+    return []
+
+
 def check_card(a: np.ndarray, spec: dict) -> tuple[list[str], list[dict], list[str]]:
     h, w = a.shape[:2]
     card = spec["card"]
@@ -286,8 +332,9 @@ def check_photo(a: np.ndarray, spec: dict) -> tuple[list[str], list[dict], list[
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--frame", required=True)
-    ap.add_argument("--template", choices=["card", "photo"], required=True)
+    ap.add_argument("--template", choices=["card", "card_sub", "photo"], required=True)
     ap.add_argument("--spec", default=os.path.join(os.path.dirname(__file__), "..", "config", "rules.json"))
+    ap.add_argument("--render-json", default=None, help="렌더 기록(build/<key>_render.json). 있으면 자막 좌표도 검사한다.")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -304,8 +351,12 @@ def main() -> int:
     a, resize_note = load_frame(args.frame, (t["width"], t["height"]))
     h, w = a.shape[:2]
 
-    if args.template == "card":
+    if args.template in ("card", "card_sub"):
         errors, rows, warnings = check_card(a, spec)
+        if args.template == "card_sub":
+            errors += check_subtitle_below_card(a, spec)
+        # 렌더 기록이 있으면 자막 좌표는 템플릿과 무관하게 항상 검사한다
+        errors += check_subtitle_coords(args.render_json, spec)
     else:
         errors, rows, warnings = check_photo(a, spec)
 

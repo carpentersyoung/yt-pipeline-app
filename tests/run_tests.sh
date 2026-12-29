@@ -24,6 +24,19 @@ python3 tools/check_card_layout.py --frame tests/frames/bad_photo_subtitle_low.p
 # v10 파일럿 결함 2건: 헤드라인 색 순서 뒤집힘, 캡션 필 두 줄
 python3 tools/check_card_layout.py --frame tests/frames/bad_card_headline_swapped.png --template card >/dev/null; check "헤드라인 색 순서 뒤집힘" 1 $?
 python3 tools/check_card_layout.py --frame tests/frames/bad_card_caption_two_lines.png --template card >/dev/null; check "캡션 필 두 줄" 1 $?
+# 자막 위치: 카드 아래 띠에 있어야 하고, 사진 위에만 있으면 막는다
+python3 tools/check_card_layout.py --frame tests/frames/good_card_sub.png --template card_sub >/dev/null; check "카드 아래 자막 정상" 0 $?
+python3 tools/check_card_layout.py --frame tests/frames/bad_card_sub_on_photo.png --template card_sub >/dev/null; check "자막이 사진 위에만" 1 $?
+# 렌더 기록의 자막 좌표 검사(v13은 subtitle_center_y 0.855 고정)
+cat > /tmp/_render_ok.json <<'J'
+{"subtitle_center_y": 0.855}
+J
+cat > /tmp/_render_bad.json <<'J'
+{"subtitle_center_y": 0.60}
+J
+python3 tools/check_card_layout.py --frame tests/frames/good_card_sub.png --template card_sub --render-json /tmp/_render_ok.json >/dev/null; check "자막 좌표 띠 안" 0 $?
+python3 tools/check_card_layout.py --frame tests/frames/good_card_sub.png --template card_sub --render-json /tmp/_render_bad.json >/dev/null; check "자막 좌표 띠 밖" 1 $?
+python3 tools/check_card_layout.py --frame tests/frames/good_card.png --template card --render-json /tmp/_render_bad.json >/dev/null; check "카드 템플릿도 좌표 검사" 1 $?
 
 echo "[4] 실제 기준 프레임 (대표님 채널 카드)"
 if [ -f reference/reference-card.png ]; then
