@@ -410,6 +410,7 @@ window.APP_CONFIG = {
    "cadence": "weekly_sunday",
    "benchmarks": [
     "짧주",
+    "슥픽",
     "위키타카",
     "지식한잔",
     "과학드림"
@@ -423,7 +424,8 @@ window.APP_CONFIG = {
    "actions": [
     "KEEP",
     "ROLLBACK"
-   ]
+   ],
+   "format_note": "짧주·슥픽 공통 승리 공식: 1초 2줄 제목 + 스톡 0장 실제 캡처/실사 + 어두운 블러 배경 + 짧은 1줄 자막 (+ 해외 원문 한글 번역 카드 병기)"
   }
  },
  "stages": [
