@@ -1,7 +1,7 @@
 // 자동 생성 파일. 고치지 말고 config/*.json 을 고친 뒤 tools/build_data.py 를 다시 실행하세요.
 window.APP_CONFIG = {
  "rules": {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updated": "2026-12-29",
   "note": "확정 숫자와 좌표만 담는다. 스크립트와 화면은 이 파일을 읽기만 하고, 숫자를 코드에 박지 않는다.",
   "targets": {
@@ -340,6 +340,89 @@ window.APP_CONFIG = {
      "how": "오디오 트랙 분석 필요",
      "status": "planned"
     }
+   ]
+  },
+  "tts_voice": {
+   "engine": "Supertonic 3",
+   "speaker": "M2",
+   "speed": 1.1,
+   "alias": "목소리 1호",
+   "channels": "5채널 단일 통일",
+   "deprecated": [
+    "Qwen3-TTS 1.7B",
+    "F3",
+    "ElevenLabs (2027-01-25 종료)"
+   ]
+  },
+  "script_endings": {
+   "eoyo_max_ratio": 0.15,
+   "same_ending_warn": 2,
+   "same_ending_fail": 3,
+   "nida_consecutive_fail": true,
+   "comma_after_ending_max": 0,
+   "tts_arabic_digits_max": 0,
+   "tts_english_words_max": 0,
+   "sentences_per_breath": [
+    4,
+    5
+   ]
+  },
+  "fast_follower_hook": {
+   "formula": "[실명] + [구체 숫자/기간] + [들통난 반전]",
+   "trend_window_hours": [
+    24,
+    48
+   ],
+   "original_copy_forbidden": true
+  },
+  "weekly_schedule": {
+   "mon": "@justagewell",
+   "tue": "@돈이닿는곳",
+   "wed": "@세상돌아가는꼴tv",
+   "thu": "@조선야사실록tv",
+   "fri": "@따라하며배우는AI"
+  },
+  "longform_v32": {
+   "resolution": [
+    1920,
+    1080
+   ],
+   "channel_label_top_left_px": 64,
+   "channel_label_style": "Bold + Outline 5 (나미꼬 표기 금지)",
+   "chapter_top_right_px": 56,
+   "subtitle_bottom_center_px": 78,
+   "subtitle_box": false,
+   "source_label_px": 25,
+   "real_media_min_ratio": 0.35,
+   "black_slides_max": 0,
+   "opening_silence_max_s": 0.3,
+   "sentence_pause_s": [
+    0.45,
+    0.65
+   ],
+   "lufs": -14.0,
+   "lufs_tol": 0.5,
+   "true_peak_max": -1.0,
+   "sheet_3x3_alone_pass": false,
+   "full_review_required": true
+  },
+  "weekly_kaizen": {
+   "cadence": "weekly_sunday",
+   "benchmarks": [
+    "짧주",
+    "위키타카",
+    "지식한잔",
+    "과학드림"
+   ],
+   "top_n": [
+    3,
+    5
+   ],
+   "rule_delta_per_week": 1,
+   "verify_with": "channel-stats",
+   "actions": [
+    "KEEP",
+    "ROLLBACK"
    ]
   }
  },
