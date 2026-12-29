@@ -248,6 +248,99 @@ window.APP_CONFIG = {
     "longform": "대표님 사전 승인",
     "tistory": "QA 통과 후 자동 공개"
    }
+  },
+  "rich_template_v14": {
+   "version": "v14",
+   "benchmark": "짧주 채널 수준 (지시 메일 1a2c1e5a7798e59c)",
+   "note": "렌더러 반영 전까지는 목표 규칙이다. 게이트로 잡을 수 있는 항목은 gate_candidates 에 하드페일 후보로 표시했다.",
+   "rules": {
+    "broll_min_cuts": 2,
+    "sfx": {
+     "use": "저볼륨 포인트 효과음",
+     "db_range": [
+      -24,
+      -18
+     ],
+     "kinds": [
+      "pop",
+      "ding",
+      "whoosh"
+     ],
+     "trigger": "숫자·금액·비율·반전이 나오는 순간"
+    },
+    "number_popup": {
+     "required_when": [
+      "숫자",
+      "금액",
+      "비율",
+      "반전"
+     ],
+     "style": "짧은 팝업 배지"
+    },
+    "visual_source_order": [
+     "대사 맞춤 실사",
+     "B-roll",
+     "필요 시에만 제작 이미지"
+    ],
+    "stock_model_photos_max": 0,
+    "pacing": {
+     "cut_seconds": [
+      1.2,
+      2.2
+     ],
+     "static_max_seconds": 3.0,
+     "motion": "정지 컷마다 미세 줌인/아웃(Ken Burns) + 빠른 전환"
+    },
+    "hook": {
+     "first_seconds": 1.5,
+     "rule": "서론·인사 제거. 갈등·숫자·질문의 결론을 첫 프레임에"
+    },
+    "subtitle": {
+     "lines": [
+      1,
+      2
+     ],
+     "color": "흰색",
+     "position": "사진 아래 네이비 여백 고정",
+     "emphasis": {
+      "count": 1,
+      "color": "노랑",
+      "note": "핵심 단어 1개만 노란색"
+     }
+    }
+   },
+   "gate_candidates": [
+    {
+     "id": "static_over_3s",
+     "item": "정지 화면 3초 이상",
+     "how": "프레임 차분으로 검출",
+     "status": "planned"
+    },
+    {
+     "id": "broll_under_2",
+     "item": "B-roll 2컷 미만",
+     "how": "렌더 기록 broll_cuts 로 확인",
+     "status": "planned"
+    },
+    {
+     "id": "subtitle_over_2_lines",
+     "item": "자막 3줄 이상",
+     "how": "기존 캡션 행 검사 확장",
+     "status": "planned"
+    },
+    {
+     "id": "number_no_popup",
+     "item": "숫자 등장 컷에 팝업 없음",
+     "how": "렌더 기록 플래그 필요",
+     "status": "planned"
+    },
+    {
+     "id": "sfx_out_of_range",
+     "item": "효과음이 -18~-24dB 범위 밖",
+     "how": "오디오 트랙 분석 필요",
+     "status": "planned"
+    }
+   ]
   }
  },
  "stages": [
@@ -648,6 +741,66 @@ window.APP_CONFIG = {
    "std": "사진 카드 아래 네이비 띠(0.753~0.945)에 흰 픽셀 900개 이상. 사진 위에만 있으면 exit 1",
    "src": "check_card_layout.py subtitle_below_card",
    "state": "code"
+  },
+  {
+   "item": "v14 B-roll",
+   "std": "B-roll 클립 2컷 이상",
+   "src": "rules.json rich_template_v14.rules.broll_min_cuts",
+   "state": "plan"
+  },
+  {
+   "item": "v14 포인트 효과음",
+   "std": "-18~-24dB, pop/ding/whoosh, 숫자·금액·비율·반전 순간",
+   "src": "rules.json rich_template_v14.rules.sfx",
+   "state": "doc"
+  },
+  {
+   "item": "v14 숫자 팝업",
+   "std": "숫자·금액·비율·반전 등장 시 짧은 팝업 배지",
+   "src": "rules.json rich_template_v14.rules.number_popup",
+   "state": "doc"
+  },
+  {
+   "item": "v14 시각 소스 순서",
+   "std": "대사 맞춤 실사 → B-roll → 필요 시에만 제작 이미지 (스톡 모델 사진 0장)",
+   "src": "rules.json rich_template_v14.rules.visual_source_order",
+   "state": "eye"
+  },
+  {
+   "item": "v14 페이싱",
+   "std": "컷 1.2~2.2초, 정지 3초 금지, Ken Burns 미세 줌",
+   "src": "rules.json rich_template_v14.rules.pacing",
+   "state": "plan"
+  },
+  {
+   "item": "v14 첫 훅",
+   "std": "첫 1.5초에 결론·숫자·질문",
+   "src": "rules.json rich_template_v14.rules.hook",
+   "state": "eye"
+  },
+  {
+   "item": "v14 자막 강조",
+   "std": "1~2줄 흰 자막(사진 아래 네이비 여백) + 핵심 단어 1개 노랑",
+   "src": "rules.json rich_template_v14.rules.subtitle",
+   "state": "code"
+  },
+  {
+   "item": "게이트 예정: 정지 3초",
+   "std": "정지 화면 3초 이상이면 exit 1 (하드페일 후보)",
+   "src": "rich_template_v14.gate_candidates.static_over_3s",
+   "state": "plan"
+  },
+  {
+   "item": "게이트 예정: B-roll 부족",
+   "std": "B-roll 2컷 미만이면 exit 1 (하드페일 후보)",
+   "src": "rich_template_v14.gate_candidates.broll_under_2",
+   "state": "plan"
+  },
+  {
+   "item": "게이트 예정: 숫자 팝업 없음",
+   "std": "숫자 등장 컷에 팝업 없으면 exit 1 (하드페일 후보)",
+   "src": "rich_template_v14.gate_candidates.number_no_popup",
+   "state": "plan"
   }
  ]
 };

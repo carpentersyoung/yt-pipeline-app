@@ -191,8 +191,8 @@
   /* ---------- 규칙표 ---------- */
   var rc = document.getElementById("ruleChips");
   var tbody = document.querySelector("#ruleTable tbody");
-  var LABEL = { code: ["코드", "code"], eye: ["눈", "eye"], doc: ["문서", "warn"], old: ["폐기", "bad"] };
-  var FILTERS = [["all", "전체"], ["code", "코드"], ["eye", "눈"], ["doc", "문서"], ["old", "폐기"]];
+  var LABEL = { code: ["코드", "code"], eye: ["눈", "eye"], doc: ["문서", "warn"], plan: ["게이트 예정", "plan"], old: ["폐기", "bad"] };
+  var FILTERS = [["all", "전체"], ["code", "코드"], ["eye", "눈"], ["doc", "문서"], ["plan", "게이트 예정"], ["old", "폐기"]];
   var curF = "all";
   FILTERS.forEach(function (f) {
     var b = el("button", "chip", f[1]);

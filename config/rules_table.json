@@ -226,5 +226,65 @@
   "std": "사진 카드 아래 네이비 띠(0.753~0.945)에 흰 픽셀 900개 이상. 사진 위에만 있으면 exit 1",
   "src": "check_card_layout.py subtitle_below_card",
   "state": "code"
+ },
+ {
+  "item": "v14 B-roll",
+  "std": "B-roll 클립 2컷 이상",
+  "src": "rules.json rich_template_v14.rules.broll_min_cuts",
+  "state": "plan"
+ },
+ {
+  "item": "v14 포인트 효과음",
+  "std": "-18~-24dB, pop/ding/whoosh, 숫자·금액·비율·반전 순간",
+  "src": "rules.json rich_template_v14.rules.sfx",
+  "state": "doc"
+ },
+ {
+  "item": "v14 숫자 팝업",
+  "std": "숫자·금액·비율·반전 등장 시 짧은 팝업 배지",
+  "src": "rules.json rich_template_v14.rules.number_popup",
+  "state": "doc"
+ },
+ {
+  "item": "v14 시각 소스 순서",
+  "std": "대사 맞춤 실사 → B-roll → 필요 시에만 제작 이미지 (스톡 모델 사진 0장)",
+  "src": "rules.json rich_template_v14.rules.visual_source_order",
+  "state": "eye"
+ },
+ {
+  "item": "v14 페이싱",
+  "std": "컷 1.2~2.2초, 정지 3초 금지, Ken Burns 미세 줌",
+  "src": "rules.json rich_template_v14.rules.pacing",
+  "state": "plan"
+ },
+ {
+  "item": "v14 첫 훅",
+  "std": "첫 1.5초에 결론·숫자·질문",
+  "src": "rules.json rich_template_v14.rules.hook",
+  "state": "eye"
+ },
+ {
+  "item": "v14 자막 강조",
+  "std": "1~2줄 흰 자막(사진 아래 네이비 여백) + 핵심 단어 1개 노랑",
+  "src": "rules.json rich_template_v14.rules.subtitle",
+  "state": "code"
+ },
+ {
+  "item": "게이트 예정: 정지 3초",
+  "std": "정지 화면 3초 이상이면 exit 1 (하드페일 후보)",
+  "src": "rich_template_v14.gate_candidates.static_over_3s",
+  "state": "plan"
+ },
+ {
+  "item": "게이트 예정: B-roll 부족",
+  "std": "B-roll 2컷 미만이면 exit 1 (하드페일 후보)",
+  "src": "rich_template_v14.gate_candidates.broll_under_2",
+  "state": "plan"
+ },
+ {
+  "item": "게이트 예정: 숫자 팝업 없음",
+  "std": "숫자 등장 컷에 팝업 없으면 exit 1 (하드페일 후보)",
+  "src": "rich_template_v14.gate_candidates.number_no_popup",
+  "state": "plan"
  }
 ]

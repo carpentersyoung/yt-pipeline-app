@@ -86,5 +86,25 @@ else
   echo "  SKIP ffmpeg 없음"
 fi
 
+echo "[8] v14 리치 템플릿 규칙"
+python3 - <<'PY'
+import json, sys
+r = json.load(open('config/rules.json', encoding='utf-8'))
+v = r.get('rich_template_v14', {}).get('rules', {})
+need = ['broll_min_cuts', 'sfx', 'number_popup', 'visual_source_order', 'pacing', 'hook', 'subtitle']
+missing = [k for k in need if k not in v]
+gc = r.get('rich_template_v14', {}).get('gate_candidates', [])
+if missing:
+    print("  FAIL v14 규칙 없음:", ", ".join(missing))
+else:
+    print("  OK   v14 규칙 7항목 있음")
+if not gc:
+    print("  FAIL 게이트 후보 없음")
+else:
+    print(f"  OK   게이트 후보 {len(gc)}개 (하드페일 예정)")
+sys.exit(0 if not missing and gc else 1)
+PY
+[ $? -eq 0 ] || fail=$((fail+1))
+
 echo
 if [ "$fail" -eq 0 ]; then echo "전체 통과"; exit 0; else echo "실패 $fail 건"; exit 1; fi

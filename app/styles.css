@@ -419,3 +419,6 @@ input,select,textarea{
 .info{background:rgba(17,36,60,0.85) !important;border:1px solid var(--line) !important}
 .info summary,.info p{color:#9fb0c6 !important}
 footer{border-top:1px solid var(--line) !important;color:#64748b !important}
+
+/* 규칙표: 게이트 예정 배지 */
+.b.plan{background:#e8f0fe;color:#1a56b8}
