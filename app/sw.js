@@ -1,4 +1,4 @@
-const CACHE = 'yt-pipeline-v7';
+const CACHE = 'yt-pipeline-v8';
 const ASSETS = [
   "./index.html",
   "./styles.css?v=20261229g",
