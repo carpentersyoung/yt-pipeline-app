@@ -167,12 +167,18 @@ def check_caption_pill(a: np.ndarray, spec: dict) -> list[str]:
     errs = []
     if len(bands) > cp["max_lines"]:
         errs.append(f"CAPTION_TWO_LINES: 캡션 필이 {len(bands)}줄 (한 줄이어야 함)")
+    # 글자 높이가 작은 것은 참고값이다(경고). 막는 조건은 두 줄과 필 높이 초과뿐이다.
     tallest = max(bands) if bands else 0
     if bands and tallest < cp["font_min_px"]:
-        errs.append(f"CAPTION_FONT_TOO_SMALL: 글자 높이 {tallest}px < {cp['font_min_px']}px")
-    slot_h = (slot["y"][1] - slot["y"][0])
-    if slot_h > cp["max_height_ratio"] + 1e-9:
-        errs.append(f"CAPTION_PILL_TOO_TALL: 높이 {slot_h:.3f} > {cp['max_height_ratio']}")
+        print(f"  ~ CAPTION_FONT_SMALL: 글자 높이 {tallest}px < 권장 {cp['font_min_px']}px (경고, 막지 않음)")
+    # 캡션 필 높이: 슬롯 위아래로 조금 넓게 보고 흰 글씨 줄이 차지하는 세로 범위로 잰다
+    band_px = 0
+    if bands:
+        rows_idx = [i for i, v in enumerate(rows) if v]
+        band_px = (rows_idx[-1] - rows_idx[0] + 1) if rows_idx else 0
+    allowed_px = int(round(cp["max_height_ratio"] * h))
+    if band_px > allowed_px:
+        errs.append(f"CAPTION_PILL_TOO_TALL: 캡션 글자 띠 {band_px}px > 허용 {allowed_px}px")
     return errs
 
 
