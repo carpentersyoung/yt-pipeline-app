@@ -90,3 +90,36 @@ textarea{min-height:70px;resize:vertical}
 .cmd{background:#0f1720;color:#cfe3ff;border-radius:10px;padding:10px 12px;font-size:11.5px;overflow-x:auto}
 footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:11.5px}
 .warnline{color:var(--warn);font-size:12.5px}
+
+/* ---------- 10단계 스테퍼 ---------- */
+.stepperwrap { margin: 14px 0 18px; }
+.progline { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; }
+.progbar { flex: 1 1 220px; height: 10px; background: #e6e9ef; border-radius: 999px; overflow: hidden; min-width: 160px; }
+.progbar i { display: block; height: 100%; width: 0; background: #2f9e44; border-radius: 999px; transition: width .3s; }
+.progtxt { font-variant-numeric: tabular-nums; font-weight: 600; color: #2b3445; font-size: 14px; }
+.stepper { list-style: none; display: flex; align-items: stretch; gap: 0; padding: 0; margin: 0; overflow-x: auto; }
+.stepper li { display: flex; align-items: center; flex: 0 0 auto; }
+.stepper li + li::before { content: "→"; color: #9aa4b2; margin: 0 4px; font-size: 15px; }
+.node { display: grid; grid-template-columns: auto auto; grid-template-rows: auto auto; gap: 1px 6px;
+  align-items: center; border: 1px solid #cfd6e0; background: #fff; border-radius: 10px;
+  padding: 7px 10px; cursor: pointer; font: inherit; text-align: left; min-width: 96px; }
+.node:hover { border-color: #8d97a6; }
+.node .dot { grid-row: 1 / span 2; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center;
+  justify-content: center; font-size: 12px; font-weight: 700; color: #fff; background: #9aa4b2; }
+.node .nn { font-size: 12px; color: #6b7688; font-weight: 600; }
+.node .nm { font-size: 13px; color: #1f2733; font-weight: 600; white-space: nowrap; }
+.node .sl { grid-column: 2; font-size: 11px; color: #6b7688; }
+.node.st-done { border-color: #2f9e44; }
+.node.st-done .dot { background: #2f9e44; }
+.node.st-run { border-color: #1c7ed6; box-shadow: 0 0 0 2px rgba(28,126,214,.18); }
+.node.st-run .dot { background: #1c7ed6; }
+.node.st-block { border-color: #e03131; }
+.node.st-block .dot { background: #e03131; }
+.node.st-wait { opacity: .85; }
+.stepnote { margin: 8px 0 0; font-size: 12px; color: #6b7688; }
+@media (max-width: 640px) {
+  .stepper { flex-direction: column; align-items: stretch; overflow: visible; }
+  .stepper li { flex-direction: column; align-items: stretch; }
+  .stepper li + li::before { content: "↓"; align-self: center; margin: 3px 0; }
+  .node { min-width: 0; }
+}

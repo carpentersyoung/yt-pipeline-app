@@ -45,6 +45,7 @@
 
   /* ---------- 공정 보드 ---------- */
   var sl = document.getElementById("stageList");
+  var stageCards = [];
   STAGES.forEach(function (s) {
     var card = el("div", "card");
     var row = el("div", "row");
@@ -71,6 +72,59 @@
     row.appendChild(g);
     card.appendChild(row);
     sl.appendChild(card);
+    stageCards.push({ card: card, det: det });
+  });
+
+  /* ---------- 10단계 스테퍼 ---------- */
+  var STATE = {
+    done: { label: "완료", cls: "st-done", mark: "✓" },
+    run: { label: "진행 중", cls: "st-run", mark: "▶" },
+    block: { label: "반려·차단", cls: "st-block", mark: "!" },
+    wait: { label: "대기", cls: "st-wait", mark: "·" }
+  };
+  var demo = false;
+  function stateKey(i, s) {
+    if (demo) return i < 4 ? "done" : (i === 4 ? "run" : (i === 5 ? "block" : "wait"));
+    var v = String(s.status || "").trim();
+    if (v.indexOf("완료") === 0) return "done";
+    if (v.indexOf("진행") === 0) return "run";
+    if (v.indexOf("반려") === 0 || v.indexOf("차단") === 0) return "block";
+    return "wait";
+  }
+  function drawStepper() {
+    var box = document.getElementById("stepper");
+    box.innerHTML = "";
+    var done = 0;
+    STAGES.forEach(function (s, i) {
+      var k = stateKey(i, s);
+      if (k === "done") done += 1;
+      var li = el("li");
+      var b = el("button", "node " + STATE[k].cls);
+      b.type = "button";
+      b.setAttribute("aria-label", s.n + "단계 " + s.name + " " + STATE[k].label);
+      b.appendChild(el("span", "dot", STATE[k].mark));
+      b.appendChild(el("span", "nn", String(s.n)));
+      b.appendChild(el("span", "nm", s.name));
+      b.appendChild(el("span", "sl", STATE[k].label));
+      b.addEventListener("click", function () {
+        var t = stageCards[i];
+        if (!t) return;
+        t.det.open = true;
+        t.card.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+      li.appendChild(b);
+      box.appendChild(li);
+    });
+    var pct = STAGES.length ? Math.round((done / STAGES.length) * 100) : 0;
+    document.getElementById("progFill").style.width = pct + "%";
+    document.getElementById("progTxt").textContent = done + "/" + STAGES.length + " 완료 · " + pct + "%";
+  }
+  drawStepper();
+  document.getElementById("demoChip").addEventListener("click", function () {
+    demo = !demo;
+    this.setAttribute("aria-pressed", String(demo));
+    this.textContent = demo ? "예시 끄기" : "상태 예시 보기";
+    drawStepper();
   });
 
   /* ---------- 컷 보기 ---------- */

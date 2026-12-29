@@ -24,6 +24,15 @@
   <section id="board" class="on">
     <h2>한 편이 나가기까지 10단계</h2>
     <p class="lead">담당 이름은 <code>config/role_assignments.json</code>, 단계 내용은 <code>config/stages.json</code> 에서 읽습니다. 카드를 누르면 입력·출력·통과 조건이 열립니다.</p>
+    <div class="stepperwrap">
+      <div class="progline">
+        <div class="progbar" role="img" aria-label="완료 진행률"><i id="progFill"></i></div>
+        <span class="progtxt" id="progTxt">0/10 완료 · 0%</span>
+        <button class="chip" id="demoChip" aria-pressed="false">상태 예시 보기</button>
+      </div>
+      <ol class="stepper" id="stepper" aria-label="10단계 진행"></ol>
+      <p class="stepnote" id="stepNote">단계 상태는 <code>config/stages.json</code> 의 <code>status</code> 값을 그대로 씁니다(없으면 대기). 지금은 상태 값이 없어 전부 대기입니다. 오른쪽 단추를 누르면 색 구분을 예시로 볼 수 있습니다.</p>
+    </div>
     <div id="stageList"></div>
   </section>
 
