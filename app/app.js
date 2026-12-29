@@ -188,6 +188,20 @@
   }
   drawSlots(document.getElementById("refSlots"));
 
+  // 기준 프레임 그림은 개인 채널 화면 캡처라 공개 저장소에 넣지 않았다. 없으면 그 사실을 화면에 적는다.
+  var refImg = document.getElementById("refImg");
+  if (refImg) {
+    refImg.addEventListener("error", function () {
+      refImg.style.display = "none";
+      var box = document.getElementById("refFrame");
+      if (box && !document.getElementById("refMissing")) {
+        var m = el("div", "empty", "기준 프레임 그림은 공개 저장소에 넣지 않았습니다(대표님 확정). 로컬 reference/reference-card.png 를 두면 여기에 보입니다. 아래 초록 슬롯 좌표는 config/rules.json 값이라 그림이 없어도 그대로 그립니다.");
+        m.id = "refMissing";
+        box.appendChild(m);
+      }
+    });
+  }
+
   document.querySelectorAll("#tplChips .chip").forEach(function (b) {
     b.addEventListener("click", function () {
       tpl = b.dataset.tpl;
@@ -195,6 +209,20 @@
         x.setAttribute("aria-pressed", String(x === b));
       });
       drawSlots(document.getElementById("refSlots"));
+
+  // 기준 프레임 그림은 개인 채널 화면 캡처라 공개 저장소에 넣지 않았다. 없으면 그 사실을 화면에 적는다.
+  var refImg = document.getElementById("refImg");
+  if (refImg) {
+    refImg.addEventListener("error", function () {
+      refImg.style.display = "none";
+      var box = document.getElementById("refFrame");
+      if (box && !document.getElementById("refMissing")) {
+        var m = el("div", "empty", "기준 프레임 그림은 공개 저장소에 넣지 않았습니다(대표님 확정). 로컬 reference/reference-card.png 를 두면 여기에 보입니다. 아래 초록 슬롯 좌표는 config/rules.json 값이라 그림이 없어도 그대로 그립니다.");
+        m.id = "refMissing";
+        box.appendChild(m);
+      }
+    });
+  }
       drawSlots(document.getElementById("cmpSlots"));
       if (cmpImage) measure();
     });
