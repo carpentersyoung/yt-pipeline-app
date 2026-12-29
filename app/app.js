@@ -46,36 +46,6 @@
   /* ---------- 공정 보드 ---------- */
   var sl = document.getElementById("stageList");
   var stageCards = [];
-  STAGES.forEach(function (s) {
-    var card = el("div", "card");
-    var row = el("div", "row");
-    row.appendChild(el("div", "num", String(s.n)));
-    var g = el("div", "grow");
-    g.appendChild(el("p", "stitle", s.name));
-    g.appendChild(el("p", "sname", s.id));
-    var bd = el("div", "badges");
-    var owner = (ROLES[s.id] && ROLES[s.id].owner) || "미지정";
-    bd.appendChild(el("span", "b", "담당 " + owner));
-    if (ROLES[s.id] && ROLES[s.id].label) bd.appendChild(el("span", "b", ROLES[s.id].label));
-    g.appendChild(bd);
-    var det = el("details");
-    det.appendChild(el("summary", null, "입력·출력·통과 조건 보기"));
-    var kv = el("div", "kv");
-    [["입력", s.input], ["출력", s.output], ["자동 통과", s.gate], ["실패하면", s.fail], ["사람이 할 일", s.human]].forEach(function (pair) {
-      var d = el("div");
-      d.appendChild(el("b", null, pair[0]));
-      d.appendChild(el("span", null, pair[1]));
-      kv.appendChild(d);
-    });
-    det.appendChild(kv);
-    g.appendChild(det);
-    row.appendChild(g);
-    card.appendChild(row);
-    sl.appendChild(card);
-    stageCards.push({ card: card, det: det });
-  });
-
-  /* ---------- 10단계 스테퍼 ---------- */
   var STATE = {
     done: { label: "완료", cls: "st-done", mark: "✓" },
     run: { label: "진행 중", cls: "st-run", mark: "▶" },
@@ -91,6 +61,39 @@
     if (v.indexOf("반려") === 0 || v.indexOf("차단") === 0) return "block";
     return "wait";
   }
+  STAGES.forEach(function (s, i) {
+    var k = stateKey(i, s);
+    var card = el("div", "card stage " + STATE[k].cls);
+    var head = el("button", "shead");
+    head.type = "button";
+    head.setAttribute("aria-expanded", "false");
+    head.appendChild(el("span", "sdot", STATE[k].mark));
+    head.appendChild(el("span", "snum", ("0" + s.n).slice(-2)));
+    head.appendChild(el("span", "sname-main", s.name));
+    head.appendChild(el("span", "sbadge", STATE[k].label));
+    card.appendChild(head);
+    var det = el("div", "sdetail");
+    var kv = el("div", "kv");
+    var owner = (ROLES[s.id] && ROLES[s.id].owner) || "미지정";
+    [["담당", owner + (ROLES[s.id] && ROLES[s.id].label ? " · " + ROLES[s.id].label : "")],
+     ["입력", s.input], ["출력", s.output], ["자동 통과", s.gate],
+     ["실패하면", s.fail], ["사람이 할 일", s.human]].forEach(function (pair) {
+      var d = el("div");
+      d.appendChild(el("b", null, pair[0]));
+      d.appendChild(el("span", null, pair[1]));
+      kv.appendChild(d);
+    });
+    det.appendChild(kv);
+    card.appendChild(det);
+    head.addEventListener("click", function () {
+      var open = card.classList.toggle("open");
+      head.setAttribute("aria-expanded", String(open));
+    });
+    sl.appendChild(card);
+    stageCards.push({ card: card, det: { open: false } , openFn: function () { card.classList.add("open"); head.setAttribute("aria-expanded", "true"); } });
+  });
+
+  /* ---------- 10단계 스테퍼 ---------- */
   function drawStepper() {
     var box = document.getElementById("stepper");
     box.innerHTML = "";
@@ -109,7 +112,7 @@
       b.addEventListener("click", function () {
         var t = stageCards[i];
         if (!t) return;
-        t.det.open = true;
+        t.openFn();
         t.card.scrollIntoView({ behavior: "smooth", block: "center" });
       });
       li.appendChild(b);
@@ -117,7 +120,8 @@
     });
     var pct = STAGES.length ? Math.round((done / STAGES.length) * 100) : 0;
     document.getElementById("progFill").style.width = pct + "%";
-    document.getElementById("progTxt").textContent = done + "/" + STAGES.length + " 완료 · " + pct + "%";
+    document.getElementById("sumPct").textContent = pct + "%";
+    document.getElementById("sumSub").textContent = done + "/" + STAGES.length + " 완료";
   }
   drawStepper();
   document.getElementById("demoChip").addEventListener("click", function () {

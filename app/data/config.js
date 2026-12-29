@@ -161,6 +161,28 @@ window.APP_CONFIG = {
     "fill_min_ratio": 0.5,
     "margin_ink_max_ratio": 0.05,
     "margin_px_ratio": 0.01
+   },
+   "headline_color": {
+    "description": "헤드라인 1줄은 노랑, 2줄은 흰색. v10 파일럿에서 순서가 뒤집혀 나왔다.",
+    "yellow_rgb": [
+     250,
+     211,
+     58
+    ],
+    "yellow_tol": 60,
+    "line1_yellow_min": 0.08,
+    "line1_white_max": 0.04,
+    "line2_white_min": 0.05,
+    "line2_yellow_max": 0.1,
+    "optional_note": "배지 옆 회색 주제·날짜 라벨은 선택 사항이라 이 검사에 넣지 않는다."
+   },
+   "caption_pill": {
+    "description": "캡션 필은 한 줄. 글자가 작아 두 줄로 넘치면 안 된다.",
+    "max_lines": 1,
+    "max_height_ratio": 0.038,
+    "font_min_px": 26,
+    "white_min": 225,
+    "band_gap_px": 3
    }
   },
   "photo_template": {
@@ -598,6 +620,18 @@ window.APP_CONFIG = {
    "std": "미달이면 다음 단계가 API에서 막힘",
    "src": "그런 차단은 확인되지 않음. 확인된 것은 영수증 사전 검사뿐",
    "state": "doc"
+  },
+  {
+   "item": "헤드라인 색 순서",
+   "std": "1줄 노랑 · 2줄 흰색 (뒤집히면 exit 1)",
+   "src": "check_card_layout.py headline_color_order",
+   "state": "code"
+  },
+  {
+   "item": "캡션 필 한 줄",
+   "std": "한 줄 · 높이 0.038 이하 · 글자 높이 26px 이상 (넘치면 exit 1)",
+   "src": "check_card_layout.py caption_pill_single_line",
+   "state": "code"
   }
  ]
 };

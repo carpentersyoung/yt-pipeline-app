@@ -208,5 +208,17 @@
   "std": "미달이면 다음 단계가 API에서 막힘",
   "src": "그런 차단은 확인되지 않음. 확인된 것은 영수증 사전 검사뿐",
   "state": "doc"
+ },
+ {
+  "item": "헤드라인 색 순서",
+  "std": "1줄 노랑 · 2줄 흰색 (뒤집히면 exit 1)",
+  "src": "check_card_layout.py headline_color_order",
+  "state": "code"
+ },
+ {
+  "item": "캡션 필 한 줄",
+  "std": "한 줄 · 높이 0.038 이하 · 글자 높이 26px 이상 (넘치면 exit 1)",
+  "src": "check_card_layout.py caption_pill_single_line",
+  "state": "code"
  }
 ]

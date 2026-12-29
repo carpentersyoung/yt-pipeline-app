@@ -21,6 +21,9 @@ python3 tools/check_card_layout.py --frame tests/frames/bad_card_no_photo.png --
 python3 tools/check_card_layout.py --frame tests/frames/bad_card_shifted.png --template card >/dev/null; check "카드 사진 밀림" 1 $?
 python3 tools/check_card_layout.py --frame tests/frames/good_photo.png --template photo >/dev/null; check "사진 정상" 0 $?
 python3 tools/check_card_layout.py --frame tests/frames/bad_photo_subtitle_low.png --template photo >/dev/null; check "자막 안전구역 밖" 1 $?
+# v10 파일럿 결함 2건: 헤드라인 색 순서 뒤집힘, 캡션 필 두 줄
+python3 tools/check_card_layout.py --frame tests/frames/bad_card_headline_swapped.png --template card >/dev/null; check "헤드라인 색 순서 뒤집힘" 1 $?
+python3 tools/check_card_layout.py --frame tests/frames/bad_card_caption_two_lines.png --template card >/dev/null; check "캡션 필 두 줄" 1 $?
 
 echo "[4] 실제 기준 프레임 (대표님 채널 카드)"
 if [ -f reference/reference-card.png ]; then

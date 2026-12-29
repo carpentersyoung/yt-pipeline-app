@@ -1,86 +1,240 @@
 {
-  "version": "1.0.0",
-  "updated": "2026-12-29",
-  "note": "확정 숫자와 좌표만 담는다. 스크립트와 화면은 이 파일을 읽기만 하고, 숫자를 코드에 박지 않는다.",
-  "targets": {
-    "shorts": { "width": 1080, "height": 1920, "fps": 30 },
-    "longform": { "width": 1920, "height": 1080, "fps": 30 }
+ "version": "1.0.0",
+ "updated": "2026-12-29",
+ "note": "확정 숫자와 좌표만 담는다. 스크립트와 화면은 이 파일을 읽기만 하고, 숫자를 코드에 박지 않는다.",
+ "targets": {
+  "shorts": {
+   "width": 1080,
+   "height": 1920,
+   "fps": 30
   },
-  "audio": {
-    "lufs": -14.0,
-    "lufs_tol": 0.5,
-    "true_peak_max": -1.0,
-    "tail_silence_s": 0.8,
-    "pause_s": 0.55,
-    "pause_reverse_s": 0.75,
-    "pause_longform_guide": [0.45, 0.65]
-  },
-  "captions": {
-    "max_lines": 2,
-    "position": "bottom",
-    "top_original_text": false,
-    "safe_area": { "x": [0.06, 0.94], "y": [0.80, 0.93] }
-  },
-  "visual": {
-    "broll_min_cuts": 2,
-    "dark_frame_max_ratio": 0.05,
-    "same_composition_max": 0,
-    "priority": ["실사진", "B-roll", "스케치·AI"]
-  },
-  "card": {
-    "description": "네이비 3단 카드 고정 슬롯. 기준 프레임: 그냥 잘 늙어가자꾸나 '물건을 못 버리는 진짜 이유'(sOrw7hhG0Ik) 카드 영역을 9:16으로 잘라 좌표를 정규화했다.",
-    "background_rgb": [9, 19, 31],
-    "background_tol": 26,
-    "slots": {
-      "header":      { "x": [0.0, 1.0],   "y": [0.0, 0.208],  "require": "navy_band" },
-      "badge":       { "x": [0.042, 0.30], "y": [0.022, 0.045], "require": "fill" },
-      "headline":    { "x": [0.04, 0.96], "y": [0.060, 0.185], "require": "ink" },
-      "photo":       { "x": [0.035, 0.963], "y": [0.208, 0.753], "require": "content" },
-      "caption":     { "x": [0.067, 0.641], "y": [0.700, 0.738], "require": "fill" },
-      "source":      { "x": [0.78, 0.96], "y": [0.700, 0.740], "require": "fill" },
-      "footer":      { "x": [0.0, 1.0],   "y": [0.753, 1.0],  "require": "navy_band" },
-      "footer_text": { "x": [0.30, 0.70], "y": [0.945, 0.985], "require": "ink" }
-    },
-    "thresholds": {
-      "slot_tolerance": 0.012,
-      "navy_band_min_ratio": 0.85,
-      "content_min_ratio": 0.85,
-      "content_min_stddev": 12.0,
-      "ring_min_navy_ratio": 0.6,
-      "ink_min_ratio": 0.004,
-      "fill_min_ratio": 0.5,
-      "margin_ink_max_ratio": 0.05,
-      "margin_px_ratio": 0.01
-    }
-  },
-  "photo_template": {
-    "description": "전면 사진 컷. 위 제목 바와 아래 자막의 흰 글씨 유무만 본다. 글자 모양 정밀 판정은 눈으로 한다.",
-    "threshold_note": "수건 v9 실제 12컷: 제목 바 0.0077~0.0153, 자막 0.0213~0.0515, 자막 없는 컷 0.0000 → 제목 0.006, 자막 0.010. 맨 아래 띠는 대학총회 v12 실제 컷에서 밝은 사진 내용이 0.0058~0.0134까지 나와 오탐이 났고, 자막이 실제로 내려간 합성 프레임은 0.0537이었다 → 0.025로 잡았다. 이 검사는 거친 편이라 최종 판정은 눈으로 한다.",
-    "slots": {
-      "title_bar": { "x": [0.06, 0.94], "y": [0.02, 0.10], "require": "ink" },
-      "subtitle":  { "x": [0.06, 0.94], "y": [0.80, 0.93], "require": "ink" }
-    },
-    "thresholds": {
-      "title_white_min": 0.006,
-      "subtitle_white_min": 0.01,
-      "bottom_strip_ratio": 0.04,
-      "bottom_strip_white_max": 0.025
-    }
-  },
-  "atempo": {
-    "justagewell": 1.0,
-    "돈이닿는곳": 1.1,
-    "세상돌아가는꼴tv": 1.1,
-    "조선야사실록": 1.1,
-    "따라하며배우는AI": 1.1,
-    "banned_min": 1.25
-  },
-  "tts_engine": "Supertonic 3 M2",
-  "buffer_days": 3,
-  "review_stall_bypass_hours": 2,
-  "approval": {
-    "source_of_truth": "team_inbox",
-    "app_writes": false,
-    "scope": { "shorts": "대표님 사전 승인", "longform": "대표님 사전 승인", "tistory": "QA 통과 후 자동 공개" }
+  "longform": {
+   "width": 1920,
+   "height": 1080,
+   "fps": 30
   }
+ },
+ "audio": {
+  "lufs": -14.0,
+  "lufs_tol": 0.5,
+  "true_peak_max": -1.0,
+  "tail_silence_s": 0.8,
+  "pause_s": 0.55,
+  "pause_reverse_s": 0.75,
+  "pause_longform_guide": [
+   0.45,
+   0.65
+  ]
+ },
+ "captions": {
+  "max_lines": 2,
+  "position": "bottom",
+  "top_original_text": false,
+  "safe_area": {
+   "x": [
+    0.06,
+    0.94
+   ],
+   "y": [
+    0.8,
+    0.93
+   ]
+  }
+ },
+ "visual": {
+  "broll_min_cuts": 2,
+  "dark_frame_max_ratio": 0.05,
+  "same_composition_max": 0,
+  "priority": [
+   "실사진",
+   "B-roll",
+   "스케치·AI"
+  ]
+ },
+ "card": {
+  "description": "네이비 3단 카드 고정 슬롯. 기준 프레임: 그냥 잘 늙어가자꾸나 '물건을 못 버리는 진짜 이유'(sOrw7hhG0Ik) 카드 영역을 9:16으로 잘라 좌표를 정규화했다.",
+  "background_rgb": [
+   9,
+   19,
+   31
+  ],
+  "background_tol": 26,
+  "slots": {
+   "header": {
+    "x": [
+     0.0,
+     1.0
+    ],
+    "y": [
+     0.0,
+     0.208
+    ],
+    "require": "navy_band"
+   },
+   "badge": {
+    "x": [
+     0.042,
+     0.3
+    ],
+    "y": [
+     0.022,
+     0.045
+    ],
+    "require": "fill"
+   },
+   "headline": {
+    "x": [
+     0.04,
+     0.96
+    ],
+    "y": [
+     0.06,
+     0.185
+    ],
+    "require": "ink"
+   },
+   "photo": {
+    "x": [
+     0.035,
+     0.963
+    ],
+    "y": [
+     0.208,
+     0.753
+    ],
+    "require": "content"
+   },
+   "caption": {
+    "x": [
+     0.067,
+     0.641
+    ],
+    "y": [
+     0.7,
+     0.738
+    ],
+    "require": "fill"
+   },
+   "source": {
+    "x": [
+     0.78,
+     0.96
+    ],
+    "y": [
+     0.7,
+     0.74
+    ],
+    "require": "fill"
+   },
+   "footer": {
+    "x": [
+     0.0,
+     1.0
+    ],
+    "y": [
+     0.753,
+     1.0
+    ],
+    "require": "navy_band"
+   },
+   "footer_text": {
+    "x": [
+     0.3,
+     0.7
+    ],
+    "y": [
+     0.945,
+     0.985
+    ],
+    "require": "ink"
+   }
+  },
+  "thresholds": {
+   "slot_tolerance": 0.012,
+   "navy_band_min_ratio": 0.85,
+   "content_min_ratio": 0.85,
+   "content_min_stddev": 12.0,
+   "ring_min_navy_ratio": 0.6,
+   "ink_min_ratio": 0.004,
+   "fill_min_ratio": 0.5,
+   "margin_ink_max_ratio": 0.05,
+   "margin_px_ratio": 0.01
+  },
+  "headline_color": {
+   "description": "헤드라인 1줄은 노랑, 2줄은 흰색. v10 파일럿에서 순서가 뒤집혀 나왔다.",
+   "yellow_rgb": [
+    250,
+    211,
+    58
+   ],
+   "yellow_tol": 60,
+   "line1_yellow_min": 0.08,
+   "line1_white_max": 0.04,
+   "line2_white_min": 0.05,
+   "line2_yellow_max": 0.1,
+   "optional_note": "배지 옆 회색 주제·날짜 라벨은 선택 사항이라 이 검사에 넣지 않는다."
+  },
+  "caption_pill": {
+   "description": "캡션 필은 한 줄. 글자가 작아 두 줄로 넘치면 안 된다.",
+   "max_lines": 1,
+   "max_height_ratio": 0.038,
+   "font_min_px": 26,
+   "white_min": 225,
+   "band_gap_px": 3
+  }
+ },
+ "photo_template": {
+  "description": "전면 사진 컷. 위 제목 바와 아래 자막의 흰 글씨 유무만 본다. 글자 모양 정밀 판정은 눈으로 한다.",
+  "threshold_note": "수건 v9 실제 12컷: 제목 바 0.0077~0.0153, 자막 0.0213~0.0515, 자막 없는 컷 0.0000 → 제목 0.006, 자막 0.010. 맨 아래 띠는 대학총회 v12 실제 컷에서 밝은 사진 내용이 0.0058~0.0134까지 나와 오탐이 났고, 자막이 실제로 내려간 합성 프레임은 0.0537이었다 → 0.025로 잡았다. 이 검사는 거친 편이라 최종 판정은 눈으로 한다.",
+  "slots": {
+   "title_bar": {
+    "x": [
+     0.06,
+     0.94
+    ],
+    "y": [
+     0.02,
+     0.1
+    ],
+    "require": "ink"
+   },
+   "subtitle": {
+    "x": [
+     0.06,
+     0.94
+    ],
+    "y": [
+     0.8,
+     0.93
+    ],
+    "require": "ink"
+   }
+  },
+  "thresholds": {
+   "title_white_min": 0.006,
+   "subtitle_white_min": 0.01,
+   "bottom_strip_ratio": 0.04,
+   "bottom_strip_white_max": 0.025
+  }
+ },
+ "atempo": {
+  "justagewell": 1.0,
+  "돈이닿는곳": 1.1,
+  "세상돌아가는꼴tv": 1.1,
+  "조선야사실록": 1.1,
+  "따라하며배우는AI": 1.1,
+  "banned_min": 1.25
+ },
+ "tts_engine": "Supertonic 3 M2",
+ "buffer_days": 3,
+ "review_stall_bypass_hours": 2,
+ "approval": {
+  "source_of_truth": "team_inbox",
+  "app_writes": false,
+  "scope": {
+   "shorts": "대표님 사전 승인",
+   "longform": "대표님 사전 승인",
+   "tistory": "QA 통과 후 자동 공개"
+  }
+ }
 }

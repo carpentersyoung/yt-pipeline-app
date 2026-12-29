@@ -5,6 +5,8 @@
 - good_card.png            : 규칙대로 만든 네이비 3단 카드
 - bad_card_no_photo.png    : 사진 슬롯이 비어 있음
 - bad_card_shifted.png     : 사진 패널이 슬롯보다 아래로 밀림
+- bad_card_headline_swapped.png   : 헤드라인 1줄 흰색·2줄 노랑(v10 결함 재현)
+- bad_card_caption_two_lines.png  : 캡션 필에 작은 글씨 두 줄(v10 결함 재현)
 - good_photo.png           : 전면 사진 + 위 제목 + 아래 자막
 - bad_photo_subtitle_low.png : 자막이 안전 구역 밖(맨 아래)으로 내려감
 """
@@ -58,7 +60,9 @@ def navy_canvas(s: dict) -> Image.Image:
     return Image.new("RGB", (W, H), tuple(s["card"]["background_rgb"]))
 
 
-def draw_card(s: dict, photo: bool = True, photo_dy: int = 0, headline: bool = True) -> Image.Image:
+def draw_card(s: dict, photo: bool = True, photo_dy: int = 0, headline: bool = True,
+              headline_order: str = "yw", caption_lines: int = 1,
+              caption_font_ratio: float = 0.5) -> Image.Image:
     im = navy_canvas(s)
     d = ImageDraw.Draw(im)
     slots = s["card"]["slots"]
@@ -75,8 +79,11 @@ def draw_card(s: dict, photo: bool = True, photo_dy: int = 0, headline: bool = T
     if headline:
         hx0, hy0, hx1, hy1 = box("headline")
         maxw = (hx1 - hx0) * 0.98
-        for i, (txt, color) in enumerate((("물건을 못 버리는 진짜 이유", (255, 255, 255)),
-                                          ("아까움이 아니라 보유 효과", (250, 211, 58)))):
+        yellow = (250, 211, 58)
+        white = (255, 255, 255)
+        colors = (yellow, white) if headline_order == "yw" else (white, yellow)
+        for i, (txt, color) in enumerate((("물건을 못 버리는 진짜 이유", colors[0]),
+                                          ("아까움이 아니라 보유 효과", colors[1]))):
             f = fit_font(d, txt, maxw, int((hy1 - hy0) * 0.42))
             d.text((hx0, hy0 + (hy1 - hy0) * (0.02 + 0.50 * i)), txt, font=f, fill=color)
 
@@ -89,6 +96,15 @@ def draw_card(s: dict, photo: bool = True, photo_dy: int = 0, headline: bool = T
 
         cx0, cy0, cx1, cy1 = box("caption")
         d.rounded_rectangle([cx0, cy0, cx1, cy1], radius=10, fill=(250, 211, 58))
+        # 캡션 필 글씨: 기본은 한 줄. 두 줄 시험용은 작은 글씨로 두 줄을 넣는다.
+        fh = int((cy1 - cy0) * caption_font_ratio)
+        if caption_lines == 1:
+            cf = fit_font(d, "자료 사진", (cx1 - cx0) * 0.9, fh)
+            d.text((cx0 + 10, cy0 + (cy1 - cy0 - fh) * 0.45), "자료 사진", font=cf, fill=(255, 255, 255))
+        else:
+            cf = fit_font(d, "자료 사진 출처", (cx1 - cx0) * 0.9, max(12, int(fh * 0.55)))
+            d.text((cx0 + 10, cy0 + 4), "자료 사진", font=cf, fill=(255, 255, 255))
+            d.text((cx0 + 10, cy0 + 4 + int(fh * 0.55) + 6), "출처 표기", font=cf, fill=(255, 255, 255))
         sx0, sy0, sx1, sy1 = box("source")
         d.rounded_rectangle([sx0, sy0, sx1, sy1], radius=8, fill=(35, 45, 65))
         d.text((sx0 + 8, sy0 + 4), "자료 사진", font=font(int((sy1 - sy0) * 0.7)), fill=(230, 230, 230))
@@ -135,6 +151,8 @@ def main() -> int:
         "good_card.png": draw_card(s),
         "bad_card_no_photo.png": draw_card(s, photo=False),
         "bad_card_shifted.png": draw_card(s, photo_dy=90),
+        "bad_card_headline_swapped.png": draw_card(s, headline_order="wy"),
+        "bad_card_caption_two_lines.png": draw_card(s, caption_lines=2, caption_font_ratio=0.35),
         "good_photo.png": draw_photo(s),
         "bad_photo_subtitle_low.png": draw_photo(s, subtitle_low=True),
     }

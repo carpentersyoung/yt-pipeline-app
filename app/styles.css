@@ -123,3 +123,75 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);color:v
   .stepper li + li::before { content: "↓"; align-self: center; margin: 3px 0; }
   .node { min-width: 0; }
 }
+
+/* ---------- 모바일 정리(2026-12-29 지시 4건) ---------- */
+:root{
+  --ink:#0f172a; --muted:#64748b; --line:#e6e9ef; --bg:#f7f8fa;
+  --emerald:#059669; --amber:#b45309; --rose:#dc2626;
+}
+body{background:var(--bg)}
+.wrap{padding:0 12px 48px}
+h1{font-size:19px;letter-spacing:-.4px}
+.sub{font-size:12.5px}
+nav{padding:6px 0 8px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;overflow:visible}
+.tab{display:flex;align-items:center;justify-content:center;gap:3px;padding:8px 2px;font-size:12.5px;white-space:nowrap;border-radius:10px}
+.tab .tn{font-size:11px;opacity:.8;font-weight:700}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);box-shadow:0 2px 6px rgba(15,23,42,.18)}
+
+/* 진행 요약 카드 */
+.summary{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px rgba(15,23,42,.05);margin:0 0 16px}
+.sum-left{display:flex;align-items:baseline;gap:8px;margin:0 0 9px}
+.sum-pct{font-size:26px;font-weight:800;letter-spacing:-.6px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sum-sub{font-size:13px;font-weight:600;color:var(--muted)}
+.sum-bar{height:8px;background:#eef2f7;border-radius:999px;overflow:hidden}
+.sum-bar i{display:block;height:100%;width:0;background:var(--emerald);border-radius:999px;transition:width .3s}
+
+/* 스테퍼: 테두리·화살표 가볍게 */
+.stepper{gap:0;padding:2px 0 6px}
+.stepper li + li::before{content:"›";color:#cbd5e1;margin:0 3px;font-size:16px}
+.node{border:1px solid #e8ebf1;box-shadow:0 1px 2px rgba(15,23,42,.04);border-radius:11px;padding:8px 10px;background:#fff}
+.node .nm{font-size:12.5px;color:var(--ink)}
+.node .sl{font-size:10.5px;color:var(--muted)}
+.node.st-done{border-color:#a7e3c8}
+.node.st-done .dot{background:var(--emerald)}
+.node.st-run{border-color:#fcd9a4;box-shadow:0 0 0 2px rgba(180,83,9,.10)}
+.node.st-run .dot{background:var(--amber)}
+.node.st-block{border-color:#f5b5b5}
+.node.st-block .dot{background:var(--rose)}
+.node.st-wait .dot{background:#cbd5e1}
+
+/* 단계 카드: 한 줄 좌우 정렬 */
+.steptools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.stepnote{font-size:11.5px;color:var(--muted)}
+#stageList{margin-top:2px}
+.card.stage{padding:0;border-radius:12px;overflow:hidden;border:1px solid var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04);background:#fff}
+.card.stage+.card.stage{margin-top:8px}
+.shead{display:flex;align-items:center;gap:10px;width:100%;padding:12px 14px;border:0;background:transparent;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.shead:active{background:#f8fafc}
+.sdot{flex:0 0 auto;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11.5px;font-weight:800;color:#fff;background:#cbd5e1}
+.snum{flex:0 0 auto;font-size:12px;font-weight:800;color:#94a3b8;font-variant-numeric:tabular-nums;letter-spacing:.3px}
+.sname-main{flex:1 1 auto;min-width:0;font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbadge{flex:0 0 auto;font-size:11px;font-weight:700;border-radius:999px;padding:3px 9px;background:#f1f5f9;color:var(--muted)}
+.stage.st-done .sdot{background:var(--emerald)}
+.stage.st-done .sbadge{background:#ecfdf5;color:#047857}
+.stage.st-run .sdot{background:var(--amber)}
+.stage.st-run .sbadge{background:#fffbeb;color:var(--amber)}
+.stage.st-block .sdot{background:var(--rose)}
+.stage.st-block .sbadge{background:#fef2f2;color:#b91c1c}
+.sdetail{display:none;padding:0 14px 12px;border-top:1px solid #f1f5f9}
+.card.stage.open .sdetail{display:block}
+.sdetail .kv{margin:10px 0 0}
+.sdetail .kv b{flex:0 0 74px}
+
+/* 접힘 정보 */
+.info{margin:16px 0 0;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.info summary{font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.info p{font-size:12px;color:var(--muted);margin:8px 0 0;line-height:1.6}
+
+@media(max-width:420px){
+  h1{font-size:17px}
+  .tab{font-size:12px}
+  .sname-main{font-size:13.5px}
+  .card,.summary{border-radius:12px}
+}

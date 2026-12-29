@@ -21,24 +21,26 @@
   </header>
 
   <nav><div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="board" aria-selected="true">① 공정 보드</button>
-    <button class="tab" role="tab" data-tab="cuts" aria-selected="false">② 컷 보기</button>
-    <button class="tab" role="tab" data-tab="compare" aria-selected="false">③ 기준 프레임 비교</button>
-    <button class="tab" role="tab" data-tab="rules" aria-selected="false">④ 규칙표</button>
-    <button class="tab" role="tab" data-tab="approve" aria-selected="false">⑤ 승인·반려</button>
+    <button class="tab" role="tab" data-tab="board" aria-selected="true" aria-label="공정 보드"><span class="tn">①</span>보드</button>
+    <button class="tab" role="tab" data-tab="cuts" aria-selected="false" aria-label="컷 보기"><span class="tn">②</span>컷</button>
+    <button class="tab" role="tab" data-tab="compare" aria-selected="false" aria-label="기준 프레임 비교"><span class="tn">③</span>비교</button>
+    <button class="tab" role="tab" data-tab="rules" aria-selected="false" aria-label="규칙표"><span class="tn">④</span>규칙</button>
+    <button class="tab" role="tab" data-tab="approve" aria-selected="false" aria-label="승인·반려"><span class="tn">⑤</span>승인</button>
   </div></nav>
 
   <section id="board" class="on">
-    <h2>한 편이 나가기까지 10단계</h2>
-    <p class="lead">담당 이름은 <code>config/role_assignments.json</code>, 단계 내용은 <code>config/stages.json</code> 에서 읽습니다. 카드를 누르면 입력·출력·통과 조건이 열립니다.</p>
-    <div class="stepperwrap">
-      <div class="progline">
-        <div class="progbar" role="img" aria-label="완료 진행률"><i id="progFill"></i></div>
-        <span class="progtxt" id="progTxt">0/10 완료 · 0%</span>
-        <button class="chip" id="demoChip" aria-pressed="false">상태 예시 보기</button>
+    <div class="summary">
+      <div class="sum-left">
+        <span class="sum-pct" id="sumPct">0%</span>
+        <span class="sum-sub" id="sumSub">0/10 완료</span>
       </div>
-      <ol class="stepper" id="stepper" aria-label="10단계 진행"></ol>
-      <p class="stepnote" id="stepNote">단계 상태는 <code>config/stages.json</code> 의 <code>status</code> 값을 그대로 씁니다(없으면 대기). 지금은 상태 값이 없어 전부 대기입니다. 오른쪽 단추를 누르면 색 구분을 예시로 볼 수 있습니다.</p>
+      <div class="sum-bar"><i id="progFill"></i></div>
+    </div>
+    <h2>한 편이 나가기까지 10단계</h2>
+    <ol class="stepper" id="stepper" aria-label="10단계 진행"></ol>
+    <div class="steptools">
+      <button class="chip" id="demoChip" aria-pressed="false">상태 예시 보기</button>
+      <span class="stepnote" id="stepNote">단계를 누르면 그 카드가 열립니다.</span>
     </div>
     <div id="stageList"></div>
   </section>
@@ -77,9 +79,12 @@
     <p class="lead">확정 숫자와 지금 상태입니다. <span class="b code">코드</span>는 스크립트가 막는 것, <span class="b eye">눈</span>은 사람이 보는 것, <span class="b warn">문서</span>는 문서에만 있는 것, <span class="b bad">폐기</span>는 옛 값입니다.</p>
     <div class="chips" id="ruleChips"></div>
     <div class="tablewrap"><table id="ruleTable"><thead><tr><th>항목</th><th>기준</th><th>근거</th><th>상태</th></tr></thead><tbody></tbody></table></div>
+    <details class="info">
+      <summary>정보</summary>
+      <p>담당 이름은 <code>config/role_assignments.json</code>, 단계 내용은 <code>config/stages.json</code> 에서 읽습니다. 숫자는 <code>config/rules.json</code> 한 곳에만 있습니다.</p>
+    </details>
   </section>
-
-  <section id="approve">
+<section id="approve">
     <h2>승인·반려</h2>
     <p class="lead">승인 원본은 <code>team_inbox</code> 한 곳입니다. 이 화면은 기록을 만들지 않고, 붙여 넣을 한 덩이만 만들어 줍니다. 승인 범위: 쇼츠·롱폼 모두 대표님 사전 승인, 티스토리는 QA 통과 후 자동 공개.</p>
     <div class="card">

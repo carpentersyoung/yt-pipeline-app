@@ -104,6 +104,78 @@ def band_outside(w: int, h: int, box: tuple[int, int, int, int], frac: float) ->
     ]
 
 
+def color_mask(a: np.ndarray, rgb: list[int], tol: int) -> np.ndarray:
+    d = np.abs(a - np.array(rgb, dtype=np.int16)).sum(axis=2)
+    return d <= tol * 3
+
+
+def text_bands(rows: np.ndarray, min_h: int, gap: int) -> list[int]:
+    """흰 글씨가 있는 행 구간(줄)의 높이 목록."""
+    bands = []
+    run = 0
+    blank = 0
+    for v in rows:
+        if v:
+            run += 1
+            blank = 0
+        else:
+            if run:
+                if run >= min_h:
+                    bands.append(run)
+                run = 0
+            blank += 1
+    if run >= min_h:
+        bands.append(run)
+    return bands
+
+
+def check_headline_color(a: np.ndarray, spec: dict) -> list[str]:
+    """헤드라인 1줄은 노랑, 2줄은 흰색이어야 한다(v10 파일럿 결함)."""
+    hc = spec["card"].get("headline_color")
+    if not hc:
+        return []
+    h, w = a.shape[:2]
+    slot = spec["card"]["slots"]["headline"]
+    x0, y0, x1, y1 = rect(slot, w, h)
+    mid = (y0 + y1) // 2
+    yellow = color_mask(a, hc["yellow_rgb"], hc["yellow_tol"])
+    white = white_text_mask(a)
+    up_y = float(yellow[y0:mid, x0:x1].mean())
+    up_w = float(white[y0:mid, x0:x1].mean())
+    dn_y = float(yellow[mid:y1, x0:x1].mean())
+    dn_w = float(white[mid:y1, x0:x1].mean())
+    errs = []
+    if up_y < hc["line1_yellow_min"] or up_w > hc["line1_white_max"]:
+        errs.append(f"HEADLINE_COLOR_ORDER: 1줄이 노랑이 아님 (노랑 {up_y:.3f} / 흰색 {up_w:.3f})")
+    if dn_w < hc["line2_white_min"] or dn_y > hc["line2_yellow_max"]:
+        errs.append(f"HEADLINE_COLOR_ORDER: 2줄이 흰색이 아님 (흰색 {dn_w:.3f} / 노랑 {dn_y:.3f})")
+    return errs
+
+
+def check_caption_pill(a: np.ndarray, spec: dict) -> list[str]:
+    """캡션 필은 한 줄. 두 줄이거나 글자가 작으면 막는다."""
+    cp = spec["card"].get("caption_pill")
+    if not cp:
+        return []
+    h, w = a.shape[:2]
+    slot = spec["card"]["slots"]["caption"]
+    x0, y0, x1, y1 = rect(slot, w, h)
+    sub = a[y0:y1, x0:x1]
+    white = (sub[:, :, 0] > cp["white_min"]) & (sub[:, :, 1] > cp["white_min"]) & (sub[:, :, 2] > cp["white_min"])
+    rows = white.mean(axis=1) > 0.004
+    bands = text_bands(rows, 4, cp["band_gap_px"])
+    errs = []
+    if len(bands) > cp["max_lines"]:
+        errs.append(f"CAPTION_TWO_LINES: 캡션 필이 {len(bands)}줄 (한 줄이어야 함)")
+    tallest = max(bands) if bands else 0
+    if bands and tallest < cp["font_min_px"]:
+        errs.append(f"CAPTION_FONT_TOO_SMALL: 글자 높이 {tallest}px < {cp['font_min_px']}px")
+    slot_h = (slot["y"][1] - slot["y"][0])
+    if slot_h > cp["max_height_ratio"] + 1e-9:
+        errs.append(f"CAPTION_PILL_TOO_TALL: 높이 {slot_h:.3f} > {cp['max_height_ratio']}")
+    return errs
+
+
 def check_card(a: np.ndarray, spec: dict) -> tuple[list[str], list[dict], list[str]]:
     h, w = a.shape[:2]
     card = spec["card"]
@@ -147,6 +219,11 @@ def check_card(a: np.ndarray, spec: dict) -> tuple[list[str], list[dict], list[s
         rows.append({"slot": name, "box": box, "require": req, "ok": ok, "detail": reason, **{k: r[k] for k in ("navy", "content", "fill", "ink", "white", "stddev")}})
         if not ok:
             errors.append(f"SLOT_{name.upper()}_FAIL: {reason}")
+
+    # 헤드라인 색 순서(1줄 노랑 · 2줄 흰색)
+    errors += check_headline_color(a, spec)
+    # 캡션 필 한 줄
+    errors += check_caption_pill(a, spec)
 
     # 사진 패널이 슬롯 밖으로 넘쳤는지: 슬롯 바깥 띠는 다시 네이비여야 한다
     photo_box = rect(card["slots"]["photo"], w, h)
