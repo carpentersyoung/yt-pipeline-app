@@ -95,6 +95,7 @@ def build_job_episodes() -> list[dict]:
         if os.path.exists(sp):
             with open(sp, encoding="utf-8") as f:
                 src = json.load(f)
+        # 컷별 결과는 이 저장소 게이트 형식(results)에만 있다. 영상 쪽 gate_report 는 checks 로 요약한다.
         cuts = []
         for res in r.get("results", []):
             cuts.append({
@@ -104,14 +105,21 @@ def build_job_episodes() -> list[dict]:
                 "status": res.get("status"),
                 "at": res.get("at"),
             })
+        errs = r.get("errors") or []
         out.append({
             "key": name,
-            "brand": src.get("brand") or name,
+            "brand": src.get("brand") or r.get("brand") or name,
             "title": src.get("title") or "",
             "duration": r.get("duration"),
             "status": r.get("status", "NO_GATE"),
             "source": "job_dir",
-            "job_id": name,
+            "job_id": r.get("job_id") or name,
+            "generated_at": r.get("generated_at"),
+            "source_mp4": r.get("source_mp4") or (src.get("video") if src else None),
+            "source_sha256": r.get("source_sha256"),
+            "receipt_mp4": r.get("receipt_mp4"),
+            "error_count": len(errs) if isinstance(errs, list) else (1 if errs else 0),
+            "errors": errs if isinstance(errs, list) else [str(errs)],
             "gate": {},
             "cuts": cuts,
         })
