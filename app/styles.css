@@ -118,10 +118,13 @@ footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);color:v
 .node.st-wait { opacity: .85; }
 .stepnote { margin: 8px 0 0; font-size: 12px; color: #6b7688; }
 @media (max-width: 640px) {
-  .stepper { flex-direction: column; align-items: stretch; overflow: visible; }
-  .stepper li { flex-direction: column; align-items: stretch; }
-  .stepper li + li::before { content: "↓"; align-self: center; margin: 3px 0; }
-  .node { min-width: 0; }
+  /* 모바일에서는 스테퍼를 한 줄 가로 스크롤 띠로 둔다(세로로 쌓으면 아래 카드와 겹쳐 길어짐) */
+  .stepper { flex-direction: row; align-items: stretch; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 4px; }
+  .stepper::-webkit-scrollbar { display: none; }
+  .stepper li { flex: 0 0 auto; flex-direction: row; }
+  .stepper li + li::before { content: "›"; margin: 0 3px; align-self: center; }
+  .node { min-width: 92px; }
 }
 
 /* ---------- 모바일 정리(2026-12-29 지시 4건) ---------- */
@@ -194,4 +197,13 @@ nav{padding:6px 0 8px}
   .tab{font-size:12px}
   .sname-main{font-size:13.5px}
   .card,.summary{border-radius:12px}
+}
+
+@media (max-width: 640px){
+  .stepper{flex-direction:row;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .stepper::-webkit-scrollbar{display:none}
+  .stepper li{flex:0 0 auto}
+  .stepper li + li::before{content:"›";margin:0 3px}
+  .node{min-width:92px;padding:7px 9px}
+  .node .nm{font-size:12px}
 }
