@@ -118,14 +118,19 @@
   }
   function approvalBox(job) {
     var wrap = el("div", "qappr");
-    var note = el("span", "qappr-note", "승인·반려를 누르면 기록 JSON 만 만들어집니다. 저장·게시는 하지 않습니다.");
+    var note = el("span", "qappr-note", "승인·반려를 누르면 기록만 만들어집니다. 저장·게시는 하지 않습니다.");
     var memo = el("input", "qmemo");
     memo.type = "text";
     memo.placeholder = "메모(반려할 때는 꼭)";
     var btnOk = el("button", "qbtn ok", "승인");
     var btnNo = el("button", "qbtn bad", "반려");
+    var done = el("div", "qappr-done");
+    done.hidden = true;
+    var fold = el("details", "qappr-fold");
+    fold.hidden = true;
+    fold.appendChild(el("summary", null, "기록 내용 접어서 보기"));
     var pre = el("pre", "qrec");
-    pre.hidden = true;
+    fold.appendChild(pre);
     function make(action) {
       var memoVal = (memo.value || "").trim();
       if (action === "반려" && !memoVal) {
@@ -135,8 +140,11 @@
       }
       var rec = approvalRecord(job, action, memoVal);
       pre.textContent = JSON.stringify(rec, null, 1);
-      pre.hidden = false;
-      note.textContent = "파일 이름: " + rec.file_name + " — team_inbox에 이 이름으로 올리면 그게 원본이 됩니다.";
+      done.textContent = action + " 기록이 만들어졌습니다 · " + rec.file_name;
+      done.hidden = false;
+      fold.hidden = false;
+      fold.open = false;
+      note.textContent = "저장·게시는 하지 않습니다. team_inbox에 이 이름으로 올리면 그게 원본이 됩니다.";
     }
     btnOk.type = "button"; btnNo.type = "button";
     btnOk.addEventListener("click", function () { make("승인"); });
@@ -145,7 +153,8 @@
     row.appendChild(memo); row.appendChild(btnOk); row.appendChild(btnNo);
     wrap.appendChild(row);
     wrap.appendChild(note);
-    wrap.appendChild(pre);
+    wrap.appendChild(done);
+    wrap.appendChild(fold);
     return wrap;
   }
   function videoButton(job, cls) {
@@ -665,7 +674,12 @@
       at: localStamp(new Date())
     };
     out.value = JSON.stringify(rec, null, 1);
-    apprNote.textContent = "만들었습니다. 파일 이름은 " + recFileName(rec) + " 입니다. team_inbox에 이 이름으로 올리면 그게 원본이 됩니다. 이 화면은 저장하지 않습니다.";
+    var fn = recFileName(rec);
+    var doneLine = document.getElementById("apprDone");
+    var fold = document.getElementById("apprFold");
+    if (doneLine) { doneLine.textContent = action + " 기록이 만들어졌습니다 · " + fn; doneLine.hidden = false; }
+    if (fold) { fold.hidden = false; fold.open = false; }
+    apprNote.textContent = "저장·게시는 하지 않습니다. team_inbox에 이 이름으로 올리면 그게 원본이 됩니다.";
   }
   // 승인 기록 파일 이름 규칙: approval_<편키>_<컷번호>_<승인|반려>_<YYYYMMDD-HHMM>.json
   function recFileName(rec) {

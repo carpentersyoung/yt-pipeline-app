@@ -155,8 +155,12 @@
         <button class="btn ok" id="btnOk">승인 기록 만들기</button>
         <button class="btn no" id="btnNo">반려 기록 만들기</button>
       </div>
-      <div class="field"><label for="out">team_inbox에 저장할 내용</label><textarea id="out" rows="6" readonly placeholder="위에서 만들면 여기에 나옵니다."></textarea></div>
-      <div class="btns"><button class="btn ghost" id="btnCopy">복사</button><button class="btn ghost" id="btnDl">파일로 내려받기</button></div>
+      <div class="doneline" id="apprDone" hidden></div>
+      <details class="fold" id="apprFold" hidden>
+        <summary>기록 내용 접어서 보기</summary>
+        <div class="field"><label for="out">team_inbox에 저장할 내용</label><textarea id="out" rows="6" readonly placeholder="위에서 만들면 여기에 나옵니다."></textarea></div>
+        <div class="btns"><button class="btn ghost" id="btnCopy">복사</button><button class="btn ghost" id="btnDl">파일로 내려받기</button></div>
+      </details>
       <div class="note" id="apprNote">아직 아무것도 만들지 않았습니다.</div>
     </div>
     <h2 style="margin-top:18px">team_inbox에서 가져온 기록</h2>
