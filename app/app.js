@@ -544,7 +544,7 @@
       refImg.style.display = "none";
       var box = document.getElementById("refFrame");
       if (box && !document.getElementById("refMissing")) {
-        var m = el("div", "empty", "기준 프레임 그림은 공개 저장소에 넣지 않았습니다(대표님 확정). 로컬 reference/reference-card.png 를 두면 여기에 보입니다. 아래 초록 슬롯 좌표는 config/rules.json 값이라 그림이 없어도 그대로 그립니다.");
+        var m = el("div", "empty", "기준 프레임 그림은 공개 저장소에 넣지 않았습니다(내부 방침). 로컬 reference/reference-card.png 를 두면 여기에 보입니다. 아래 초록 슬롯 좌표는 config/rules.json 값이라 그림이 없어도 그대로 그립니다.");
         m.id = "refMissing";
         box.appendChild(m);
       }
@@ -569,7 +569,7 @@
       refImg.style.display = "none";
       var box = document.getElementById("refFrame");
       if (box && !document.getElementById("refMissing")) {
-        var m = el("div", "empty", "기준 프레임 그림은 공개 저장소에 넣지 않았습니다(대표님 확정). 로컬 reference/reference-card.png 를 두면 여기에 보입니다. 아래 초록 슬롯 좌표는 config/rules.json 값이라 그림이 없어도 그대로 그립니다.");
+        var m = el("div", "empty", "기준 프레임 그림은 공개 저장소에 넣지 않았습니다(내부 방침). 로컬 reference/reference-card.png 를 두면 여기에 보입니다. 아래 초록 슬롯 좌표는 config/rules.json 값이라 그림이 없어도 그대로 그립니다.");
         m.id = "refMissing";
         box.appendChild(m);
       }
