@@ -94,6 +94,96 @@
     stageCards.push({ card: card, det: { open: false } , openFn: function () { card.classList.add("open"); head.setAttribute("aria-expanded", "true"); } });
   });
 
+  /* ---------- 승인 기록 만들기 (저장·게시 안 함) ---------- */
+  function localStamp(d) {
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
+  function approvalStamp(d) {
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + "-" + p2(d.getHours()) + p2(d.getMinutes());
+  }
+  function approvalRecord(job, action, memo) {
+    var now = new Date();
+    var rec = {
+      episode: job.title || "",
+      episode_key: job.id || "",
+      action: action,
+      memo: memo || "",
+      actor: (ROLES.owner_approval && ROLES.owner_approval.owner) || "대표님",
+      at: localStamp(now)
+    };
+    rec.file_name = "approval_" + (job.id || "job") + "_" + action + "_" + approvalStamp(now) + ".json";
+    return rec;
+  }
+  function approvalBox(job) {
+    var wrap = el("div", "qappr");
+    var note = el("span", "qappr-note", "승인·반려를 누르면 기록 JSON 만 만들어집니다. 저장·게시는 하지 않습니다.");
+    var memo = el("input", "qmemo");
+    memo.type = "text";
+    memo.placeholder = "메모(반려할 때는 꼭)";
+    var btnOk = el("button", "qbtn ok", "승인");
+    var btnNo = el("button", "qbtn bad", "반려");
+    var pre = el("pre", "qrec");
+    pre.hidden = true;
+    function make(action) {
+      var memoVal = (memo.value || "").trim();
+      if (action === "반려" && !memoVal) {
+        note.textContent = "반려할 때는 메모가 있어야 합니다.";
+        memo.focus();
+        return;
+      }
+      var rec = approvalRecord(job, action, memoVal);
+      pre.textContent = JSON.stringify(rec, null, 1);
+      pre.hidden = false;
+      note.textContent = "파일 이름: " + rec.file_name + " — team_inbox에 이 이름으로 올리면 그게 원본이 됩니다.";
+    }
+    btnOk.type = "button"; btnNo.type = "button";
+    btnOk.addEventListener("click", function () { make("승인"); });
+    btnNo.addEventListener("click", function () { make("반려"); });
+    var row = el("div", "qappr-row");
+    row.appendChild(memo); row.appendChild(btnOk); row.appendChild(btnNo);
+    wrap.appendChild(row);
+    wrap.appendChild(note);
+    wrap.appendChild(pre);
+    return wrap;
+  }
+  function videoButton(job, cls) {
+    if (!job.link || !job.link.url) return null;
+    var a = el("a", cls || "qbtn video", "▶ " + (job.link.label || "영상 보기"));
+    a.href = job.link.url;
+    a.target = "_blank";
+    a.rel = "noopener";
+    return a;
+  }
+  function linkLine(job) {
+    if (!job.link || !job.link.url) return null;
+    var d = el("div", "qlink");
+    d.appendChild(el("span", "qlink-label", "드라이브 링크 "));
+    var a = el("a", null, job.link.url);
+    a.href = job.link.url; a.target = "_blank"; a.rel = "noopener";
+    d.appendChild(a);
+    if (job.file) d.appendChild(el("div", "qfile", "파일: " + job.file));
+    return d;
+  }
+
+  /* ---------- 큐 합산 진행률 (0/10 막대 대체) ---------- */
+  function drawQueueProgress() {
+    var pctEl = document.getElementById("sumPct");
+    var subEl = document.getElementById("sumSub");
+    var fill = document.getElementById("progFill");
+    var jobs = QUEUE.jobs || [];
+    if (!jobs.length) return;
+    var sum = 0;
+    jobs.forEach(function (j) { sum += Number(j.stage || 0); });
+    var avg = sum / jobs.length;
+    var pct = Math.round((avg / 10) * 100);
+    if (pctEl) pctEl.textContent = pct + "%";
+    if (subEl) subEl.textContent = "큐 평균 " + (Math.round(avg * 10) / 10) + "/10단계 · " + jobs.length + "편";
+    if (fill) fill.style.width = pct + "%";
+  }
+  drawQueueProgress();
+
   /* ---------- KPI 4칸 ---------- */
   (function renderKpi() {
     var box = document.getElementById("kpiRow");
@@ -103,7 +193,7 @@
     var items = [
       { label: "진행 중", value: count("진행 중"), cls: "k-run" },
       { label: "대기", value: count("대기"), cls: "k-wait" },
-      { label: "막힘", value: count("막힘"), cls: "k-block" },
+      { label: "막힘·보류", value: count("막힘") + count("보류"), cls: "k-block" },
       { label: "완료", value: count("완료"), cls: "k-done" }
     ];
     items.forEach(function (it) {
@@ -111,6 +201,34 @@
       d.appendChild(el("span", "knum", String(it.value)));
       d.appendChild(el("span", "klabel", it.label));
       box.appendChild(d);
+    });
+  })();
+
+  /* ---------- 최근 완성·승인 대기 ---------- */
+  (function renderRecent() {
+    var box = document.getElementById("recentList");
+    if (!box) return;
+    var jobs = (QUEUE.jobs || []).filter(function (j) { return j.link && j.link.url; });
+    if (!jobs.length) {
+      box.appendChild(el("p", "lead", "영상이 나온 편이 아직 없습니다."));
+      return;
+    }
+    jobs.forEach(function (j) {
+      var card = el("div", "rcard");
+      var top = el("div", "rcard-top");
+      top.appendChild(el("span", "rcard-title", j.title || j.id));
+      var stCls = j.status === "막힘" ? "st-block" : (j.status === "완료" ? "st-done" : (j.status === "진행 중" ? "st-run" : "st-wait"));
+      top.appendChild(el("span", "qbadge " + stCls, j.state || j.status || ""));
+      card.appendChild(top);
+      if (j.note) card.appendChild(el("p", "rcard-note", j.note));
+      var btns = el("div", "rbtns");
+      var v = videoButton(j, "qbtn video wide");
+      if (v) btns.appendChild(v);
+      card.appendChild(btns);
+      var ll = linkLine(j);
+      if (ll) card.appendChild(ll);
+      card.appendChild(approvalBox(j));
+      box.appendChild(card);
     });
   })();
 
@@ -131,11 +249,13 @@
       var head = el("button", "qhead-btn");
       head.type = "button";
       head.setAttribute("aria-expanded", "false");
-      head.appendChild(el("span", "qch", chName));
-      head.appendChild(el("span", "qtitle", j.title || j.id));
-      head.appendChild(el("span", "qstage", (j.stage ? j.stage + "단계" : "")));
-      var cls = j.status === "진행 중" ? "st-run" : (j.status === "막힘" ? "st-block" : (j.status === "완료" ? "st-done" : "st-wait"));
-      head.appendChild(el("span", "qbadge " + cls, j.status || "대기"));
+      var top = el("div", "qhead-top");
+      top.appendChild(el("span", "qch", chName));
+      top.appendChild(el("span", "qstage", (j.stage ? j.stage + "단계" : "")));
+      var stCls = j.status === "막힘" ? "st-block" : (j.status === "완료" ? "st-done" : (j.status === "진행 중" ? "st-run" : "st-wait"));
+      top.appendChild(el("span", "qbadge " + stCls, j.state || j.status || "대기"));
+      head.appendChild(top);
+      head.appendChild(el("div", "qtitle", j.title || j.id));
       item.appendChild(head);
       var body = el("div", "qbody");
       var kv = el("div", "kv");
@@ -146,14 +266,11 @@
         kv.appendChild(d);
       });
       body.appendChild(kv);
-      if (j.link && j.link.url) {
-        var a = el("a", "qgo", j.link.label || "바로 가기 ↗");
-        a.href = j.link.url; a.target = "_blank"; a.rel = "noopener";
-        a.style.display = "inline-block"; a.style.textDecoration = "none";
-        body.appendChild(a);
-      }
+      var row = el("div", "qbtns");
+      var v = videoButton(j);
+      if (v) row.appendChild(v);
       if (j.stage) {
-        var go = el("button", "qgo", "그 단계 카드 열기");
+        var go = el("button", "qbtn", "그 단계 카드 열기");
         go.type = "button";
         go.addEventListener("click", function () {
           var idx = Math.max(0, Math.min(stageCards.length - 1, j.stage - 1));
@@ -162,8 +279,12 @@
           card.classList.add("open");
           card.scrollIntoView({ behavior: "smooth", block: "center" });
         });
-        body.appendChild(go);
+        row.appendChild(go);
       }
+      body.appendChild(row);
+      var ll = linkLine(j);
+      if (ll) body.appendChild(ll);
+      body.appendChild(approvalBox(j));
       item.appendChild(body);
       head.addEventListener("click", function () {
         var open = item.classList.toggle("open");
@@ -220,10 +341,8 @@
       li.appendChild(b);
       box.appendChild(li);
     });
-    var pct = STAGES.length ? Math.round((done / STAGES.length) * 100) : 0;
-    document.getElementById("progFill").style.width = pct + "%";
-    document.getElementById("sumPct").textContent = pct + "%";
-    document.getElementById("sumSub").textContent = done + "/" + STAGES.length + " 완료";
+    // 위쪽 진행 바는 편별 큐 합산 진행률을 쓴다(단일 0/10 막대는 중복이라 뺐다).
+    drawQueueProgress();
   }
   drawStepper();
   document.getElementById("demoChip").addEventListener("click", function () {
@@ -543,7 +662,7 @@
       action: action,
       memo: memo,
       actor: (ROLES.owner_approval && ROLES.owner_approval.owner) || "대표님",
-      at: new Date().toISOString().slice(0, 16).replace("T", " ")
+      at: localStamp(new Date())
     };
     out.value = JSON.stringify(rec, null, 1);
     apprNote.textContent = "만들었습니다. 파일 이름은 " + recFileName(rec) + " 입니다. team_inbox에 이 이름으로 올리면 그게 원본이 됩니다. 이 화면은 저장하지 않습니다.";

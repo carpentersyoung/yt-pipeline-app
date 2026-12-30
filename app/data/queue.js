@@ -1,44 +1,58 @@
 // 자동 생성 파일. 고치지 말고 config/*.json 을 고친 뒤 tools/build_data.py 를 다시 실행하세요.
 window.APP_QUEUE = {
- "updated_at": "2026-12-30 11:26",
- "note": "여러 영상 작업을 한 줄씩 쌓는 큐. 상태: 진행 중 / 대기 / 막힘 / 완료. 이 파일만 고치면 화면이 따라온다.",
+ "updated_at": "2026-12-30 11:50",
+ "note": "여러 영상 작업을 한 줄씩 쌓는 큐. status 는 칸(KPI) 분류, state 는 화면에 그대로 보이는 사실 문구다. 이 파일만 고치면 화면이 따라온다.",
  "jobs": [
   {
    "id": "towel_v13",
    "channel": "justagewell",
    "title": "수건, 언제 버릴까 (v13)",
-   "stage": 8,
+   "stage": 9,
    "status": "진행 중",
+   "state": "공개 승인 대기",
    "owner": "영상",
-   "updated_at": "2026-12-30 11:10",
-   "note": "공개 게시 완료 영수증 대기",
-   "next": "게시 후 영수증 첨부",
+   "updated_at": "2026-12-30 11:50",
+   "note": "완성·게이트 PASS. 공개는 대표님 확인 대기",
+   "next": "공개 승인 후 게시 영수증 첨부",
    "link": {
-    "label": "승인·게시 대기 ↗",
+    "label": "영상 보기",
     "url": "https://drive.google.com/file/d/1TtQtTx9oyV3IPlTravJ5mivELMRYXd99/view"
-   }
+   },
+   "file": "20261229_피클최종_쇼츠_파일럿_수건_v13_1080x1920.mp4"
   },
   {
-   "id": "cartax_v13",
-   "channel": "돈이닿는곳",
-   "title": "자동차세 연납 (v13 재제작)",
-   "stage": 5,
-   "status": "대기",
-   "owner": "영상",
-   "updated_at": "2026-12-30 10:40",
-   "note": "v13 거푸집으로 재제작 대기",
-   "next": "재렌더 후 좌표 게이트"
-  },
-  {
-   "id": "campus_v13",
+   "id": "campus_v15",
    "channel": "세상돌아가는꼴tv",
-   "title": "대학총회 (v13 재제작)",
-   "stage": 5,
-   "status": "대기",
+   "title": "대학총회 (v15)",
+   "stage": 9,
+   "status": "진행 중",
+   "state": "검수 대기(PASS)",
    "owner": "영상",
-   "updated_at": "2026-12-30 10:40",
-   "note": "v13 거푸집으로 재제작 대기",
-   "next": "재렌더 후 좌표 게이트"
+   "updated_at": "2026-12-30 11:46",
+   "note": "기술 게이트 PASS · hook 첫 줄 보강본",
+   "next": "최종 검수 후 공개 승인 요청",
+   "link": {
+    "label": "영상 보기",
+    "url": "https://drive.google.com/file/d/13fKwWK6hzZjB54R2tnKeQji-bzA-fEyx/view"
+   },
+   "file": "20261230_피클최종_쇼츠_대학총회_v15_1080x1920.mp4"
+  },
+  {
+   "id": "cartax_v16",
+   "channel": "돈이닿는곳",
+   "title": "자동차세 연납 (v16)",
+   "stage": 6,
+   "status": "진행 중",
+   "state": "검수 대기",
+   "owner": "영상",
+   "updated_at": "2026-12-30 11:46",
+   "note": "v15 수치 모순(5% vs 4.58%) 적발 → v16 재렌더 중",
+   "next": "v16 렌더 후 좌표·수치 게이트",
+   "link": {
+    "label": "v15 영상(참고)",
+    "url": "https://drive.google.com/file/d/1OFnrnHvmEuK5DMaZroszJ-VhBAU1oQc3/view"
+   },
+   "file": "20261230_피클최종_쇼츠_자동차세_v15_1080x1920.mp4"
   },
   {
    "id": "awudong_v7",
@@ -46,10 +60,11 @@ window.APP_QUEUE = {
    "title": "조선 야사실록 (v7)",
    "stage": 6,
    "status": "막힘",
+   "state": "보류",
    "owner": "영상",
    "updated_at": "2026-12-29 21:00",
    "note": "어우동 편 보류 유지 — 템플릿 미적용 지적으로 중단",
-   "next": "대표님 재개 지시 대기"
+   "next": "재개 지시 대기"
   },
   {
    "id": "longform_v4",
@@ -58,9 +73,10 @@ window.APP_QUEUE = {
    "title": "롱폼 1호 v4 · AI 기억 왜곡",
    "stage": 7,
    "status": "대기",
+   "state": "v3.2 정밀 검수 대기",
    "owner": "영상",
    "updated_at": "2026-12-30 11:00",
-   "note": "v3.2 정밀 검수 대기",
+   "note": "v3.2 규칙 적용 후 정밀 검수 대기",
    "next": "검수 후 승인 요청"
   }
  ],

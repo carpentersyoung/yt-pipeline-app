@@ -459,3 +459,34 @@ h2.qhead{margin-top:22px}
 .tstat.st-run{background:rgba(245,158,11,.18);color:#fcd34d}
 .tstat.st-block{background:rgba(239,68,68,.18);color:#fca5a5}
 .tstat.st-done{background:rgba(16,185,129,.16);color:#6ee7b7}
+
+/* ---------- 2026-12-30 11:50: 큐 줄 제목 2줄 · 편별 영상/승인 버튼 · 큐 합산 진행률 ---------- */
+.qhead-btn{display:block;padding:11px 14px}
+.qhead-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.qhead-top .qch{max-width:44%}
+.qhead-top .qstage{margin-left:auto}
+.qtitle{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  font-size:14.5px;font-weight:800;line-height:1.35;white-space:normal;text-align:left}
+.qbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.qbtn{display:inline-block;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--ink);
+  border-radius:9px;padding:8px 12px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none}
+.qbtn.video{background:rgba(250,204,21,.14);border-color:rgba(250,204,21,.45);color:#fde68a}
+.qbtn.video.wide{display:block;text-align:center;padding:11px 14px;font-size:13.5px;font-weight:800}
+.qbtn.ok{background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.45);color:#6ee7b7}
+.qbtn.bad{background:rgba(239,68,68,.16);border-color:rgba(239,68,68,.45);color:#fca5a5}
+.qlink{margin-top:10px;font-size:11px;color:var(--muted);word-break:break-all}
+.qlink-label{font-weight:800}
+.qlink a{color:#fcd34d;text-decoration:none}
+.qfile{margin-top:2px;font-family:ui-monospace,Menlo,monospace;font-size:10.5px}
+.qappr{margin-top:10px;padding-top:10px;border-top:1px dashed rgba(148,163,184,.28)}
+.qappr-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qmemo{flex:1 1 160px;min-width:120px;background:rgba(255,255,255,.06);border:1px solid var(--line);
+  border-radius:9px;color:var(--ink);padding:8px 10px;font-size:12.5px;font-family:inherit}
+.qappr-note{display:block;margin-top:8px;font-size:11px;color:var(--muted)}
+.qrec{margin:8px 0 0;padding:10px;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:9px;
+  font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-all;max-height:240px;overflow:auto}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 8px}
+.rcard-top{display:flex;align-items:flex-start;gap:8px;justify-content:space-between}
+.rcard-title{font-size:14.5px;font-weight:800;line-height:1.35}
+.rcard-note{margin:6px 0 0;font-size:11.5px;color:var(--muted)}
+.rbtns{margin-top:10px}
