@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=20261229j">
+<link rel="stylesheet" href="styles.css?v=20261230a">
 </head>
 <body>
 <div class="wrap">
@@ -29,6 +29,7 @@
   </div></nav>
 
   <section id="board" class="on">
+    <div class="kpis" id="kpiRow"></div>
     <div class="summary">
       <div class="sum-left">
         <span class="sum-pct" id="sumPct">0%</span>
@@ -45,34 +46,9 @@
       <div class="vcard-meta">1080×1920 · 36.8초 · -14.51 LUFS · 끝무음 0.83초</div>
       <a class="vcard-btn" href="https://drive.google.com/file/d/1TtQtTx9oyV3IPlTravJ5mivELMRYXd99/view" target="_blank" rel="noopener">🎬 완성 영상 바로 보기</a>
     </div>
-    <div class="card" style="margin-top:14px">
-      <div class="vcard-top">
-        <span class="vcard-tag">동시 제작 큐 (5편)</span>
-        <span class="vcard-pill">v13 거푸집</span>
-      </div>
-      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px;font-size:13px">
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)">
-          <span><strong>수건, 언제 버릴까 (v13)</strong> · @justagewell</span>
-          <a href="https://drive.google.com/file/d/1TtQtTx9oyV3IPlTravJ5mivELMRYXd99/view" target="_blank" rel="noopener" style="color:#ffd43b;text-decoration:none;font-weight:700">승인·게시 대기 ↗</a>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)">
-          <span><strong>자동차세 연납</strong> · @돈이닿는곳</span>
-          <span style="color:#74c0fc;font-weight:700">v13 제작 대기</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)">
-          <span><strong>대학총회</strong> · @세상돌아가는꼴tv</span>
-          <span style="color:#74c0fc;font-weight:700">v13 제작 대기</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)">
-          <span><strong>어우동</strong> · @조선야사실록tv</span>
-          <span style="color:#ffa8a8;font-weight:700">보류 (재미 보강)</span>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04)">
-          <span><strong>롱폼 1호 v4</strong> · AI 기억 왜곡</span>
-          <span style="color:#ffd43b;font-weight:700">v3.2 정밀 검수 대기</span>
-        </div>
-      </div>
-    </div>
+    <h2 class="qhead">작업 큐</h2>
+    <p class="lead" id="queueMeta">여러 영상 작업을 한 줄씩 봅니다. 줄을 누르면 자세히 열립니다.</p>
+    <div id="queueList"></div>
 
     <div class="card" style="margin-top:14px">
       <div class="vcard-top">
@@ -99,6 +75,9 @@
         훅: "현대 사회도 힘들 법한 과감한 스캔들이 조선 시대에도 있었습니다."
       </div>
     </div>
+    <h2 class="qhead">채널 주제 요약</h2>
+    <p class="lead">채널 5개의 주제 창고입니다. 확정 전 주제는 초안으로 표시됩니다.</p>
+    <div class="topicgrid" id="topicGrid"></div>
     <h2>한 편이 나가기까지 10단계</h2>
     <ol class="stepper" id="stepper" aria-label="10단계 진행" style="display:none"></ol>
     <div class="steptools" style="display:none">
@@ -196,8 +175,9 @@
 </div>
 <script src="data/config.js"></script>
 <script src="data/episodes.js"></script>
+<script src="data/queue.js"></script>
 <script src="data/approvals.js"></script>
-<script src="app.js?v=20261229j"></script>
+<script src="app.js?v=20261230a"></script>
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(function(){});

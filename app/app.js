@@ -7,6 +7,7 @@
   var ROLES = (CFG.roles || {}).roles || {};
   var TABLE = CFG.rulesTable || [];
   var EPS = window.APP_EPISODES || [];
+  var QUEUE = window.APP_QUEUE || { jobs: [], topics: { channels: [] } };
 
   function el(tag, cls, txt) {
     var e = document.createElement(tag);
@@ -92,6 +93,107 @@
     sl.appendChild(card);
     stageCards.push({ card: card, det: { open: false } , openFn: function () { card.classList.add("open"); head.setAttribute("aria-expanded", "true"); } });
   });
+
+  /* ---------- KPI 4칸 ---------- */
+  (function renderKpi() {
+    var box = document.getElementById("kpiRow");
+    if (!box) return;
+    var jobs = QUEUE.jobs || [];
+    function count(st) { return jobs.filter(function (j) { return j.status === st; }).length; }
+    var items = [
+      { label: "진행 중", value: count("진행 중"), cls: "k-run" },
+      { label: "대기", value: count("대기"), cls: "k-wait" },
+      { label: "막힘", value: count("막힘"), cls: "k-block" },
+      { label: "완료", value: count("완료"), cls: "k-done" }
+    ];
+    items.forEach(function (it) {
+      var d = el("div", "kpi " + it.cls);
+      d.appendChild(el("span", "knum", String(it.value)));
+      d.appendChild(el("span", "klabel", it.label));
+      box.appendChild(d);
+    });
+  })();
+
+  /* ---------- 작업 큐 아코디언 ---------- */
+  (function renderQueue() {
+    var box = document.getElementById("queueList");
+    if (!box) return;
+    var meta = document.getElementById("queueMeta");
+    var jobs = QUEUE.jobs || [];
+    var chans = (CFG.roles || {}).channels || {};
+    if (meta) {
+      meta.textContent = "작업 " + jobs.length + "건 · 마지막 갱신 " + (QUEUE.updated_at || "-") +
+        " · 줄을 누르면 자세히 열립니다.";
+    }
+    jobs.forEach(function (j) {
+      var chName = j.badge || (chans[j.channel] && chans[j.channel].name) || j.channel || "";
+      var item = el("div", "qitem");
+      var head = el("button", "qhead-btn");
+      head.type = "button";
+      head.setAttribute("aria-expanded", "false");
+      head.appendChild(el("span", "qch", chName));
+      head.appendChild(el("span", "qtitle", j.title || j.id));
+      head.appendChild(el("span", "qstage", (j.stage ? j.stage + "단계" : "")));
+      var cls = j.status === "진행 중" ? "st-run" : (j.status === "막힘" ? "st-block" : (j.status === "완료" ? "st-done" : "st-wait"));
+      head.appendChild(el("span", "qbadge " + cls, j.status || "대기"));
+      item.appendChild(head);
+      var body = el("div", "qbody");
+      var kv = el("div", "kv");
+      [["담당", j.owner || "-"], ["갱신", j.updated_at || "-"], ["메모", j.note || "-"], ["다음", j.next || "-"]].forEach(function (p) {
+        var d = el("div");
+        d.appendChild(el("b", null, p[0]));
+        d.appendChild(el("span", null, p[1]));
+        kv.appendChild(d);
+      });
+      body.appendChild(kv);
+      if (j.link && j.link.url) {
+        var a = el("a", "qgo", j.link.label || "바로 가기 ↗");
+        a.href = j.link.url; a.target = "_blank"; a.rel = "noopener";
+        a.style.display = "inline-block"; a.style.textDecoration = "none";
+        body.appendChild(a);
+      }
+      if (j.stage) {
+        var go = el("button", "qgo", "그 단계 카드 열기");
+        go.type = "button";
+        go.addEventListener("click", function () {
+          var idx = Math.max(0, Math.min(stageCards.length - 1, j.stage - 1));
+          var card = stageCards[idx];
+          if (!card) return;
+          card.classList.add("open");
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        });
+        body.appendChild(go);
+      }
+      item.appendChild(body);
+      head.addEventListener("click", function () {
+        var open = item.classList.toggle("open");
+        head.setAttribute("aria-expanded", String(open));
+      });
+      box.appendChild(item);
+    });
+  })();
+
+  /* ---------- 5채널 주제 요약 ---------- */
+  (function renderTopics() {
+    var box = document.getElementById("topicGrid");
+    if (!box) return;
+    var chans = ((QUEUE.topics || {}).channels) || [];
+    chans.forEach(function (c) {
+      var card = el("div", "topic");
+      card.appendChild(el("p", "tname", c.name || c.id));
+      var list = el("div", "tlist");
+      (c.ideas || []).forEach(function (i) {
+        var row = el("div", "trow");
+        row.appendChild(el("span", "ttext", i.text));
+        var st = i.status || "초안";
+        var cls = st === "게시" ? "st-done" : (st === "보류" ? "st-block" : (st === "초안" ? "st-wait" : "st-run"));
+        row.appendChild(el("span", "tstat " + cls, st));
+        list.appendChild(row);
+      });
+      card.appendChild(list);
+      box.appendChild(card);
+    });
+  })();
 
   /* ---------- 10단계 스테퍼 ---------- */
   function drawStepper() {

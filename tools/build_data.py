@@ -142,6 +142,10 @@ def main() -> int:
         "rulesTable": read("rules_table.json"),
     })
     write_js("episodes.js", "APP_EPISODES", build_episodes() + build_job_episodes())
+    qpath = os.path.join(ROOT, "data", "queue.json")
+    if os.path.exists(qpath):
+        with open(qpath, encoding="utf-8") as f:
+            write_js("queue.js", "APP_QUEUE", json.load(f))
     write_js("approvals.js", "APP_APPROVALS", build_approvals())
     return 0
 
