@@ -418,6 +418,67 @@
   }
   renderCuts();
 
+  /* ---------- 주간 품질 진화 ---------- */
+  (function kaizen() {
+    var box = document.getElementById("kaizenCard");
+    if (!box) return;
+    var K = window.APP_KAIZEN || {};
+    var lead = document.getElementById("kaizenLead");
+    if (lead) {
+      lead.textContent = (K.routine || "일요일 21:00 회고") + "가 채우는 카드입니다. 규칙 승격과 편성 변경은 제안까지만 하고 자동 적용하지 않습니다.";
+    }
+    (K.lines || []).forEach(function (t) {
+      box.appendChild(el("p", "kline", t));
+    });
+    var ms = K.metrics || [];
+    if (ms.length) {
+      var tb = el("div", "ktable");
+      ms.forEach(function (m) {
+        var row = el("div", "krow");
+        row.appendChild(el("span", "kname", m.name));
+        var val = (m.now === "" || m.now === undefined || m.now === null)
+          ? (m.state || "측정 전")
+          : (m.now + (m.unit || "") + (m.state ? " · " + m.state : ""));
+        row.appendChild(el("span", "kval" + (m.now === "" || m.now === undefined ? " muted" : ""), val));
+        tb.appendChild(row);
+      });
+      box.appendChild(tb);
+    }
+    var tr = K.topic_ratio;
+    if (tr) {
+      box.appendChild(el("h3", null, "주제별 이번 주 평균 (확대 1.3배 · 축소 0.6배 기준)"));
+      var list = el("div", "ktable");
+      (tr.rows || []).forEach(function (r) {
+        var row = el("div", "krow");
+        row.appendChild(el("span", "kname", r.topic + " (" + r.n + "편)"));
+        row.appendChild(el("span", "kval", "평균 " + r.avg_views + "회 · 전체의 " + r.ratio + "배"));
+        list.appendChild(row);
+      });
+      box.appendChild(list);
+      [tr.expand, tr.shrink].forEach(function (x) {
+        if (!x) return;
+        box.appendChild(el("p", "kline", (x.met ? "제안 · " : "제안 없음 · ") + x.suggest + " — " + x.reason));
+      });
+    }
+    box.appendChild(el("h3", null, "규칙 승격 제안"));
+    var pr = K.promotions || [];
+    if (!pr.length) box.appendChild(el("p", "kline muted", "이번 주 승격 제안은 없습니다."));
+    pr.forEach(function (p) {
+      box.appendChild(el("p", "kline", p.rule + " — " + (p.why || "") + " (제안 · 자동 적용 안 함)"));
+    });
+    var hy = K.hypothesis;
+    if (hy) {
+      box.appendChild(el("h3", null, "다음 주 시험할 가설"));
+      box.appendChild(el("p", "kline", hy.text + " · " + (hy.test || "")));
+      box.appendChild(el("p", "kline muted", "결과: " + (hy.result || hy.state || "시험 전") + " — 실패하면 폐기합니다."));
+    }
+    var when = String(K.measured_at || "");
+    var m = when.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    var nice = m ? (m[2] + "/" + m[3] + " " + m[4] + ":" + m[5]) : "-";
+    var note = el("p", "note", "숫자는 Drive live_stats.json 실측입니다. 측정 " + nice);
+    box.appendChild(note);
+  })();
+
   /* ---------- 규칙표 ---------- */
   var rc = document.getElementById("ruleChips");
   var tbody = document.querySelector("#ruleTable tbody");

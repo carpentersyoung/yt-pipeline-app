@@ -505,3 +505,9 @@ h2.qhead{margin-top:22px}
 .qappr-fold>summary{cursor:pointer;padding:6px 10px;font-size:11.5px;font-weight:700;color:var(--muted);list-style:none}
 .qappr-fold>summary::-webkit-details-marker{display:none}
 .qappr-fold .qrec{margin:0 10px 8px}
+.kline{font-size:12.5px;margin:0 0 6px}
+.kline.muted,.kval.muted{color:var(--muted)}
+.ktable{margin:8px 0 10px;border-top:1px solid var(--line)}
+.krow{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:12.5px}
+.kname{flex:1 1 auto;min-width:0;font-weight:700}
+.kval{flex:0 0 auto;color:#dbe6f4;text-align:right}
