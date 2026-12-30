@@ -248,13 +248,34 @@
     var meta = document.getElementById("queueMeta");
     var jobs = QUEUE.jobs || [];
     var chans = (CFG.roles || {}).channels || {};
-    if (meta) {
-      meta.textContent = "작업 " + jobs.length + "건 · 마지막 갱신 " + (QUEUE.updated_at || "-") +
-        " · 줄을 누르면 자세히 열립니다.";
+    function isDone(j) {
+      var st = String(j.state || j.status || "");
+      return j.status === "완료" || st.indexOf("공개 완료") >= 0 || st.indexOf("공개완료") >= 0;
     }
-    jobs.forEach(function (j) {
+    function needsEye(j) {
+      var st = String(j.state || j.status || "");
+      return st.indexOf("승인 대기") >= 0 || st.indexOf("승인대기") >= 0;
+    }
+    var active = jobs.filter(function (j) { return !isDone(j); });
+    var done = jobs.filter(isDone);
+    if (meta) {
+      var eye = active.filter(needsEye).length;
+      meta.textContent = "지금 볼 것 " + active.length + "건(승인 대기 " + eye + "건)" +
+        (done.length ? " · 완료 " + done.length + "편은 접어 뒀습니다" : "") +
+        " · 마지막 갱신 " + (QUEUE.updated_at || "-") + " · 줄을 누르면 자세히 열립니다.";
+    }
+    var doneBox = null;
+    var doneFold = null;
+    if (done.length) {
+      var fold = el("details", "qdone");
+      fold.appendChild(el("summary", null, "완료된 영상 " + done.length + "편 접어서 보기"));
+      doneBox = el("div", "qdone-body");
+      fold.appendChild(doneBox);
+      doneFold = fold;
+    }
+    function renderJob(j, into) {
       var chName = j.badge || (chans[j.channel] && chans[j.channel].name) || j.channel || "";
-      var item = el("div", "qitem");
+      var item = el("div", "qitem" + (needsEye(j) ? " attn" : ""));
       var head = el("button", "qhead-btn");
       head.type = "button";
       head.setAttribute("aria-expanded", "false");
@@ -299,8 +320,13 @@
         var open = item.classList.toggle("open");
         head.setAttribute("aria-expanded", String(open));
       });
-      box.appendChild(item);
-    });
+      into.appendChild(item);
+    }
+    active.forEach(function (j) { renderJob(j, box); });
+    if (doneBox) {
+      box.appendChild(doneFold);
+      done.forEach(function (j) { renderJob(j, doneBox); });
+    }
   })();
 
   /* ---------- 5채널 주제 요약 ---------- */
