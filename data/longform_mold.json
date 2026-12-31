@@ -1,0 +1,71 @@
+{
+  "updated_at": "2026-12-31T13:19:00+09:00",
+  "status": "시험 3편(1호 AI 기억 왜곡 / 2호 연쇄 해킹 / 3호 환율·금리) 제작하며 단일 거푸집 확정 중",
+  "target_duration": "9:00 (허용 8:00~10:00)",
+  "slots": [
+    {
+      "slot": 1,
+      "name": "도입 훅",
+      "range": "0:00~0:30",
+      "sec": 30,
+      "role": "상식을 깨는 질문·장면·수치 1개 (인사 금지)"
+    },
+    {
+      "slot": 2,
+      "name": "핵심 결론",
+      "range": "0:30~1:15",
+      "sec": 45,
+      "role": "핵심 답 1문장 + 3단계 로드맵 예고"
+    },
+    {
+      "slot": 3,
+      "name": "챕터 1 (현상·사례)",
+      "range": "1:15~3:15",
+      "sec": 120,
+      "role": "실제 사례 1~2건 + 수치"
+    },
+    {
+      "slot": 4,
+      "name": "챕터 2 (구조·원리)",
+      "range": "3:15~5:15",
+      "sec": 120,
+      "role": "인과관계 도식 1개로 분해"
+    },
+    {
+      "slot": 5,
+      "name": "챕터 3 (파급·대응)",
+      "range": "5:15~7:15",
+      "sec": 120,
+      "role": "현실 영향 + 대응 원칙 3개"
+    },
+    {
+      "slot": 6,
+      "name": "반전·주의",
+      "range": "7:15~8:30",
+      "sec": 75,
+      "role": "오해 교정·예외 조건 1~2개"
+    },
+    {
+      "slot": 7,
+      "name": "마무리 요약 1줄",
+      "range": "8:30~9:00",
+      "sec": 30,
+      "role": "30자 내외 핵심 1문장 고정 + 다음 행동 1개"
+    }
+  ],
+  "visual_rules": {
+    "real_photo_min_pct": 70,
+    "data_broll_max_pct": 25,
+    "ai_abstract_max_pct": 5,
+    "hook_cut_sec": "2~4초",
+    "body_cut_sec": "4~6초 (7초 초과 고정 컷 금지)",
+    "subtitle_max_lines": 2,
+    "subtitle_chars_per_line": 16,
+    "subtitle_max_total_chars": 32
+  },
+  "approval_inputs": [
+    "3×3 시트(9컷)",
+    "24MB 이하 미리보기 MP4"
+  ],
+  "source_doc": "20261231_제미나이_지시_롱폼거푸집_1to3_표준구조_결과_피클최종.md"
+}
