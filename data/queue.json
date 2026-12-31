@@ -448,5 +448,15 @@
       "status": "직렬 대기 (1번 완료 즉시 발주)",
       "ordered_at": "2026-12-31T18:36+09:00"
     }
+  ],
+  "auto_topic_inbox": [
+    {
+      "id": "ai_gas_backend_ep",
+      "title": "무료 정적 웹 앱에 버튼이 안 먹힐 때? 0원 구글 미니 서버로 1탭 승인·반려 뚫은 실전법",
+      "hook": "GitHub Pages 버튼 아무리 눌러도 저장이 안 됐던 진짜 이유와 0원 해결법",
+      "source": "2027-01-01 실전 트러블슈팅 (정적 웹 한계 → Google Apps Script POST 직통)",
+      "status": "후보",
+      "added_at": "2027-01-01T04:24+09:00"
+    }
   ]
 }
