@@ -764,46 +764,128 @@
     out.appendChild(box);
   }
 
-  /* ---------- 승인·반려 ---------- */
-  var epSel = document.getElementById("epSel");
-  EPS.forEach(function (e) {
-    var o = document.createElement("option");
-    o.value = e.key;
-    o.textContent = e.brand + " · " + (e.duration ? Number(e.duration).toFixed(1) : "?") + "초";
-    epSel.appendChild(o);
-  });
+  /* ---------- 영상별 승인·반려 초안 (게시·큐 변경 안 함) ---------- */
+  var reviewSelect = document.getElementById("approvalJob");
+  var reviewPreview = document.getElementById("approvalPreview");
+  var reviewTitle = document.getElementById("approvalTitle");
+  var reviewMeta = document.getElementById("approvalMeta");
+  var reviewOpen = document.getElementById("approvalOpen");
+  var decisionReason = document.getElementById("decisionReason");
   var out = document.getElementById("out");
   var apprNote = document.getElementById("apprNote");
-
-  function makeRecord(action) {
-    var ep = EPS.filter(function (e) { return e.key === epSel.value; })[0];
-    var n = document.getElementById("cutNo").value.trim();
-    var memo = document.getElementById("memo").value.trim();
-    if (!n) { apprNote.textContent = "컷 번호를 먼저 넣어 주세요."; return; }
-    if (action === "반려" && !memo) { apprNote.textContent = "반려할 때는 메모가 있어야 합니다."; return; }
-    var rec = {
-      episode: ep ? ep.brand : "",
-      episode_key: epSel.value || "",
-      cut: Number(n),
-      action: action,
-      memo: memo,
-      actor: (ROLES.owner_approval && ROLES.owner_approval.owner) || "대표님",
-      at: localStamp(new Date())
-    };
-    out.value = JSON.stringify(rec, null, 1);
-    var fn = recFileName(rec);
-    var doneLine = document.getElementById("apprDone");
-    var fold = document.getElementById("apprFold");
-    if (doneLine) { doneLine.textContent = action + " 기록이 만들어졌습니다 · " + fn; doneLine.hidden = false; }
-    if (fold) { fold.hidden = false; fold.open = false; }
-    apprNote.textContent = "저장·게시는 하지 않습니다. team_inbox에 이 이름으로 올리면 그게 원본이 됩니다.";
+  var REVIEW_JOBS = (QUEUE.jobs || []).filter(function (job) {
+    return job.status === "승인 대기" || /승인 대기/.test(String(job.state || ""));
+  });
+  REVIEW_JOBS.forEach(function (job) {
+    var option = document.createElement("option");
+    option.value = job.id || "";
+    option.textContent = (job.channel ? job.channel + " · " : "") + (job.title || job.id || "제목 없음");
+    reviewSelect.appendChild(option);
+  });
+  if (!REVIEW_JOBS.length) {
+    var emptyOption = document.createElement("option");
+    emptyOption.value = "";
+    emptyOption.textContent = "현재 승인 대기 항목 없음";
+    reviewSelect.appendChild(emptyOption);
+    reviewSelect.disabled = true;
   }
-  // 승인 기록 파일 이름 규칙: approval_<편키>_<컷번호>_<승인|반려>_<YYYYMMDD-HHMM>.json
+  function selectedReviewJob() {
+    return REVIEW_JOBS.filter(function (job) { return job.id === reviewSelect.value; })[0] || null;
+  }
+  function videoEmbedUrl(raw) {
+    try {
+      var url = new URL(raw);
+      var host = url.hostname.toLowerCase();
+      if (host === "youtu.be") {
+        var shortId = url.pathname.split("/").filter(Boolean)[0];
+        return shortId ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(shortId) : "";
+      }
+      if (host === "youtube.com" || host === "www.youtube.com" || host === "m.youtube.com") {
+        var id = "";
+        if (url.pathname.indexOf("/shorts/") === 0) id = url.pathname.split("/")[2] || "";
+        if (url.pathname === "/watch") id = url.searchParams.get("v") || "";
+        return id ? "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) : "";
+      }
+      if (host === "drive.google.com") {
+        var match = url.pathname.match(/^\/file\/d\/([A-Za-z0-9_-]+)/);
+        return match ? "https://drive.google.com/file/d/" + match[1] + "/preview" : "";
+      }
+    } catch (e) {}
+    return "";
+  }
+  function renderReview() {
+    var job = selectedReviewJob();
+    reviewPreview.innerHTML = "";
+    reviewOpen.hidden = true;
+    if (!job) {
+      reviewTitle.textContent = "검토할 항목을 선택하세요";
+      reviewMeta.textContent = "현재 승인 대기 중인 항목이 없습니다.";
+      reviewPreview.appendChild(el("div", "review-empty", "승인 대기 영상 없음"));
+      return;
+    }
+    reviewTitle.textContent = job.title || "제목 없음";
+    reviewMeta.textContent = [job.channel || "채널 미기재", job.state || job.status || "상태 미기재", job.updated_at || ""].filter(Boolean).join(" · ");
+    var mediaUrl = job.link && job.link.url ? String(job.link.url) : "";
+    var embed = videoEmbedUrl(mediaUrl);
+    if (embed) {
+      var frame = document.createElement("iframe");
+      frame.src = embed;
+      frame.title = (job.title || "영상") + " 9:16 미리보기";
+      frame.loading = "lazy";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.allowFullscreen = true;
+      reviewPreview.appendChild(frame);
+    } else {
+      reviewPreview.appendChild(el("div", "review-empty", mediaUrl ? "이 링크는 미리보기를 지원하지 않습니다. 영상 링크를 열어 확인하세요." : "영상 링크가 없어 미리보기를 표시할 수 없습니다."));
+    }
+    if (mediaUrl) {
+      reviewOpen.href = mediaUrl;
+      reviewOpen.hidden = false;
+    }
+  }
+  reviewSelect.addEventListener("change", renderReview);
+  renderReview();
+
+  function localStamp(d) {
+    function p2(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getFullYear() + "-" + p2(d.getMonth() + 1) + "-" + p2(d.getDate()) + " " + p2(d.getHours()) + ":" + p2(d.getMinutes());
+  }
   function recFileName(rec) {
     var at = String(rec.at || "");
     var stamp = at.slice(0, 10).replace(/-/g, "") + "-" + at.slice(11, 16).replace(":", "");
-    return "approval_" + (rec.episode_key || "episode") + "_" + rec.cut + "_" + rec.action + "_" + stamp + ".json";
+    return "approval_" + (rec.episode_key || "episode") + "_" + rec.action + "_" + stamp + ".json";
   }
+  function makeReviewRecord(action) {
+    var job = selectedReviewJob();
+    var reason = decisionReason.value.trim();
+    if (!job) { apprNote.textContent = "검토할 승인 대기 영상을 선택해 주세요."; return; }
+    if (action === "반려" && !reason) {
+      apprNote.textContent = "반려 사유를 입력해야 반려 기록을 만들 수 있습니다.";
+      decisionReason.focus();
+      return;
+    }
+    var rec = {
+      episode: job.title || "",
+      episode_key: job.id || "",
+      channel: job.channel || "",
+      action: action,
+      reason: reason,
+      actor: (ROLES.owner_approval && ROLES.owner_approval.owner) || "대표님",
+      at: localStamp(new Date())
+    };
+    out.value = JSON.stringify(rec, null, 2);
+    var doneLine = document.getElementById("apprDone");
+    doneLine.textContent = action + " 기록 초안이 만들어졌습니다 · " + recFileName(rec);
+    doneLine.classList.toggle("bad", action === "반려");
+    doneLine.hidden = false;
+    var fold = document.getElementById("apprFold");
+    fold.hidden = false;
+    fold.open = false;
+    apprNote.textContent = "이 기록은 이 화면에서만 생성됐습니다. 저장·전송·게시·큐 상태 변경은 하지 않습니다.";
+  }
+  document.getElementById("decisionApprove").addEventListener("click", function () { makeReviewRecord("승인"); });
+  document.getElementById("decisionReject").addEventListener("click", function () { makeReviewRecord("반려"); });
   var APPR = window.APP_APPROVALS || [];
   (function renderApprovals() {
     var tb = document.querySelector("#apprTable tbody");
@@ -830,8 +912,6 @@
     });
   })();
 
-  document.getElementById("btnOk").addEventListener("click", function () { makeRecord("승인"); });
-  document.getElementById("btnNo").addEventListener("click", function () { makeRecord("반려"); });
   document.getElementById("btnCopy").addEventListener("click", function () {
     if (!out.value) return;
     navigator.clipboard.writeText(out.value).then(function () {
