@@ -1,8 +1,25 @@
 // 자동 생성 파일. 고치지 말고 config/*.json 을 고친 뒤 tools/build_data.py 를 다시 실행하세요.
 window.APP_QUEUE = {
- "updated_at": "2026-12-31T18:51:00+09:00",
+ "updated_at": "2026-12-31T19:11:00+09:00",
  "note": "여러 영상 작업을 한 줄씩 쌓는 큐. status 는 칸(KPI) 분류, state 는 화면에 그대로 보이는 사실 문구다. 이 파일만 고치면 화면이 따라온다.",
  "jobs": [
+  {
+   "id": "univ_followup_ep2",
+   "channel": "세상돌아가는꼴tv",
+   "title": "10만 명 찬성, 그런데 대표성 — 대학 총회 논쟁",
+   "stage": 9,
+   "status": "승인 대기",
+   "state": "일부공개 · 승인 대기 (1.1x 렌더 · 검수 PASS)",
+   "owner": "대표님",
+   "updated_at": "2026-12-31T19:06:00+09:00",
+   "note": "47.7초 · 8/8 유니크 실사 · @세상돌아가는꼴tv 핸들 정상 · 조선/연합/동아 사실 출처 확인 (※ 1.1x로 렌더됨 — 속도감 확인)",
+   "next": "앱에서 9:16 확인 후 공개 승인 (또는 1.25x 재렌더)",
+   "link": {
+    "label": "▶ 일부공개 영상 보기 (YouTube)",
+    "url": "https://youtube.com/shorts/kl5G9HsAlnY"
+   },
+   "file": "20261231_피클최종_대학총회2_3x3시트.png"
+  },
   {
    "id": "tesla_musk_ep1",
    "channel": "돈이닿는곳",
