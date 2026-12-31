@@ -518,3 +518,7 @@ h2.qhead{margin-top:22px}
 .qdone>summary:before{content:"▸ ";font-size:10px}
 .qdone[open]>summary:before{content:"▾ "}
 .qdone-body{padding:0 10px 6px}
+
+/* mobile clean wrap */
+.rcard-top{flex-wrap:wrap;gap:6px 10px;align-items:center;}
+.rcard-title{flex:1 1 100%;word-break:keep-all;}
