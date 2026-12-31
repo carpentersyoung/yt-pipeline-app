@@ -1,8 +1,25 @@
 // 자동 생성 파일. 고치지 말고 config/*.json 을 고친 뒤 tools/build_data.py 를 다시 실행하세요.
 window.APP_QUEUE = {
- "updated_at": "2026-12-31T15:40:00+09:00",
+ "updated_at": "2026-12-31T18:51:00+09:00",
  "note": "여러 영상 작업을 한 줄씩 쌓는 큐. status 는 칸(KPI) 분류, state 는 화면에 그대로 보이는 사실 문구다. 이 파일만 고치면 화면이 따라온다.",
  "jobs": [
+  {
+   "id": "tesla_musk_ep1",
+   "channel": "돈이닿는곳",
+   "title": "1조 달러인데 주가는 내렸다 — 테슬라 2026년",
+   "stage": 9,
+   "status": "승인 대기",
+   "state": "일부공개 · 승인 대기 (1.25x · 검수 2건 확인)",
+   "owner": "대표님",
+   "updated_at": "2026-12-31T18:45:00+09:00",
+   "note": "43.0초 · Supertonic 3 M2 (1.25x) · 팩트 검증 PASS · 검수 메모: ① 10초대 BMW 로고 ② 하단 핸들 @moneywhere→@돈이닿는곳",
+   "next": "앱에서 1.25x 속도감·화면 확인 후 승인 또는 수정 지시",
+   "link": {
+    "label": "▶ 일부공개 영상 보기 (YouTube)",
+    "url": "https://youtube.com/shorts/sSnCqCtgODU"
+   },
+   "file": "20261231_피클최종_테슬라_3x3시트.png"
+  },
   {
    "id": "joseon_ep1_dolshing",
    "channel": "조선야사실록tv",
