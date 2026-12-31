@@ -473,26 +473,29 @@
     {
       "id": "howto_direct_instinct_20270101",
       "channel": "@따라하며배우는AI",
-      "title": "인스팅트에게 업무를 지시하고 결과를 받아내는 방법 (GitHub 공식 채널 · 메일 보류 해결)",
+      "title": "인스팅트에게 메일로 지시하면 사용자 승인 대기로 멈추는 이유와 GitHub 공식 채널로 무인 자동화하는 방법",
       "added_at": "2027-01-01",
       "status": "주제 후보",
-      "publish_note": "공개 발행 전 내부 AI 호칭 일반화 여부 확인"
+      "publish_note": "공개 발행 전 내부 AI 호칭 일반화 여부 확인",
+      "core_insight": "본인 메일함 발송을 위조 위험으로 보류해 사용자가 채팅에서 매번 확인해야 했고 그 때문에 11시간 멈췄다. ai-team-app/data/directives.json 공식 채널로 전환해 사용자 개입 없이 실행되게 만든다."
     },
     {
       "id": "howto_direct_gemini_20270101",
       "channel": "@따라하며배우는AI",
-      "title": "제미나이(Gemini)에게 학교 PC 2분 자동 릴레이로 업무를 지시하고 보고받는 방법",
+      "title": "제미나이(Gemini)에게 학교 PC 2분 자동 릴레이로 업무를 지시하고 보고받는 방법 (한도 0원 · 무승인 자동화)",
       "added_at": "2027-01-01",
       "status": "주제 후보",
-      "publish_note": "공개 발행 전 내부 AI 호칭 일반화 여부 확인"
+      "publish_note": "공개 발행 전 내부 AI 호칭 일반화 여부 확인",
+      "core_insight": "웹 채팅에 매번 복붙하는 대신 24시간 켜 둔 학교 PC 자동 스크립트가 Google Drive 폴더를 2분마다 감시해 사람 개입 없이 초벌을 회수한다."
     },
     {
       "id": "howto_direct_mongsil_20270101",
       "channel": "@따라하며배우는AI",
-      "title": "몽실이(뮤즈)에게 검수 업무를 지시하고 Drive 쓰기 없이 결과를 받아내는 방법",
+      "title": "몽실이(뮤즈)가 Google Drive에 쓰면 사용자 승인 요청 때문에 자동화가 멈추는 이유와 우회 협업 방법",
       "added_at": "2027-01-01",
       "status": "주제 후보",
-      "publish_note": "공개 발행 전 내부 AI 호칭 일반화 여부 확인"
+      "publish_note": "공개 발행 전 내부 AI 호칭 일반화 여부 확인",
+      "core_insight": "Drive 쓰기 시 매번 사용자 승인 요청이 떠 승인 전까지 작업이 멈추므로 자동화가 깨진다. Drive 쓰기를 금지(0회)하고 읽기·검수 결과 전달만 분리해 승인 병목을 없앤다."
     }
   ]
 }
