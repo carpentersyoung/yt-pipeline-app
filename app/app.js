@@ -118,7 +118,7 @@
   }
   function approvalBox(job) {
     var wrap = el("div", "qappr");
-    var note = el("span", "qappr-note", "승인·반려를 누르면 기록만 만들어집니다. 저장·게시는 하지 않습니다.");
+    var note = el("span", "qappr-note", "");
     var memo = el("input", "qmemo");
     memo.type = "text";
     memo.placeholder = "메모(반려할 때는 꼭)";
@@ -231,6 +231,21 @@
       top.appendChild(el("span", "qbadge " + stCls, j.state || j.status || ""));
       card.appendChild(top);
       if (j.note) card.appendChild(el("p", "rcard-note", j.note));
+      if (j.link && j.link.url) {
+        var m = String(j.link.url).match(/youtube\.com\/shorts\/([A-Za-z0-9_-]{6,})|youtu\.be\/([A-Za-z0-9_-]{6,})/);
+        var vid = m && (m[1] || m[2]);
+        if (vid) {
+          var box916 = el("div", "embed-916");
+          box916.style.cssText = "width:100%;max-width:260px;aspect-ratio:9/16;margin:10px auto 12px;border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,0.12);";
+          var ifr = document.createElement("iframe");
+          ifr.src = "https://www.youtube.com/embed/" + vid + "?rel=0&playsinline=1";
+          ifr.style.cssText = "width:100%;height:100%;border:0;";
+          ifr.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+          ifr.allowFullscreen = true;
+          box916.appendChild(ifr);
+          card.appendChild(box916);
+        }
+      }
       var btns = el("div", "rbtns");
       var v = videoButton(j, "qbtn video wide");
       if (v) btns.appendChild(v);
