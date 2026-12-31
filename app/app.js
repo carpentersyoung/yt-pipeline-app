@@ -200,10 +200,10 @@
     var jobs = QUEUE.jobs || [];
     function count(st) { return jobs.filter(function (j) { return j.status === st; }).length; }
     var items = [
-      { label: "진행 중", value: count("진행 중"), cls: "k-run" },
-      { label: "대기", value: count("대기"), cls: "k-wait" },
-      { label: "막힘·보류", value: count("막힘") + count("보류"), cls: "k-block" },
-      { label: "완료", value: count("완료"), cls: "k-done" }
+      { label: "제작 중", value: (QUEUE.jobs || []).filter(function (j) { return j.status === "진행 중" || j.status === "제작 중" || j.status === "대기"; }).length, cls: "k-run" },
+      { label: "승인 대기", value: (QUEUE.jobs || []).filter(function (j) { return j.status === "승인 대기" || (j.status !== "완료" && String(j.state || "").indexOf("승인 대기") >= 0); }).length, cls: "k-wait" },
+      { label: "보류", value: count("막힘") + count("보류"), cls: "k-block" },
+      { label: "게시 완료", value: count("완료"), cls: "k-done" }
     ];
     items.forEach(function (it) {
       var d = el("div", "kpi " + it.cls);
@@ -258,7 +258,7 @@
     if (doneJobs.length) {
       var wrap = el("details", "done-fold");
       wrap.style.cssText = "margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);";
-      var sum = el("summary", "", "✅ 게시 완료 " + doneJobs.length + "건 (펼쳐 보기)");
+      var sum = el("summary", "", "✅ 게시 완료 " + doneJobs.length + "건 (제목만 보기)");
       sum.style.cssText = "cursor:pointer;font-size:13px;color:#8fa6bd;";
       wrap.appendChild(sum);
       doneJobs.forEach(function (j) {
