@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T13:28:00+09:00",
+  "updated_at": "2026-12-31T15:39:00+09:00",
   "drafts": [
     {
       "id": "joseon_ep1_dolshingnyeo",
@@ -19,5 +19,20 @@
       "selected_title": "조선시대 돌싱녀의 삶은? 진짜 현실은?"
     }
   ],
-  "title_workflow": "초벌 완료 시 내용 3줄 요약을 먼저 보여 주고, 대표님이 몇 회 직접 제목을 붙이며 감각을 튜닝한다 (2026-12-31 대표님 확정)"
+  "title_workflow": "초벌 완료 시 내용 3줄 요약을 먼저 보여 주고, 대표님이 몇 회 직접 제목을 붙이며 감각을 튜닝한다 (2026-12-31 대표님 확정)",
+  "latest_unlisted_pilot": {
+    "channel": "@조선야사실록tv",
+    "title": "조선시대 돌싱녀의 삶은? 진짜 현실은?",
+    "url": "https://youtube.com/shorts/hzwenAICd1I",
+    "status": "일부공개 · 4건 수정 필요 (승인 대기)",
+    "duration_sec": 47.9,
+    "tts": "Supertonic 3 M2 (1.1x)",
+    "sheet_3x3_drive_id": "1LnFjMQWxIkKaiveHD5tkETG7Z9RDEb9U",
+    "qa_findings": [
+      "하단 핸들 오기: @joseonyasa -> @조선야사실록tv",
+      "프레임 5·6 서양 책장 중복 사진 -> 조선 사료/한옥 사진 교체",
+      "프레임 7·9 빈 한지 배경 -> 마무리 사진 교체 권장",
+      "성종실록 46명 중 42명 원문 교차검증 + 종결어미 단일 톤 정리"
+    ]
+  }
 }
