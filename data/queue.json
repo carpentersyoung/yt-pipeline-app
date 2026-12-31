@@ -497,5 +497,13 @@
       "publish_note": "공개 발행 전 내부 AI 호칭 일반화 여부 확인",
       "core_insight": "Drive 쓰기 시 매번 사용자 승인 요청이 떠 승인 전까지 작업이 멈추므로 자동화가 깨진다. Drive 쓰기를 금지(0회)하고 읽기·검수 결과 전달만 분리해 승인 병목을 없앤다."
     }
-  ]
+  ],
+  "visual_matching_policy_20270101": {
+    "updated_at": "2027-01-01T07:36:00+09:00",
+    "forbid_sloppy_stock": true,
+    "priority_1": "대사에 딱 맞는 실사 사진 · 짧은 B-roll 영상 (Pexels · Wikimedia · Pixabay)",
+    "priority_2": "실사풍 AI 생성 이미지 · 짧은 영상 (외부 호칭 일반화: AI 생성기 우선 + 보조)",
+    "gate": "렌더 전 대사 매칭 7점 이상 + 타사 로고·외국 간판 노출 0건",
+    "safety": "실존 인물 사칭·가짜 뉴스 증거 오인 컷 금지"
+  }
 }
