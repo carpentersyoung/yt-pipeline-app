@@ -1,9 +1,15 @@
 {
-  "updated_at": "2026-12-31T18:31:20+09:00",
+  "updated_at": "2027-01-01T04:37:50+09:00",
   "source": "Google News KR RSS (GitHub Actions daily cron 04:00 KST)",
-  "total_candidates": 19,
+  "total_candidates": 22,
   "channels": {
     "@돈이닿는곳": [
+      {
+        "query": "테슬라 주가 일론머스크",
+        "title": "일론 머스크 신당 창당 선언에 테슬라 주가 '급락'…투자자 우려 증폭",
+        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBfUGVzUUdkWnRCcXY4cXRLY09CSFJwalppbjFwSWNVcV83cWp4bFJQS2QwMmNFYWRHM01WZkFUOHVYaHNwUWx4MkN2ZDg3anNxZUJjVkdYV2NuTlo0eE5tMUFR?oc=5",
+        "published": "Thu, 31 Dec 2026 04:44:36 GMT"
+      },
       {
         "query": "테슬라 주가 일론머스크",
         "title": "테슬라, 4년 만에 연간 주가 하락 전망…AI 기대감도 식었다",
@@ -12,15 +18,9 @@
       },
       {
         "query": "테슬라 주가 일론머스크",
-        "title": "테슬라 이사회, 일론 머스크에 1조 달러 '성과 기반' 급여 제안",
-        "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9zclFNVGtVRXRpdVoyRExTc0JwYmpZWk9BUUNpbXRPcGdkUzhOVmRtYmNyY3NSY19wWDFGbjN3eDg1bk5TVVpfbFRxdzQ3cWNDcC1DR05vNWRnM21Nb1hwaEV3?oc=5",
-        "published": "Thu, 31 Dec 2026 05:07:27 GMT"
-      },
-      {
-        "query": "테슬라 주가 일론머스크",
-        "title": "＂천하의 머스크가 어쩌다가＂…＇14% 뚝＇ 테슬라, 4년만에 ＇연간 하락세＇ 전망",
-        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1uT1hVRmhtTzlCdEtCV0gxTXdHX0JUZG9pcm9paFBtRnFkdVpCbWx6V0VLVElLY0ZhUTViWGwtZTNjQ0Q5bUlKWEM0dy1BeW5nQ2xCNkpnb1MxSDk2am9TWnBtNGpMdWF4TjQ4Q3VLOFVsUjg?oc=5",
-        "published": "Wed, 30 Dec 2026 23:25:00 GMT"
+        "title": "AI 야망과 SpaceX 합병 무산이 2026년 테슬라 주가를 압박",
+        "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxQRk5EcVYyNC1GWTI4ZTRtb2oxODB1cGsxcW9XQkpKYktqU1p2akVDTko0RkJSM0hGb1Y5dVhCTmNnUGZIOUozbnNnTThlWlJjSGVpZk1UdWgxT3F4TUtzUVVsU3YzZEdkZWtDSnVMYlFack9ULTJZdGpQWV8wc2wtbWNWenNIYTVWRXNUdWlGM2tPQnNmMHFfMmhYeDJ2bGFJRjNwVUtqSlREQ1FudjItTlRieWxSYS11WDM4MG1LZE1TSk5MbXdpVVhCRmF1QV9XU3B0MU5FRkhvcVhjMk5YaVVsTlpLeWJYWGprc1pVcWxMcGdueERtZG1JYkZ0b1RtQU5kaFgwQUxDSmVRX1FDMUtrYVBnTWltTDBvMnQtdWxMRzdhQ0hxV2JlY3JLZGI2cVUzQWtNdmdCcWdBYnc?oc=5",
+        "published": "Thu, 31 Dec 2026 10:30:00 GMT"
       },
       {
         "query": "엔비디아 AI 반도체 투자",
@@ -30,15 +30,15 @@
       },
       {
         "query": "엔비디아 AI 반도체 투자",
-        "title": "엔비디아, 삼성전기 AI 기판에 9조원 투자…2029년 물량 확보",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE53N2ZyaEh1dDhQOHdOUS1hZlZoR3pKdzRSYVBRVERURERJYWZjcVBqcHMtWHVyRHVHcmZxUm9WbWRQUHdJeDI3Qkp1akV2MUp5b2FmRGRYY2Rrc2VZeGhESkMyaVhzQTRtMEVr?oc=5",
-        "published": "Thu, 31 Dec 2026 08:52:00 GMT"
-      },
-      {
-        "query": "엔비디아 AI 반도체 투자",
         "title": "엔비디아, 반도체 공급 넘어 AI 인프라 직접 투자…인도 기가와트급 AI 팩토리 구축 나선다",
         "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9zWmNXc3NCM1BYQmxNRjFQSmJPWFJDelVYQXU1WDNkYW1DNUp3NU4yZFpoelI1cHB5OF9kUHhsSlZCaUQ3Znk1c2UtLVJpTW9UMzJWVFFpcGtoV203VnlHa3R5Z1c3OE0?oc=5",
         "published": "Tue, 29 Dec 2026 00:53:53 GMT"
+      },
+      {
+        "query": "엔비디아 AI 반도체 투자",
+        "title": "엔비디아, 올해만 700억 달러 투자...AI의 '중앙은행'",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBFYTh2T1N6aDZQRmlKSkllLV9qWFBIa2xKbGU2Mk5uUW1RbnoyangyOXRtWFZVX1dNSUFlVldXVGZHNzdqc2dxbUEzUzBXcFV4bmYzUUdzYWRCYzNZbHVF?oc=5",
+        "published": "Sat, 26 Dec 2026 22:00:01 GMT"
       },
       {
         "query": "환율 금리 미국주식",
@@ -57,7 +57,7 @@
       {
         "query": "논란 화제 반전 미담",
         "title": "음주운전 했는데 반전 미담? 고경표, 논란 11일 만에 '대리운전·접촉사고' 파묘[Oh!쎈 이슈]",
-        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ZSXpLUWdMM1V1TlRFMDZVMkV3MnlGc1VkSnR5b2JyVUUtYkdrdjNqRUpINGx5NXAyNWJNRlFLVzFNMlpvOFVuMDk5SjNVTFItYjhoSA?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMVFHUnBFOU5TVzZXdkRVNDk0ZkxtR1czWENUMWFjTHBCVWpHTmkyV1lRcmVySHo1ZzI0YnlyTkhUNWx3Z3ZweDk3cm1WNGZCYmkySm9hbVc4Vk5TeDdSak5abkFyZTRsbk5JMm8tNkxSRG16WDhhc29tbFBaTHRBUFBJTU5vNk5EVnpVdDA0QQ?oc=5",
         "published": "Thu, 26 Nov 2026 08:00:00 GMT"
       },
       {
@@ -68,9 +68,27 @@
       },
       {
         "query": "논란 화제 반전 미담",
-        "title": "‘노쇼 미담’ 직후 ‘음주운전 3회’ 논란...임성근 셰프 방송가 출연 취소 잇따라",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5uZVNJa1JSU05HNWVtR3haOWg4YlM3dkt0Q1ZCdkFiS1lnNGhCMENRN0cxeXYwR2NfbkI2cTFtRE0zRVgwOUFwUUdqV1YzNUFydUwyV0JqNjQwWTNUWHczS1FDQlRROWdwa0NV0gFvQVVfeXFMTkt5OXlpTzdVSU5QMWdydXVEMGpPQUJDSlgwX082aVZybWVWaXA2czNydHltSzR3dUhLckJyOGF6Ykk4UVhqU0lJZGpFMFA3V0ZEYm1lRUdiYVAwUnk5QVhGSWhRU3BFbGxJNTViSkNj?oc=5",
-        "published": "Tue, 20 Jan 2026 08:00:00 GMT"
+        "title": "[스경X이슈] ‘인성 논란 사과’ 더보이즈 선우, 뒤늦게 전해진 반전 미담",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE42Q2FXZ0IxbTVhaFp1NHlYTWYwLUY4RUl0R2VETjJDeXdNdTlRdVo4MFpZQ3pTSTdHX3dPUU1MZEgyNWE3MWctX2tvWGNxeGlvTFBLNHRTR3p1N3ZJM0HSAWNBVV95cUxPSTV4eExCMDhFVEVscXhxbE5DeHVNUWtRM2c1ZG5aV19zMmJtWVd5NS05VXFMc1ZxNGE0SVVNWTJSdl9DdTdzZEhBWWpqV1hqek91c1VyamVnYXdKTFJZRUM4cFE?oc=5",
+        "published": "Fri, 18 Apr 2025 07:00:00 GMT"
+      },
+      {
+        "query": "기업 기부 총회 이슈",
+        "title": "남양주 취약계층에 텀블러 500개 전달…에벤에셀기업 기부",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9CRVdrLVFad281UllHTTdiZ1RBMy1DVE43V3QzdFRBdXd1cmx1U1laWlhyMzB5a0xUbV95MUZhdHJCS0t0SVc3c0hXLWpqYTBubzFZRg?oc=5",
+        "published": "Mon, 21 Dec 2026 05:49:00 GMT"
+      },
+      {
+        "query": "기업 기부 총회 이슈",
+        "title": "워런 버핏 96세로 별세…가치투자 이끈 ‘오마하의 현인’",
+        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9pdTFPUnQwZnRXS2N3V1dMaFBSbXlvd3FjV0ozd3FHVHJyVk5rV3daaEltRWFYeXRxUEE5dHhvX2pYTERaVFdEUml1S0J6RnRpckVQVlp2MjIzNG9RSm5JVXE2cEt4VUtXWUxGRERkQk41NzDSAXdBVV95cUxORHFwcGptZGhheDUtLXh1SjFOaHNfOGM0TW1MdHdpRTFLSlp2WGZzYU5KeEx5c0U1OUk5UmVvbVNTQmhVRXVDa2ZuVk1NYjZQNmpqdWFQNDNod01TME9mMmV3STZpanBIbi1SUndkTFRqRTlkUTd4UQ?oc=5",
+        "published": "Wed, 02 Dec 2026 08:00:00 GMT"
+      },
+      {
+        "query": "기업 기부 총회 이슈",
+        "title": "[에너지이슈] ‘전력기기 AI 응용연구조합’ 출범...\"제조 현장에 AI 인공지능 이식, 활로 찾는다\"",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA2U1E3aXJVUXRQVTZkTHBYcWl1RF82ZnpXZzNRNlI4Y2d0MWpTWEhDUk1NVHozMUt1Q05QcmxCY1hqbDVRZENXdkZUZldoc3U3d01jVDRCUGJHUVBmZTdIUXFLVmxqZFk?oc=5",
+        "published": "Tue, 12 May 2026 07:00:00 GMT"
       }
     ],
     "@justagewell": [
@@ -110,21 +128,21 @@
     "@따라하며배우는AI": [
       {
         "query": "AI 에이전트 자동화 활용",
+        "title": "삼성전자, AI 에이전트 ‘스피카’ DX부문 도입…사내 업무 자동화",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAxRENremNReGhFS1hNdEpnci1YeTNjdTBEelJWUC12akZLNnJ6RVM1dWl0bVNUWjJoQWttNXdjbmxWU1Y5QVRYNnZXQWtkQV80QmI1ZllMVTFJMGVVMWtjeXVDdWlCd1Z3?oc=5",
+        "published": "Tue, 29 Dec 2026 06:42:56 GMT"
+      },
+      {
+        "query": "AI 에이전트 자동화 활용",
         "title": "삼성전자, 사내 AI 에이전트 '스피카' 도입…반복 업무 AI에 맡긴다",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1kNWtVclZfWjR0NVVkT0FOTHJBU0JuVU9sN242ZFE4S21zYjVCdVdVMWw0Um12cm5PMTJYSHk3RkdybmUtVnNXRzB0bU1WcmptVWRpYkY4elk0cmp1SDBuZTIwMzJoeE9zRmpF?oc=5",
         "published": "Thu, 31 Dec 2026 02:36:08 GMT"
       },
       {
         "query": "AI 에이전트 자동화 활용",
-        "title": "API 키 하나로 AI 모델 60종 이상 활용...API 요금 10~30% 절감",
-        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBxMGprTUNDT1J3QnV6OFdOODREV0t1N1EtbDN4bDdEMWpqeDZkNUtMZHh2UFhibnN1WGFBRFFoNnkxM09KS3NuUUhncXdWQ19MYXNkMkw2MWlQaldaYzFORHhpRVBNRnhGZkE?oc=5",
-        "published": "Wed, 30 Dec 2026 15:30:00 GMT"
-      },
-      {
-        "query": "AI 에이전트 자동화 활용",
-        "title": "삼성전자, AI 에이전트 ‘스피카’ DX부문 도입…사내 업무 자동화",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAxRENremNReGhFS1hNdEpnci1YeTNjdTBEelJWUC12akZLNnJ6RVM1dWl0bVNUWjJoQWttNXdjbmxWU1Y5QVRYNnZXQWtkQV80QmI1ZllMVTFJMGVVMWtjeXVDdWlCd1Z3?oc=5",
-        "published": "Tue, 29 Dec 2026 06:42:56 GMT"
+        "title": "AI스페라, 16일 AI 에이전트 활용 보안 자동화 웨비나 개최",
+        "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5TS2JTRzVfLTFQVl9hM0JZc29vZUo1MUZvNVFJN3JjSEJwVmR3elAyM1hsSEJBeV9nbjFNaC1zdXVlczdUbWN3QmxLTmR4T2NfLXRaaTVndWRqM0h6aWttcHRZQU1jN0t3VWc?oc=5",
+        "published": "Mon, 14 Dec 2026 02:35:41 GMT"
       }
     ]
   }
