@@ -217,10 +217,11 @@
   (function renderRecent() {
     var box = document.getElementById("recentList");
     if (!box) return;
-    var jobs = (QUEUE.jobs || []).filter(function (j) { return j.link && j.link.url; });
+    var allJobs = (QUEUE.jobs || []).filter(function (j) { return j.link && (j.link.url || typeof j.link === 'string'); });
+    var jobs = allJobs.filter(function (j) { return j.status !== "완료"; });
+    var doneJobs = allJobs.filter(function (j) { return j.status === "완료"; });
     if (!jobs.length) {
-      box.appendChild(el("p", "lead", "영상이 나온 편이 아직 없습니다."));
-      return;
+      box.appendChild(el("p", "lead", "새로 승인할 영상이 없습니다."));
     }
     jobs.forEach(function (j) {
       var card = el("div", "rcard");
@@ -239,6 +240,20 @@
       card.appendChild(approvalBox(j));
       box.appendChild(card);
     });
+    if (doneJobs.length) {
+      var wrap = el("details", "done-fold");
+      wrap.style.cssText = "margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.08);";
+      var sum = el("summary", "", "✅ 게시 완료 " + doneJobs.length + "건 (펼쳐 보기)");
+      sum.style.cssText = "cursor:pointer;font-size:13px;color:#8fa6bd;";
+      wrap.appendChild(sum);
+      doneJobs.forEach(function (j) {
+        var row = el("div", "");
+        row.style.cssText = "font-size:12px;color:#b8c7d8;padding:6px 0 0;border-top:1px solid rgba(255,255,255,0.05);margin-top:6px;";
+        row.textContent = "· " + (j.title || j.id) + " (" + (j.state || "게시 완료") + ")";
+        wrap.appendChild(row);
+      });
+      box.appendChild(wrap);
+    }
   })();
 
   /* ---------- 작업 큐 아코디언 ---------- */
