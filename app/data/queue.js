@@ -1,6 +1,6 @@
 // 자동 생성 파일. 고치지 말고 config/*.json 을 고친 뒤 tools/build_data.py 를 다시 실행하세요.
 window.APP_QUEUE = {
- "updated_at": "2026-12-31T19:11:00+09:00",
+ "updated_at": "2027-01-01T04:16:00+09:00",
  "note": "여러 영상 작업을 한 줄씩 쌓는 큐. status 는 칸(KPI) 분류, state 는 화면에 그대로 보이는 사실 문구다. 이 파일만 고치면 화면이 따라온다.",
  "jobs": [
   {
@@ -104,18 +104,6 @@ window.APP_QUEUE = {
     "url": "https://drive.google.com/file/d/1OFnrnHvmEuK5DMaZroszJ-VhBAU1oQc3/view"
    },
    "file": "20261230_피클최종_쇼츠_자동차세_v15_1080x1920.mp4"
-  },
-  {
-   "id": "awudong_v7",
-   "channel": "조선야사실록",
-   "title": "조선 야사실록 (v7)",
-   "stage": 6,
-   "status": "막힘",
-   "state": "보류",
-   "owner": "영상",
-   "updated_at": "2026-12-29 21:00",
-   "note": "어우동 편 보류 유지 — 템플릿 미적용 지적으로 중단",
-   "next": "재개 지시 대기"
   },
   {
    "id": "longform_v4",
