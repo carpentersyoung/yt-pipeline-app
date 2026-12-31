@@ -1,7 +1,7 @@
 {
-  "updated_at": "2026-12-31T18:22:09+09:00",
+  "updated_at": "2026-12-31T18:31:20+09:00",
   "source": "Google News KR RSS (GitHub Actions daily cron 04:00 KST)",
-  "total_candidates": 22,
+  "total_candidates": 19,
   "channels": {
     "@돈이닿는곳": [
       {
@@ -71,24 +71,6 @@
         "title": "‘노쇼 미담’ 직후 ‘음주운전 3회’ 논란...임성근 셰프 방송가 출연 취소 잇따라",
         "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5uZVNJa1JSU05HNWVtR3haOWg4YlM3dkt0Q1ZCdkFiS1lnNGhCMENRN0cxeXYwR2NfbkI2cTFtRE0zRVgwOUFwUUdqV1YzNUFydUwyV0JqNjQwWTNUWHczS1FDQlRROWdwa0NV0gFvQVVfeXFMTkt5OXlpTzdVSU5QMWdydXVEMGpPQUJDSlgwX082aVZybWVWaXA2czNydHltSzR3dUhLckJyOGF6Ykk4UVhqU0lJZGpFMFA3V0ZEYm1lRUdiYVAwUnk5QVhGSWhRU3BFbGxJNTViSkNj?oc=5",
         "published": "Tue, 20 Jan 2026 08:00:00 GMT"
-      },
-      {
-        "query": "기업 기부 총회 이슈",
-        "title": "남양주 취약계층에 텀블러 500개 전달…에벤에셀기업 기부",
-        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9CRVdrLVFad281UllHTTdiZ1RBMy1DVE43V3QzdFRBdXd1cmx1U1laWlhyMzB5a0xUbV95MUZhdHJCS0t0SVc3c0hXLWpqYTBubzFZRg?oc=5",
-        "published": "Mon, 21 Dec 2026 05:49:00 GMT"
-      },
-      {
-        "query": "기업 기부 총회 이슈",
-        "title": "워런 버핏 96세로 별세…가치투자 이끈 ‘오마하의 현인’",
-        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9pdTFPUnQwZnRXS2N3V1dMaFBSbXlvd3FjV0ozd3FHVHJyVk5rV3daaEltRWFYeXRxUEE5dHhvX2pYTERaVFdEUml1S0J6RnRpckVQVlp2MjIzNG9RSm5JVXE2cEt4VUtXWUxGRERkQk41NzDSAXdBVV95cUxORHFwcGptZGhheDUtLXh1SjFOaHNfOGM0TW1MdHdpRTFLSlp2WGZzYU5KeEx5c0U1OUk5UmVvbVNTQmhVRXVDa2ZuVk1NYjZQNmpqdWFQNDNod01TME9mMmV3STZpanBIbi1SUndkTFRqRTlkUTd4UQ?oc=5",
-        "published": "Wed, 02 Dec 2026 08:00:00 GMT"
-      },
-      {
-        "query": "기업 기부 총회 이슈",
-        "title": "[에너지이슈] ‘전력기기 AI 응용연구조합’ 출범...\"제조 현장에 AI 인공지능 이식, 활로 찾는다\"",
-        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA2U1E3aXJVUXRQVTZkTHBYcWl1RF82ZnpXZzNRNlI4Y2d0MWpTWEhDUk1NVHozMUt1Q05QcmxCY1hqbDVRZENXdkZUZldoc3U3d01jVDRCUGJHUVBmZTdIUXFLVmxqZFk?oc=5",
-        "published": "Tue, 12 May 2026 07:00:00 GMT"
       }
     ],
     "@justagewell": [
