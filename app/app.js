@@ -116,7 +116,18 @@
     rec.file_name = "approval_" + (job.id || "job") + "_" + action + "_" + approvalStamp(now) + ".json";
     return rec;
   }
-  function approvalBox(job) {
+  function getLocalDecision(jobId) {
+    try { return JSON.parse(localStorage.getItem("yt_dec_" + jobId) || "null"); } catch (e) { return null; }
+  }
+  function setLocalDecision(jobId, data) {
+    try { localStorage.setItem("yt_dec_" + jobId, JSON.stringify(data)); } catch (e) {}
+  }
+  function issueUrl(job, action, memoVal) {
+    var title = "[" + action + "] " + (job.title || job.id);
+    var body = "영상 ID: " + job.id + "\n채널: " + (job.channel || "") + "\n링크: " + ((job.link && job.link.url) || "") + "\n결정: " + action + "\n메모: " + (memoVal || "-") + "\n시각: " + new Date().toISOString();
+    return "https://github.com/carpentersyoung/yt-pipeline-app/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
+  }
+  function approvalBox(job, onDecide) {
     var wrap = el("div", "qappr");
     var note = el("span", "qappr-note", "");
     var memo = el("input", "qmemo");
@@ -126,11 +137,10 @@
     var btnNo = el("button", "qbtn bad", "반려");
     var done = el("div", "qappr-done");
     done.hidden = true;
-    var fold = el("details", "qappr-fold");
-    fold.hidden = true;
-    fold.appendChild(el("summary", null, "기록 내용 접어서 보기"));
-    var pre = el("pre", "qrec");
-    fold.appendChild(pre);
+    var ghLink = el("a", "qbtn video wide", "");
+    ghLink.hidden = true;
+    ghLink.target = "_blank";
+    ghLink.rel = "noopener";
     function make(action) {
       var memoVal = (memo.value || "").trim();
       if (action === "반려" && !memoVal) {
@@ -138,13 +148,15 @@
         memo.focus();
         return;
       }
-      var rec = approvalRecord(job, action, memoVal);
-      pre.textContent = JSON.stringify(rec, null, 1);
-      done.textContent = action + " 기록이 만들어졌습니다 · " + rec.file_name;
+      var rec = { action: action, memo: memoVal, at: new Date().toISOString(), url: issueUrl(job, action, memoVal) };
+      setLocalDecision(job.id, rec);
+      done.textContent = action + "됨 · " + (memoVal || "메모 없음");
       done.hidden = false;
-      fold.hidden = false;
-      fold.open = false;
-      note.textContent = "저장·게시는 하지 않습니다. team_inbox에 이 이름으로 올리면 그게 원본이 됩니다.";
+      ghLink.href = rec.url;
+      ghLink.textContent = "GitHub에 " + action + " 영구 기록 (1탭)";
+      ghLink.hidden = false;
+      note.textContent = "이 화면에서 바로 " + action + "됨 처리·접기 완료. 위 버튼 1번 누르면 팀에 영구 저장됩니다.";
+      if (onDecide) onDecide(rec);
     }
     btnOk.type = "button"; btnNo.type = "button";
     btnOk.addEventListener("click", function () { make("승인"); });
@@ -154,7 +166,7 @@
     wrap.appendChild(row);
     wrap.appendChild(note);
     wrap.appendChild(done);
-    wrap.appendChild(fold);
+    wrap.appendChild(ghLink);
     return wrap;
   }
   function videoButton(job, cls) {
@@ -252,8 +264,30 @@
       card.appendChild(btns);
       var ll = linkLine(j);
       if (ll) card.appendChild(ll);
-      card.appendChild(approvalBox(j));
-      box.appendChild(card);
+      var dec = getLocalDecision(j.id);
+      if (dec) {
+        var fold = el("details", "done-fold");
+        fold.style.cssText = "margin-bottom:10px;padding:10px 12px;border-radius:10px;background:" + (dec.action === "반려" ? "rgba(248,113,113,0.08)" : "rgba(52,211,153,0.08)") + ";border:1px solid " + (dec.action === "반려" ? "rgba(248,113,113,0.35)" : "rgba(52,211,153,0.35)") + ";";
+        var sum = el("summary", "", (dec.action === "반려" ? "반려됨 · " : "승인됨 · ") + (j.title || j.id));
+        sum.style.cssText = "cursor:pointer;font-size:13px;font-weight:700;color:" + (dec.action === "반려" ? "#fca5a5" : "#6ee7b7") + ";";
+        fold.appendChild(sum);
+        var info = el("div", "", "사유: " + (dec.memo || "-"));
+        info.style.cssText = "font-size:12px;color:#d6e2ee;margin:8px 0;";
+        fold.appendChild(info);
+        var saveA = el("a", "qbtn video wide", "GitHub에 " + dec.action + " 영구 기록 (1탭)");
+        saveA.href = dec.url || issueUrl(j, dec.action, dec.memo);
+        saveA.target = "_blank"; saveA.rel = "noopener";
+        fold.appendChild(saveA);
+        var resetBtn = el("button", "qbtn", "다시 열기");
+        resetBtn.type = "button";
+        resetBtn.style.cssText = "margin-top:8px;width:100%;";
+        resetBtn.addEventListener("click", function () { try { localStorage.removeItem("yt_dec_" + j.id); } catch (e) {} location.reload(); });
+        fold.appendChild(resetBtn);
+        box.appendChild(fold);
+      } else {
+        card.appendChild(approvalBox(j, function () { setTimeout(function () { location.reload(); }, 150); }));
+        box.appendChild(card);
+      }
     });
     if (doneJobs.length) {
       var wrap = el("details", "done-fold");
