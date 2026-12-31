@@ -14,7 +14,10 @@ window.APP_QUEUE = {
    "updated_at": "2026-12-31T15:32:00+09:00",
    "note": "47.9초 · Supertonic 3 M2 (1.1x) · 수정 필요: ①하단 핸들 ②프레임5·6 중복 ③빈 한지 ④사료·단일톤",
    "next": "일부공개 확인 후 [수정 재렌더] 또는 [공개]",
-   "link": "https://youtube.com/shorts/hzwenAICd1I",
+   "link": {
+    "label": "▶ 일부공개 영상 보기 (YouTube)",
+    "url": "https://youtube.com/shorts/hzwenAICd1I"
+   },
    "file": "20261231_피클최종_조선야사1탄_3x3시트.png"
   },
   {
