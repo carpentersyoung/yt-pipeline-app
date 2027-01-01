@@ -1021,6 +1021,21 @@
       if (cnt > 0) {
         alertEl.textContent = "⚠️ " + data.message;
         alertEl.hidden = false;
+
+    if (cnt > 0 && !document.getElementById("authModal")) {
+      var ov = document.createElement("div");
+      ov.id = "authModal";
+      ov.style.cssText = "position:fixed;inset:0;z-index:10000;background:rgba(4,9,18,0.78);display:flex;align-items:center;justify-content:center;padding:20px;";
+      ov.innerHTML = '<div style="max-width:340px;width:100%;background:#11243c;border:2px solid #ef4444;border-radius:16px;padding:20px;box-shadow:0 0 32px rgba(239,68,68,0.5);text-align:center;color:#f8fafc;">'
+        + '<div style="font-size:28px;margin-bottom:6px;">🚨</div>'
+        + '<div style="font-size:15px;font-weight:800;color:#fca5a5;margin-bottom:8px;">대표님 본인 인증 대기 중</div>'
+        + '<div style="font-size:13px;line-height:1.5;color:#e2e8f0;margin-bottom:16px;">' + (data.message || "") + '</div>'
+        + '<button type="button" id="authModalOk" style="width:100%;padding:11px;border:none;border-radius:10px;background:#ef4444;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">확인 (화면 보기)</button>'
+        + '</div>';
+      document.body.appendChild(ov);
+      document.getElementById("authModalOk").onclick = function () { ov.remove(); };
+    }
+
       } else {
         alertEl.hidden = true;
       }
