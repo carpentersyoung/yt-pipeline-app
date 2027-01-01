@@ -1022,6 +1022,16 @@
         alertEl.textContent = "⚠️ " + data.message;
         alertEl.hidden = false;
 
+    var clearedKey = "yt_auth_cleared_" + String(data.updated_at || data.message || "1").slice(0, 24);
+    var alreadyCleared = false;
+    try { alreadyCleared = localStorage.getItem(clearedKey) === "1"; } catch (e) {}
+    if (alreadyCleared) {
+      alertEl.hidden = true;
+      document.body.classList.remove("auth-alert-active");
+      document.title = "유튜브 제작 파이프라인";
+      if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+      return;
+    }
     if (cnt > 0 && !document.getElementById("authModal")) {
       var ov = document.createElement("div");
       ov.id = "authModal";
@@ -1030,10 +1040,20 @@
         + '<div style="font-size:28px;margin-bottom:6px;">🚨</div>'
         + '<div style="font-size:15px;font-weight:800;color:#fca5a5;margin-bottom:8px;">대표님 본인 인증 대기 중</div>'
         + '<div style="font-size:13px;line-height:1.5;color:#e2e8f0;margin-bottom:16px;">' + (data.message || "") + '</div>'
-        + '<button type="button" id="authModalOk" style="width:100%;padding:11px;border:none;border-radius:10px;background:#ef4444;color:#fff;font-size:14px;font-weight:800;cursor:pointer;">확인 (화면 보기)</button>'
+        + '<button type="button" id="authModalClear" style="width:100%;padding:11px;border:none;border-radius:10px;background:#10b981;color:#fff;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:8px;">✅ 인증 완료 (경고 해제)</button>'
+        + '<button type="button" id="authModalOk" style="width:100%;padding:10px;border:1px solid rgba(148,163,184,0.35);border-radius:10px;background:rgba(255,255,255,0.06);color:#cbd5e1;font-size:13px;font-weight:700;cursor:pointer;">나중에 (화면만 보기)</button>'
         + '</div>';
       document.body.appendChild(ov);
       document.getElementById("authModalOk").onclick = function () { ov.remove(); };
+      document.getElementById("authModalClear").onclick = function () {
+        try { localStorage.setItem(clearedKey, "1"); } catch (e) {}
+        ov.remove();
+        alertEl.hidden = true;
+        document.body.classList.remove("auth-alert-active");
+        document.title = "유튜브 제작 파이프라인";
+        if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+        postApprovalToSheet({ channel: "SYSTEM", id: "yt_auth_cleared", title: "[인증 해제] YouTube Studio 본인 인증 완료" }, "보류", "대표님 팝업 1탭 해제").catch(function () {});
+      };
     }
 
       } else {
