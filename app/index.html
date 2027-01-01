@@ -29,6 +29,7 @@ body.auth-alert-active::after {
 </style>
 </head>
 <body>
+<div id="modeBanner20270101" style="background:#0f172a;color:#a7f3d0;border-bottom:1px solid #1e293b;padding:7px 12px;font-size:11.5px;font-weight:700;text-align:center;">⚡ 활성 4채널 자동 공개 모드 (4단계 검수 후 게시 · AI 보류 · 롱폼 1편 파일럿)</div>
 <div class="wrap">
   <header>
     <h1>유튜브 제작 파이프라인</h1>
@@ -79,7 +80,7 @@ body.auth-alert-active::after {
       </table>
       <p style="margin:6px 0 0;font-size:10.5px;color:#7f93a8;">'-' = 미기록 · '?' = 미확정 · 목표 하루 4편 (활성 4채널)</p>
     </div>
-    <h2 class="qhead">승인 대기 (제작 완료)</h2>
+    <h2 class="qhead">자동 공개·점검 (제작 완료)</h2>
     <p class="lead" id="recentLead">새 영상만 여기서 바로 확인하세요.</p>
     <div id="recentList"></div>
 
@@ -186,7 +187,7 @@ body.auth-alert-active::after {
     <p class="lead">영상별 9:16 미리보기와 판단 기록을 준비합니다. 승인·반려는 이 화면에만 기록하며, YouTube 게시나 큐 상태 변경은 실행하지 않습니다.</p>
     <div class="card review-card">
       <div class="field"><label for="approvalJob">검토할 영상</label><select id="approvalJob" aria-describedby="approvalJobNote"></select></div>
-      <p class="note" id="approvalJobNote">현재 큐에서 승인 대기 중인 항목만 표시합니다.</p>
+      <p class="note" id="approvalJobNote">현재 큐에서 자동 공개·점검 중인 항목만 표시합니다.</p>
       <div class="review-layout">
         <div class="review-preview-column">
           <div class="review-preview" id="approvalPreview" aria-label="9:16 영상 미리보기"></div>
