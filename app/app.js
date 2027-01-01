@@ -1014,7 +1014,7 @@
     var alertEl = document.getElementById("authAlert");
     var data = (QUEUE && QUEUE.upload_auth_alert) || {
       pending_count: 1,
-      message: "업로드 대기 1건 · YouTube Studio 본인 인증 필요 (테슬라 1.25x 완성본 대기 중 · 인증 끝나면 일괄 업로드)"
+      message: "대표님 본인 인증 미완료로 유튜브 업로드가 멈췄습니다! (대기 1건: 테슬라 1.25x · 신규 제작은 계속 진행)"
     };
     var cnt = Number(data.pending_count || 0);
     if (alertEl) {
