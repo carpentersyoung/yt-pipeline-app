@@ -1013,8 +1013,8 @@
   (function renderAuthAlert() {
     var alertEl = document.getElementById("authAlert");
     var data = (QUEUE && QUEUE.upload_auth_alert) || {
-      pending_count: 1,
-      message: "대표님 본인 인증 미완료로 유튜브 업로드가 멈췄습니다! → 인스팅트에게 YouTube Studio 본인 인증 요청해 주세요 (대기 1건: 테슬라 1.25x · 신규 제작은 계속 진행)"
+      pending_count: 0,
+      message: ""
     };
     var cnt = Number(data.pending_count || 0);
     if (alertEl) {
