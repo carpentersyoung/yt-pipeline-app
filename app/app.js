@@ -127,6 +127,28 @@
     var body = "영상 ID: " + job.id + "\n채널: " + (job.channel || "") + "\n링크: " + ((job.link && job.link.url) || "") + "\n결정: " + action + "\n메모: " + (memoVal || "-") + "\n시각: " + new Date().toISOString();
     return "https://github.com/carpentersyoung/yt-pipeline-app/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
   }
+  var GAS_APPROVAL_URL = "https://script.google.com/macros/s/AKfycbxGHXWyVXZfiMdxTdv-f0Yj30T092M8jlt0Ooe0rbnvxpJh8Iw94_b53QrWGUyPttYtGw/exec";
+  function postApprovalToSheet(job, action, memoVal) {
+    var statusMap = { "승인": "approved", "반려": "rejected", "보류": "hold" };
+    var payload = {
+      channel: (job && job.channel) || "",
+      video_id: (job && job.id) || "",
+      title: (job && job.title) || "",
+      status: statusMap[action] || "hold",
+      memo: memoVal || ""
+    };
+    return fetch(GAS_APPROVAL_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    }).then(function (data) {
+      if (!data || !data.ok) throw new Error((data && data.error) || "server_error");
+      return data;
+    });
+  }
   function approvalBox(job, onDecide) {
     var wrap = el("div", "qappr");
     var note = el("span", "qappr-note", "");
@@ -148,15 +170,29 @@
         memo.focus();
         return;
       }
-      var rec = { action: action, memo: memoVal, at: new Date().toISOString(), url: issueUrl(job, action, memoVal) };
-      setLocalDecision(job.id, rec);
-      done.textContent = action + "됨 · " + (memoVal || "메모 없음");
-      done.hidden = false;
-      ghLink.href = rec.url;
-      ghLink.textContent = "GitHub에 " + action + " 영구 기록 (1탭)";
-      ghLink.hidden = false;
-      note.textContent = "이 화면에서 바로 " + action + "됨 처리·접기 완료. 위 버튼 1번 누르면 팀에 영구 저장됩니다.";
-      if (onDecide) onDecide(rec);
+      btnOk.disabled = true;
+      btnNo.disabled = true;
+      note.textContent = "구글 시트로 " + action + " 전송 중…";
+      var rec = { action: action, memo: memoVal, at: new Date().toISOString(), url: issueUrl(job, action, memoVal), synced: false };
+      postApprovalToSheet(job, action, memoVal).then(function () {
+        rec.synced = true;
+        setLocalDecision(job.id, rec);
+        done.textContent = "✅ " + action + "됨 · 시트 전송 완료 (" + (memoVal || "메모 없음") + ")";
+        done.hidden = false;
+        note.textContent = "구글 시트에 바로 기록됐습니다. 추가 조작 필요 없습니다.";
+        if (onDecide) setTimeout(function () { onDecide(rec); }, 700);
+      }).catch(function (err) {
+        rec.synced = false;
+        setLocalDecision(job.id, rec);
+        btnOk.disabled = false;
+        btnNo.disabled = false;
+        done.textContent = "⚠️ 시트 전송 실패 (" + (err && err.message ? err.message : "network") + ") · 로컬 임시 저장";
+        done.hidden = false;
+        ghLink.href = rec.url;
+        ghLink.textContent = "백업: GitHub에 " + action + " 기록 (1탭)";
+        ghLink.hidden = false;
+        note.textContent = "네트워크 오류로 서버 기록에 실패했습니다. 다시 누르거나 백업 버튼을 써 주세요.";
+      });
     }
     btnOk.type = "button"; btnNo.type = "button";
     btnOk.addEventListener("click", function () { make("승인"); });
@@ -916,7 +952,15 @@
     var fold = document.getElementById("apprFold");
     fold.hidden = false;
     fold.open = false;
-    apprNote.textContent = "이 기록은 이 화면에서만 생성됐습니다. 저장·전송·게시·큐 상태 변경은 하지 않습니다.";
+    apprNote.textContent = "구글 시트로 " + action + " 전송 중…";
+    postApprovalToSheet(job, action, reason).then(function () {
+      doneLine.textContent = "✅ " + action + " 시트 전송 완료 · " + recFileName(rec);
+      apprNote.textContent = "구글 시트에 바로 기록됐습니다.";
+    }).catch(function (err) {
+      doneLine.textContent = "⚠️ 시트 전송 실패 (" + (err && err.message ? err.message : "network") + ") · 로컬 초안만 생성됨";
+      doneLine.classList.add("bad");
+      apprNote.textContent = "서버 전송에 실패했습니다. 네트워크 상태를 확인하고 다시 눌러 주세요.";
+    });
   }
   document.getElementById("decisionApprove").addEventListener("click", function () { makeReviewRecord("승인"); });
   document.getElementById("decisionReject").addEventListener("click", function () { makeReviewRecord("반려"); });
