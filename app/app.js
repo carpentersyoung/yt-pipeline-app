@@ -243,15 +243,22 @@
 
   /* ---------- KPI 4칸 ---------- */
   (function renderKpi() {
+    var pubTitle = document.getElementById("publishSummaryTitle");
+    if (pubTitle) {
+      var kstStr = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(5, 10).replace("-", "/");
+      pubTitle.textContent = "쇼츠 공개 집계 (오늘 " + kstStr + " 기준)";
+    }
     var box = document.getElementById("kpiRow");
     if (!box) return;
     var jobs = QUEUE.jobs || [];
     function count(st) { return jobs.filter(function (j) { return j.status === st; }).length; }
+    var nowKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    var todayDone = jobs.filter(function (j) { return j.status === "완료" && String(j.updated_at || "").slice(0, 10) === nowKst; }).length;
     var items = [
-      { label: "제작 중", value: (QUEUE.jobs || []).filter(function (j) { return j.status === "진행 중" || j.status === "제작 중" || j.status === "대기"; }).length, cls: "k-run" },
-      { label: "승인 대기", value: (QUEUE.jobs || []).filter(function (j) { return j.status === "승인 대기" || (j.status !== "완료" && String(j.state || "").indexOf("승인 대기") >= 0); }).length, cls: "k-wait" },
-      { label: "보류", value: count("막힘") + count("보류"), cls: "k-block" },
-      { label: "게시 완료", value: count("완료"), cls: "k-done" }
+      { label: "제작·진행", value: jobs.filter(function (j) { return j.status === "진행 중" || j.status === "제작 중" || j.status === "대기"; }).length, cls: "k-run" },
+      { label: "승인 대기", value: jobs.filter(function (j) { return j.status === "승인 대기" || (j.status !== "완료" && String(j.state || "").indexOf("승인 대기") >= 0); }).length, cls: "k-wait" },
+      { label: "수정 중", value: count("막힘") + count("보류") + count("수정 중"), cls: "k-block" },
+      { label: "오늘 공개", value: todayDone, cls: "k-done" }
     ];
     items.forEach(function (it) {
       var d = el("div", "kpi " + it.cls);
