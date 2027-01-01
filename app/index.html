@@ -48,6 +48,8 @@ body.auth-alert-active::after {
 
   <section id="board" class="on">
     <div class="kpis" id="kpiRow"></div>
+    <div id="ytBufferBar" style="margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(59,130,246,0.10);border:1px solid rgba(96,165,250,0.35);font-size:12.5px;color:#dbeafe;line-height:1.45;">📦 배치·버퍼 불러오는 중...</div>
+
     <div class="summary">
       <div class="sum-left">
         <span class="sum-pct" id="sumPct">0%</span>
@@ -278,6 +280,12 @@ if ("serviceWorker" in navigator) {
     `;
   }).join("");
 })();
+</script>
+<script>
+fetch('./data/buffer.json?v='+Date.now()).then(r=>r.json()).then(b=>{
+  var el=document.getElementById('ytBufferBar'); if(!el) return;
+  el.innerHTML='<strong>📦 쇼츠 배치·버퍼</strong> · 초안창고 <b>'+b.draft_bank_count+'편</b> → 검수완료 <b>'+b.approved_buffer_count+'편</b> ('+b.days_of_runway+'일치 · 일 '+b.daily_target+'편 인출) · <span style="color:#93c5fd;">'+b.fast_follower_verified_ratio+'</span>';
+}).catch(()=>{});
 </script>
 </body>
 </html>
