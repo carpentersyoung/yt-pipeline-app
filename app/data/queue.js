@@ -1,24 +1,41 @@
 // 자동 생성 파일. 고치지 말고 config/*.json 을 고친 뒤 tools/build_data.py 를 다시 실행하세요.
 window.APP_QUEUE = {
- "updated_at": "2027-01-01T17:44:00+09:00",
+ "updated_at": "2027-01-01T17:59:30+09:00",
  "note": "여러 영상 작업을 한 줄씩 쌓는 큐. status 는 칸(KPI) 분류, state 는 화면에 그대로 보이는 사실 문구다. 이 파일만 고치면 화면이 따라온다.",
  "jobs": [
   {
-   "id": "joseon_ep1_v2_125",
+   "id": "joseon_ep1_v3_safezone",
    "channel": "조선야사실록tv",
-   "title": "재혼하면 자식이 벌 받았다 — 조선 재혼 금지의 진짜 벌 (v2, 1.25x)",
+   "title": "재혼하면 자식이 벌 받았다 — 조선 재혼 금지의 진짜 벌 (v3 세이프존 · 1.25x)",
    "stage": 9,
    "status": "승인 대기",
-   "state": "미리보기 공개 · 승인 대기 (1.25x · 대본 전면 재작성 · PASS)",
+   "state": "미리보기 공개 · 승인 대기 (v3 세이프존 PASS · 1.25x)",
    "owner": "대표님",
-   "updated_at": "2027-01-01T17:43:57+09:00",
-   "note": "33.0초 · Supertonic 3 M2 (1.25x) · -14.2 LUFS · 끝 여운 0.850초 · 조선왕조실록(1477) 및 경국대전 1차 사료 근거 확인",
+   "updated_at": "2027-01-01T17:55:56+09:00",
+   "note": "33.0초 · 1.25x · safezone top/bottom/rail 0.0 PASS · 상단 중앙 배지 + 자막 위로 이동(0.745) + 하단 핸들 삭제",
    "next": "앱에서 9:16 확인 후 공개 승인",
    "link": {
     "label": "▶ 미리보기 공개 영상 보기 (YouTube)",
-    "url": "https://youtube.com/shorts/5qY8HgGkq_0"
+    "url": "https://youtube.com/shorts/d22NPwnCeGQ"
    },
-   "file": "20270101_피클최종_조선야사1탄_v2_3x3시트.png"
+   "file": "20270101_피클최종_조선야사1탄_v3_safezone_3x3시트.png"
+  },
+  {
+   "id": "tesla_musk_ep1_125_fixed",
+   "channel": "돈이닿는곳",
+   "title": "1조 달러인데 주가는 내렸다 — 테슬라 2026년 (1.25x 수정본)",
+   "stage": 9,
+   "status": "승인 대기",
+   "state": "미리보기 공개 · 승인 대기 (1.25x 수정 완료 · 세이프존 소급 대기)",
+   "owner": "대표님",
+   "updated_at": "2027-01-01T17:55:00+09:00",
+   "note": "BMW 로고→전기차 픽토그램, @돈이닿는곳 핸들 수정 완료 (세이프존 소급 재렌더 예정)",
+   "next": "세이프존 소급 재렌더 또는 미리보기 확인",
+   "link": {
+    "label": "▶ 미리보기 공개 영상 보기 (YouTube)",
+    "url": "https://youtube.com/shorts/ubMappTHtJo"
+   },
+   "file": "20270101_피클최종_테슬라1.25_수정_3x3시트.png"
   },
   {
    "id": "univ_followup_ep2_125",
