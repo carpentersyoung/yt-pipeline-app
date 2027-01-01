@@ -1,6 +1,6 @@
 {
  "version": "1.1.0",
- "updated": "2026-12-29",
+ "updated": "2027-01-02",
  "note": "확정 숫자와 좌표만 담는다. 스크립트와 화면은 이 파일을 읽기만 하고, 숫자를 코드에 박지 않는다.",
  "targets": {
   "shorts": {
@@ -242,9 +242,9 @@
   "source_of_truth": "team_inbox",
   "app_writes": false,
   "scope": {
-   "shorts": "대표님 사전 승인",
+   "shorts": "4단계 교차검수 + 피클 approved 후 자동 공개",
    "longform": "대표님 사전 승인",
-   "tistory": "QA 통과 후 자동 공개"
+   "tistory": "4단계 교차검수 + 피클 approved 후 자동 발행"
   }
  },
  "rich_template_v14": {
