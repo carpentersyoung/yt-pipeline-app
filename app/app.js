@@ -128,11 +128,35 @@
     return "https://github.com/carpentersyoung/yt-pipeline-app/issues/new?title=" + encodeURIComponent(title) + "&body=" + encodeURIComponent(body);
   }
   var GAS_APPROVAL_URL = "https://script.google.com/macros/s/AKfycbxGHXWyVXZfiMdxTdv-f0Yj30T092M8jlt0Ooe0rbnvxpJh8Iw94_b53QrWGUyPttYtGw/exec";
+  function youtubeVideoId(job) {
+    if (!job || typeof job !== "object") return "";
+    var valid = function (value) { return /^[A-Za-z0-9_-]{11}$/.test(String(value || "")); };
+    if (valid(job.youtube_video_id)) return String(job.youtube_video_id);
+    if (valid(job.video_id)) return String(job.video_id);
+    var urls = [job.preview_url, job.link && job.link.url];
+    for (var i = 0; i < urls.length; i++) {
+      if (!urls[i]) continue;
+      try {
+        var u = new URL(String(urls[i]), window.location.href);
+        var host = u.hostname.toLowerCase();
+        var id = "";
+        if (host === "youtu.be") id = u.pathname.split("/").filter(Boolean)[0] || "";
+        else if (host === "youtube.com" || host === "www.youtube.com" || host === "m.youtube.com") {
+          var parts = u.pathname.split("/").filter(Boolean);
+          if (parts[0] === "shorts" || parts[0] === "embed" || parts[0] === "live") id = parts[1] || "";
+          else if (parts[0] === "watch") id = u.searchParams.get("v") || "";
+        }
+        if (valid(id)) return id;
+      } catch (e) {}
+    }
+    return "";
+  }
   function postApprovalToSheet(job, action, memoVal) {
     var statusMap = { "승인": "approved", "반려": "rejected", "보류": "hold" };
     var payload = {
       channel: (job && job.channel) || "",
       video_id: (job && job.id) || "",
+      youtube_video_id: youtubeVideoId(job),
       title: (job && job.title) || "",
       status: statusMap[action] || "hold",
       memo: memoVal || ""
