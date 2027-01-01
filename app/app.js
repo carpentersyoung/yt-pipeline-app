@@ -1026,9 +1026,11 @@
       }
     }
     if (cnt > 0) {
+      document.body.classList.add("auth-alert-active");
       document.title = "(" + cnt + ") 유튜브 제작 파이프라인";
       if (navigator.setAppBadge) navigator.setAppBadge(cnt).catch(function () {});
     } else {
+      document.body.classList.remove("auth-alert-active");
       document.title = "유튜브 제작 파이프라인";
       if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
     }
