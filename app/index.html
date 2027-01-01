@@ -11,13 +11,14 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="stylesheet" href="styles.css?v=20270101c">
+<link rel="stylesheet" href="styles.css?v=20270101d">
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>유튜브 제작 파이프라인</h1>
     <p class="sub" id="subline">설정을 불러오는 중입니다.</p>
+    <div id="authAlert" hidden style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.14);border:1px solid rgba(251,191,36,0.45);color:#fde68a;font-size:12.5px;font-weight:700;line-height:1.45;"></div>
   </header>
 
   <nav><div class="tabs" role="tablist">
@@ -204,10 +205,10 @@
 </div>
 <script src="data/config.js"></script>
 <script src="data/episodes.js"></script>
-<script src="data/queue.js?v=20270101c"></script>
+<script src="data/queue.js?v=20270101d"></script>
 <script src="data/kaizen.js"></script>
 <script src="data/approvals.js"></script>
-<script src="app.js?v=20270101c"></script>
+<script src="app.js?v=20270101d"></script>
 <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker.register("./sw.js").catch(function(){});

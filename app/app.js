@@ -1008,4 +1008,29 @@
     a.click();
     apprNote.textContent = "파일로 내려받았습니다. team_inbox에 올리면 원본이 됩니다.";
   });
+
+  /* ---------- 본인 인증 · 업로드 대기 상단 배너 + 앱 아이콘 배지 ---------- */
+  (function renderAuthAlert() {
+    var alertEl = document.getElementById("authAlert");
+    var data = (QUEUE && QUEUE.upload_auth_alert) || {
+      pending_count: 1,
+      message: "업로드 대기 1건 · YouTube Studio 본인 인증 필요 (테슬라 1.25x 완성본 대기 중 · 인증 끝나면 일괄 업로드)"
+    };
+    var cnt = Number(data.pending_count || 0);
+    if (alertEl) {
+      if (cnt > 0) {
+        alertEl.textContent = "⚠️ " + data.message;
+        alertEl.hidden = false;
+      } else {
+        alertEl.hidden = true;
+      }
+    }
+    if (cnt > 0) {
+      document.title = "(" + cnt + ") 유튜브 제작 파이프라인";
+      if (navigator.setAppBadge) navigator.setAppBadge(cnt).catch(function () {});
+    } else {
+      document.title = "유튜브 제작 파이프라인";
+      if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
+    }
+  })();
 })();
