@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T08:16:00+09:00",
+  "updated_at": "2027-01-02T08:19:00+09:00",
   "daily_target": "UNLIMITED",
   "draft_bank_count": 0,
   "approved_buffer_count": 0,
@@ -8,5 +8,7 @@
   "note": "초안 공장(draft_bank) -> 몽실이 일괄 검수 -> approved 버퍼에서 매일 4편 인출 발행",
   "mode": "2AXIS_UNLIMITED_SHORTS_ONLY",
   "longform_status": "PAUSED",
-  "publish_mode": "HOLD_BUFFER_ONLY"
+  "publish_mode": "AUTO_PUBLISH_3X4",
+  "target_batches": 3,
+  "target_total_per_axis": 12
 }
