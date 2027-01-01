@@ -1,13 +1,13 @@
 window.APP_QUEUE = {
-  "updated_at": "2027-01-01T18:36:00+09:00",
+  "updated_at": "2027-01-01T18:48:00+09:00",
   "note": "여러 영상 작업을 한 줄씩 쌓는 큐. status 는 칸(KPI) 분류, state 는 화면에 그대로 보이는 사실 문구다. 이 파일만 고치면 화면이 따라온다.",
   "jobs": [
     {
       "id": "ai_ep1_v2_20270101",
       "channel": "@따라하며배우는AI",
       "title": "AI 프롬프트, 세 줄만 더하세요 (1:1 첫 적용작)",
-      "status": "review",
-      "stage": "미리보기 공개 완료 · 승인 대기",
+      "status": "hold",
+      "stage": "채널 PAUSE (보류 · 공개 안 함)",
       "video_id": "kBMEffCx1xw",
       "preview_url": "https://youtube.com/shorts/kBMEffCx1xw",
       "duration_sec": 35.03,
