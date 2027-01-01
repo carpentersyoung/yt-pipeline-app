@@ -1,8 +1,42 @@
 // 자동 생성 파일. 고치지 말고 config/*.json 을 고친 뒤 tools/build_data.py 를 다시 실행하세요.
 window.APP_QUEUE = {
- "updated_at": "2027-01-01T04:16:00+09:00",
+ "updated_at": "2027-01-01T17:44:00+09:00",
  "note": "여러 영상 작업을 한 줄씩 쌓는 큐. status 는 칸(KPI) 분류, state 는 화면에 그대로 보이는 사실 문구다. 이 파일만 고치면 화면이 따라온다.",
  "jobs": [
+  {
+   "id": "joseon_ep1_v2_125",
+   "channel": "조선야사실록tv",
+   "title": "재혼하면 자식이 벌 받았다 — 조선 재혼 금지의 진짜 벌 (v2, 1.25x)",
+   "stage": 9,
+   "status": "승인 대기",
+   "state": "미리보기 공개 · 승인 대기 (1.25x · 대본 전면 재작성 · PASS)",
+   "owner": "대표님",
+   "updated_at": "2027-01-01T17:43:57+09:00",
+   "note": "33.0초 · Supertonic 3 M2 (1.25x) · -14.2 LUFS · 끝 여운 0.850초 · 조선왕조실록(1477) 및 경국대전 1차 사료 근거 확인",
+   "next": "앱에서 9:16 확인 후 공개 승인",
+   "link": {
+    "label": "▶ 미리보기 공개 영상 보기 (YouTube)",
+    "url": "https://youtube.com/shorts/5qY8HgGkq_0"
+   },
+   "file": "20270101_피클최종_조선야사1탄_v2_3x3시트.png"
+  },
+  {
+   "id": "univ_followup_ep2_125",
+   "channel": "세상돌아가는꼴tv",
+   "title": "10만 명 찬성, 그런데 대표성 — 대학 총회 논쟁 (1.25x)",
+   "stage": 9,
+   "status": "승인 대기",
+   "state": "미리보기 공개 · 승인 대기 (1.25x 재렌더 · PASS)",
+   "owner": "대표님",
+   "updated_at": "2027-01-01T17:34:45+09:00",
+   "note": "42.1초 · 1.25x · -14.1 LUFS · 끝 여운 0.851초 · 8/8 유니크 실사 · 조선/연합/동아 근거 확인",
+   "next": "앱에서 9:16 확인 후 공개 승인",
+   "link": {
+    "label": "▶ 미리보기 공개 영상 보기 (YouTube)",
+    "url": "https://youtube.com/shorts/WB2QCGaNIR4"
+   },
+   "file": "20270101_피클최종_대학총회2_1.25x_3x3시트.png"
+  },
   {
    "id": "univ_followup_ep2",
    "channel": "세상돌아가는꼴tv",
