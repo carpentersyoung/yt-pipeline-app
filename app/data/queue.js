@@ -1,6 +1,6 @@
 // 자동 생성 파일. 고치지 말고 config/*.json 을 고친 뒤 tools/build_data.py 를 다시 실행하세요.
 window.APP_QUEUE = {
- "updated_at": "2027-01-01T18:08:00+09:00",
+ "updated_at": "2027-01-01T18:09:00+09:00",
  "note": "여러 영상 작업을 한 줄씩 쌓는 큐. status 는 칸(KPI) 분류, state 는 화면에 그대로 보이는 사실 문구다. 이 파일만 고치면 화면이 따라온다.",
  "jobs": [
   {
@@ -53,57 +53,6 @@ window.APP_QUEUE = {
     "url": "https://youtube.com/shorts/d22NPwnCeGQ"
    },
    "file": "20270101_피클최종_조선야사1탄_v3_safezone_3x3시트.png"
-  },
-  {
-   "id": "univ_followup_ep2",
-   "channel": "세상돌아가는꼴tv",
-   "title": "10만 명 찬성, 그런데 대표성 — 대학 총회 논쟁",
-   "stage": 9,
-   "status": "승인 대기",
-   "state": "미리보기 공개 · 승인 대기 (1.1x 렌더 · 검수 PASS)",
-   "owner": "대표님",
-   "updated_at": "2026-12-31T19:06:00+09:00",
-   "note": "47.7초 · 8/8 유니크 실사 · @세상돌아가는꼴tv 핸들 정상 · 조선/연합/동아 사실 출처 확인 (※ 1.1x로 렌더됨 — 속도감 확인)",
-   "next": "앱에서 9:16 확인 후 공개 승인 (또는 1.25x 재렌더)",
-   "link": {
-    "label": "▶ 미리보기 공개 영상 보기 (YouTube)",
-    "url": "https://youtube.com/shorts/kl5G9HsAlnY"
-   },
-   "file": "20261231_피클최종_대학총회2_3x3시트.png"
-  },
-  {
-   "id": "tesla_musk_ep1",
-   "channel": "돈이닿는곳",
-   "title": "1조 달러인데 주가는 내렸다 — 테슬라 2026년",
-   "stage": 9,
-   "status": "승인 대기",
-   "state": "미리보기 공개 · 승인 대기 (1.25x · 검수 2건 확인)",
-   "owner": "대표님",
-   "updated_at": "2026-12-31T18:45:00+09:00",
-   "note": "43.0초 · Supertonic 3 M2 (1.25x) · 팩트 검증 PASS · 검수 메모: ① 10초대 BMW 로고 ② 하단 핸들 @moneywhere→@돈이닿는곳",
-   "next": "앱에서 1.25x 속도감·화면 확인 후 승인 또는 수정 지시",
-   "link": {
-    "label": "▶ 미리보기 공개 영상 보기 (YouTube)",
-    "url": "https://youtube.com/shorts/sSnCqCtgODU"
-   },
-   "file": "20261231_피클최종_테슬라_3x3시트.png"
-  },
-  {
-   "id": "joseon_ep1_dolshing",
-   "channel": "조선야사실록tv",
-   "title": "조선시대 돌싱녀의 삶은? 진짜 현실은?",
-   "stage": 9,
-   "status": "승인 대기",
-   "state": "미리보기 공개 · 승인 대기 (4건 수정 필요)",
-   "owner": "대표님",
-   "updated_at": "2026-12-31T15:32:00+09:00",
-   "note": "47.9초 · Supertonic 3 M2 (1.1x) · 수정 필요: ①하단 핸들 ②프레임5·6 중복 ③빈 한지 ④사료·단일톤",
-   "next": "미리보기 공개 확인 후 [수정 재렌더] 또는 [공개]",
-   "link": {
-    "label": "▶ 미리보기 공개 영상 보기 (YouTube)",
-    "url": "https://youtube.com/shorts/hzwenAICd1I"
-   },
-   "file": "20261231_피클최종_조선야사1탄_3x3시트.png"
   },
   {
    "id": "towel_v13",
