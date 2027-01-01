@@ -460,7 +460,7 @@
     }
   })();
 
-  /* ---------- 5채널 주제 요약 ---------- */
+  /* ---------- 활성 4채널 주제 요약 ---------- */
   (function renderTopics() {
     var box = document.getElementById("topicGrid");
     if (!box) return;

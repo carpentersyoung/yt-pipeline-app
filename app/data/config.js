@@ -347,7 +347,7 @@ window.APP_CONFIG = {
    "speaker": "M2",
    "speed": 1.1,
    "alias": "목소리 1호",
-   "channels": "5채널 단일 통일",
+   "channels": "활성 4채널 단일 통일",
    "deprecated": [
     "Qwen3-TTS 1.7B",
     "F3",
