@@ -1,26 +1,32 @@
 {
-  "updated_at": "2027-01-01T08:56:30+09:00",
+  "updated_at": "2027-01-02T04:10:34+09:00",
   "source": "Google News KR RSS (GitHub Actions daily cron 04:00 KST)",
-  "total_candidates": 22,
+  "total_candidates": 23,
   "channels": {
     "@돈이닿는곳": [
       {
         "query": "테슬라 주가 일론머스크",
-        "title": "서학 개미들 어쩌지, 일론 머스크 절친 CFO도 테슬라 주식 팔아 치워",
-        "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4walVqWm9fMDl5R3Z6V0ZhVXFHRGZEZUNodXN3VXFoS182VThNR2Z3UGowUThEUU9UZUhvY3dFMHJsRWhmWFNpa1k2aXE?oc=5",
-        "published": "Thu, 31 Dec 2026 02:32:31 GMT"
+        "title": "일론 머스크, 테슬라 주가 폭락 경고. 전 직원 비용절감 아이디어 내라",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBXdG1lMTVVUVZLa1ZoNTZBRFJtRVZBb2UtMjVGRkJTeEpKSk5HVzNUelhSd3JYUnNfV1l2S29IUXlRN1RmSFMxQW9ObE5ZSHE4REJpRHpmbWRNVXM3X3c?oc=5",
+        "published": "Thu, 31 Dec 2026 22:46:52 GMT"
       },
       {
         "query": "테슬라 주가 일론머스크",
-        "title": "AI 야망과 SpaceX 합병 무산이 2026년 테슬라 주가를 압박",
-        "url": "https://news.google.com/rss/articles/CBMivgJBVV95cUxQRk5EcVYyNC1GWTI4ZTRtb2oxODB1cGsxcW9XQkpKYktqU1p2akVDTko0RkJSM0hGb1Y5dVhCTmNnUGZIOUozbnNnTThlWlJjSGVpZk1UdWgxT3F4TUtzUVVsU3YzZEdkZWtDSnVMYlFack9ULTJZdGpQWV8wc2wtbWNWenNIYTVWRXNUdWlGM2tPQnNmMHFfMmhYeDJ2bGFJRjNwVUtqSlREQ1FudjItTlRieWxSYS11WDM4MG1LZE1TSk5MbXdpVVhCRmF1QV9XU3B0MU5FRkhvcVhjMk5YaVVsTlpLeWJYWGprc1pVcWxMcGdueERtZG1JYkZ0b1RtQU5kaFgwQUxDSmVRX1FDMUtrYVBnTWltTDBvMnQtdWxMRzdhQ0hxV2JlY3JLZGI2cVUzQWtNdmdCcWdBYnc?oc=5",
-        "published": "Thu, 31 Dec 2026 10:30:00 GMT"
+        "title": "머스크 세계 부호 1위···이재용, 58계단 올라 95위",
+        "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1GdGctMVFtR2k1bmtOZU80ZGpmYjdDVlphLXZiak51N0dzVjI4MzNadUNQeFpsY09PTWEzRDlBbTZKQy1jRlcyaEpsRU41dVE5MllpT1o2Y2twNERrYmFia2xuaG9DN3NkUnlmWUE2QzhBd9IBdkFVX3lxTFBlTUYyV01BODZpcTFPLUpwLUwxQTJRa1FQejFWSmQ2VHZncC1SblhzanI4dk1mNndIRkcwVnJoMFF0andLU0k4OGVrQTd3ekxaX0pTaDZzdU5Ca1FzYl94UUlpNHZjVElDVF9OaXBsZERHMkRTX1E?oc=5",
+        "published": "Fri, 01 Jan 2027 01:43:33 GMT"
       },
       {
         "query": "테슬라 주가 일론머스크",
-        "title": "“이럴 줄 알았으면 사지 말걸”…올해 주가 14% ‘뚝’ 떨어진 테슬라에 무슨 일이",
-        "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1mN2ZORlYxNTFCMi1wWU9hRkRKbHltN2wyMEFzSjQteldwRmZUdFNkbGhlWTloQk1pV2tCdkFNSW5lVWdfdnhGdWlyNDR0dmVEaWfSAVNBVV95cUxPNnN0SmhkYTg2c3I2UkhfUjJyUGpsTDVteWN4Vi1wOTNrYnRGMEU0QzhJS1g1VXhnTldJaDVBNzAxam9VTV83UEJSMjJSemxaMkVZRQ?oc=5",
-        "published": "Thu, 31 Dec 2026 06:57:37 GMT"
+        "title": "테슬라, 4년 만에 연간 주가 하락 전망…AI 기대감도 식었다",
+        "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE53cEVXY2tfbU9Ya284cVdtR3c3MlIwNFVFX3duRnJyNm00QjBNcnRVa1hDMXl6MklrV1FqS1lDQ0tEQlhfZFk1NXQ4OXJoVUpyaloyU3h2dU9wbVFqN3JDV1FVRXNydm5xMjRlM3Q2RQ?oc=5",
+        "published": "Wed, 30 Dec 2026 23:39:32 GMT"
+      },
+      {
+        "query": "엔비디아 AI 반도체 투자",
+        "title": "엔비디아, 반도체 공급 넘어 AI 인프라 직접 투자…인도 기가와트급 AI 팩토리 구축 나선다",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9zWmNXc3NCM1BYQmxNRjFQSmJPWFJDelVYQXU1WDNkYW1DNUp3NU4yZFpoelI1cHB5OF9kUHhsSlZCaUQ3Znk1c2UtLVJpTW9UMzJWVFFpcGtoV203VnlHa3R5Z1c3OE0?oc=5",
+        "published": "Tue, 29 Dec 2026 00:53:53 GMT"
       },
       {
         "query": "엔비디아 AI 반도체 투자",
@@ -30,15 +36,9 @@
       },
       {
         "query": "엔비디아 AI 반도체 투자",
-        "title": "엔비디아 27% 하락·마이크론 138% 급등… AI 반도체 승자 갈렸다",
-        "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5oYTNIcExDWTI3OUdOQjRka0xsdFlsMnNEOFJrbklrTEVkOGtBUU92bVRLYUhsQ0hlY0J3YWE3dlJodWx6c3Y0dHZaOEQxSFpnRDhaN1ZlQ1o5R1AtakJaNzlSVDRWUE5WOGVhNlNDVnpRSnM?oc=5",
-        "published": "Thu, 31 Dec 2026 22:15:28 GMT"
-      },
-      {
-        "query": "엔비디아 AI 반도체 투자",
-        "title": "[단독] 엔비디아, 삼성전기 기판 설비에 9조 투자",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xWklmTEdIUDlNV09Xejc1eVh1eEFySTU4RG4xWmlNR2MtZlhUb1V6N3pJQmx6aXozM2ZUSndKWmlITVoxTmdKbmNQSV9RZ19TUUNzaWV3aGpjZw?oc=5",
-        "published": "Thu, 31 Dec 2026 05:14:37 GMT"
+        "title": "엔비디아, 올해만 700억 달러 투자...AI의 '중앙은행'",
+        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBFYTh2T1N6aDZQRmlKSkllLV9qWFBIa2xKbGU2Mk5uUW1RbnoyangyOXRtWFZVX1dNSUFlVldXVGZHNzdqc2dxbUEzUzBXcFV4bmYzUUdzYWRCYzNZbHVF?oc=5",
+        "published": "Sat, 26 Dec 2026 22:00:01 GMT"
       },
       {
         "query": "환율 금리 미국주식",
@@ -57,20 +57,20 @@
       {
         "query": "논란 화제 반전 미담",
         "title": "음주운전 했는데 반전 미담? 고경표, 논란 11일 만에 '대리운전·접촉사고' 파묘[Oh!쎈 이슈]",
-        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMVFHUnBFOU5TVzZXdkRVNDk0ZkxtR1czWENUMWFjTHBCVWpHTmkyV1lRcmVySHo1ZzI0YnlyTkhUNWx3Z3ZweDk3cm1WNGZCYmkySm9hbVc4Vk5TeDdSak5abkFyZTRsbk5JMm8tNkxSRG16WDhhc29tbFBaTHRBUFBJTU5vNk5EVnpVdDA0QQ?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ZSXpLUWdMM1V1TlRFMDZVMkV3MnlGc1VkSnR5b2JyVUUtYkdrdjNqRUpINGx5NXAyNWJNRlFLVzFNMlpvOFVuMDk5SjNVTFItYjhoSA?oc=5",
         "published": "Thu, 26 Nov 2026 08:00:00 GMT"
+      },
+      {
+        "query": "논란 화제 반전 미담",
+        "title": "김원효 \"후배 확인하러\"…트젠바 논란, 알고 보니 미담 '반전'",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rYVJLaDJMYWhaeWJSTVo3dE5HV3FvaGpNMEg3elR4VTNGN010RWstWnFOekZmZ1d4b1RMbjV0alhoY3FIdXFfLXpvanNPUzBMbVl6VWh5c0dKdw?oc=5",
+        "published": "Mon, 23 Nov 2026 08:00:00 GMT"
       },
       {
         "query": "논란 화제 반전 미담",
         "title": "‘성매매 벌금형’ 지나, 심각한 얼굴 노화 화제 되더니…반전 해명",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5BaHNWU1ozdjJPNVhmb1RYVHBGNTh1MEZwUVk2dkU3b1d6RU9lRGpCamtPMTJ3UTFxQnV3aDJJT3JtUnBDdm55djdxakFxWDAxYVBRaTNR?oc=5",
         "published": "Fri, 27 Nov 2026 08:00:00 GMT"
-      },
-      {
-        "query": "논란 화제 반전 미담",
-        "title": "‘노쇼 미담’ 직후 ‘음주운전 3회’ 논란...임성근 셰프 방송가 출연 취소 잇따라",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5uZVNJa1JSU05HNWVtR3haOWg4YlM3dkt0Q1ZCdkFiS1lnNGhCMENRN0cxeXYwR2NfbkI2cTFtRE0zRVgwOUFwUUdqV1YzNUFydUwyV0JqNjQwWTNUWHczS1FDQlRROWdwa0NV0gFvQVVfeXFMTkt5OXlpTzdVSU5QMWdydXVEMGpPQUJDSlgwX082aVZybWVWaXA2czNydHltSzR3dUhLckJyOGF6Ykk4UVhqU0lJZGpFMFA3V0ZEYm1lRUdiYVAwUnk5QVhGSWhRU3BFbGxJNTViSkNj?oc=5",
-        "published": "Tue, 20 Jan 2026 08:00:00 GMT"
       },
       {
         "query": "기업 기부 총회 이슈",
@@ -92,6 +92,12 @@
       }
     ],
     "@justagewell": [
+      {
+        "query": "정리 수납 미니멀리즘 습관",
+        "title": "\"현관에 택배상자 두면 돈 나간다?\"…새해 복 부르는 풍수 인테리어",
+        "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE12VXZVR1RncmE0Y2VZeXZ1MUNUS1pYaDg0N2VaM2RTQ09QWUgwYTBJUXZCVHJWZVhPTDZKMGUtcjB5emRnMkk0R2ZVYVBHaEtGaE1oelBXeXRqdU1jYlFNbNIBeEFVX3lxTE1jZGJDUnRYSEp1a0JfZUlzU1ozWnVrY18xTDVtR3NsSWdGMXkwR2JtQ253b1BfdTdFVjQ5bWZ2LXpLYVFzOFozdjNCeWVNaUFkYnpGY2RkZC1PZXZtSFBuWHprWkpPQ1Y5WW9JMjBUZGlFYXB3bF9kcw?oc=5",
+        "published": "Fri, 01 Jan 2027 15:00:00 GMT"
+      },
       {
         "query": "정리 수납 미니멀리즘 습관",
         "title": "\"비우는 법보다 비우지 못하는 이유를 묻다\"-『비울수록 자유로워진다』(차미랑 지음)",
@@ -140,9 +146,9 @@
       },
       {
         "query": "AI 에이전트 자동화 활용",
-        "title": "삼성전자, 사내 AI 에이전트 '스피카' 도입…반복 업무 AI에 맡긴다",
-        "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1kNWtVclZfWjR0NVVkT0FOTHJBU0JuVU9sN242ZFE4S21zYjVCdVdVMWw0Um12cm5PMTJYSHk3RkdybmUtVnNXRzB0bU1WcmptVWRpYkY4elk0cmp1SDBuZTIwMzJoeE9zRmpF?oc=5",
-        "published": "Thu, 31 Dec 2026 02:36:08 GMT"
+        "title": "스텔스모어, AI 자동화 침투 테스트 ‘ARTEX’ 실전 교육…31일 얼리버드 마감",
+        "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9aS0d5Z2VLYnJ2U09KTTYyd3h0dnJwekFOYi14d0FtcFZaM1NIT2Z0cmh4a3c3V2p5Y2MwZV92VXJab3RrbHVwQW1Ca3VmcE42Y25GWU9OdDdaRVExLVJmbzNtYkdDbEJkWW1lTA?oc=5",
+        "published": "Tue, 29 Dec 2026 08:52:47 GMT"
       }
     ]
   }
