@@ -248,19 +248,27 @@
     return d;
   }
 
-  /* ---------- 큐 합산 진행률 (0/10 막대 대체) ---------- */
+  /* ---------- 큐 합산 진행률 (NaN 방지 · 사람 기준) ---------- */
   function drawQueueProgress() {
     var pctEl = document.getElementById("sumPct");
     var subEl = document.getElementById("sumSub");
     var fill = document.getElementById("progFill");
     var jobs = QUEUE.jobs || [];
     if (!jobs.length) return;
+    var done = 0;
     var sum = 0;
-    jobs.forEach(function (j) { sum += Number(j.stage || 0); });
-    var avg = sum / jobs.length;
-    var pct = Math.round((avg / 10) * 100);
+    jobs.forEach(function (j) {
+      var st = String(j.status || "").toLowerCase();
+      var v = Number(j.stage);
+      if (!Number.isFinite(v)) {
+        v = (st === "published" || st === "approved" || st === "done") ? 10 : 0;
+      }
+      if (v >= 10 || st === "published" || st === "approved" || st === "done") done += 1;
+      sum += Math.max(0, Math.min(10, v));
+    });
+    var pct = Math.round((done / jobs.length) * 100);
     if (pctEl) pctEl.textContent = pct + "%";
-    if (subEl) subEl.textContent = "큐 평균 " + (Math.round(avg * 10) / 10) + "/10단계 · " + jobs.length + "편";
+    if (subEl) subEl.textContent = "완료·승인 " + done + " / " + jobs.length + "편 (진행 평균 " + (Math.round((sum / jobs.length) * 10) / 10) + "/10)";
     if (fill) fill.style.width = pct + "%";
   }
   drawQueueProgress();
