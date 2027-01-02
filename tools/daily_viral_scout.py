@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""매일 04:00 KST 자동 실행: YouTube Data API v3 기반 4활성 채널 바이럴 주제 순위 수집기 (~100건).
+"""매일 04:00 KST 자동 실행: YouTube Data API v3 기반 4채널 바이럴 후보 버퍼 (~100건).
 수집 지표: thumbnail, viewCount, likeCount, commentCount, comment_to_view_ratio, viral_score, 상위 댓글 질문 1~2개.
+대상 채널의 최신 업로드는 후보에서 제외하고, 채널별 상위 3건을 선택한 뒤 12칸을 유지합니다.
 (@조선야사실록tv는 조선사 + 세계사 제한 없이 점수 상위 순번대로 수집; @따라하며배우는AI는 PAUSE.)
 """
 import datetime as dt
@@ -77,6 +78,100 @@ def top_questions(api_key: str, video_id: str, limit: int = 2) -> list[str]:
     return (qs + fallback)[:limit]
 
 
+def uploaded_video_ids(api_key: str) -> set[str]:
+    """Return recent uploads from the four destination channels.
+
+    The scout ranks searchable reference videos, so this prevents a published
+    upload from re-entering the candidate buffer when YouTube search returns it.
+    If any destination channel cannot be resolved, fail closed rather than
+    refreshing a buffer that may contain an already-published upload.
+    """
+    ids: set[str] = set()
+    for handle in QUERIES:
+        result = yt_get("channels", {
+            "part": "contentDetails",
+            "forHandle": handle.lstrip("@"),
+            "key": api_key,
+        })
+        items = result.get("items") or []
+        if not items:
+            raise RuntimeError(f"Could not resolve destination channel {handle}")
+        uploads = (((items[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads"))
+        if not uploads:
+            raise RuntimeError(f"Could not read uploads playlist for {handle}")
+        cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=LOOKBACK_DAYS.get(handle, 14))
+        page_token = None
+        reached_cutoff = False
+        for page_number in range(4):
+            params = {
+                "part": "snippet,contentDetails",
+                "playlistId": uploads,
+                "maxResults": 50,
+                "key": api_key,
+            }
+            if page_token:
+                params["pageToken"] = page_token
+            page = yt_get("playlistItems", params)
+            for item in page.get("items", []):
+                video_id = (item.get("contentDetails") or {}).get("videoId")
+                published_at = (item.get("snippet") or {}).get("publishedAt")
+                if video_id:
+                    if not published_at:
+                        ids.add(video_id)
+                    else:
+                        try:
+                            published = dt.datetime.fromisoformat(published_at.replace("Z", "+00:00"))
+                        except ValueError:
+                            ids.add(video_id)
+                        else:
+                            if published >= cutoff:
+                                ids.add(video_id)
+                            else:
+                                reached_cutoff = True
+                                break
+            if reached_cutoff:
+                break
+            page_token = page.get("nextPageToken")
+            if not page_token:
+                break
+        if page_token and not reached_cutoff:
+            raise RuntimeError(f"Could not scan the complete recent upload window for {handle}")
+    return ids
+
+
+def top12_buffer(channels: dict, all_ranked: list[dict]) -> list[dict]:
+    """Pick three unique candidates per destination channel, then backfill.
+
+    Re-ranking happens after uploaded videos have been removed, so the next
+    candidate in that channel fills any slot freed by a published upload.
+    Global rank is the fallback if a channel has fewer than three candidates.
+    """
+    selected, seen = [], set()
+    for handle in QUERIES:
+        count = 0
+        for row in channels.get(handle, []):
+            video_id = row.get("video_id")
+            if not video_id or video_id in seen:
+                continue
+            selected.append(row)
+            seen.add(video_id)
+            count += 1
+            if count == 3:
+                break
+    if len(selected) < 12:
+        for row in all_ranked:
+            video_id = row.get("video_id")
+            if not video_id or video_id in seen:
+                continue
+            selected.append(row)
+            seen.add(video_id)
+            if len(selected) == 12:
+                break
+    if len(selected) < 12:
+        raise RuntimeError(f"Only {len(selected)} unique candidates available; refusing to replace the 12-item buffer")
+    return [dict(row, buffer_rank=i, buffer_status="queued") for i, row in enumerate(selected[:12], 1)]
+
+
 def score_video(views: int, likes: int, comments: int, published_at_iso: str, now_dt: dt.datetime) -> tuple[float, float]:
     if views <= 0:
         return 0.0, 1.0
@@ -102,6 +197,7 @@ def main() -> int:
     now = now_dt.isoformat(timespec="seconds")
     channels = {}
     all_ranked = []
+    published_ids = uploaded_video_ids(api_key)
     for handle, qs in QUERIES.items():
         days = LOOKBACK_DAYS.get(handle, 14)
         published_after = (now_dt - dt.timedelta(days=days)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -136,6 +232,8 @@ def main() -> int:
         rows = []
         for it in stats.get("items", []):
             vid = it["id"]
+            if vid in published_ids:
+                continue
             sn = it.get("snippet") or {}
             st = it.get("statistics") or {}
             thumbs = sn.get("thumbnails") or {}
@@ -185,7 +283,13 @@ def main() -> int:
         "ranking_formula": "(views / max(age_days, 1)^0.7) * (1 + 10*like_ratio + 40*comment_ratio)",
         "note": "saveCount is private in YouTube Data API v3; commentCount/viewCount ratio + top comment questions used.",
         "total_candidates": len(all_ranked),
-        "top12": [r for h in QUERIES for r in channels.get(h, [])[:3]],
+        "rolling_buffer": {
+            "capacity": 12,
+            "daily_publish_batch": 4,
+            "excluded_uploaded_video_count": len(published_ids),
+            "selection": "Three highest-ranked remaining candidates per destination channel; unique global-rank backfill to 12.",
+        },
+        "top12": top12_buffer(channels, all_ranked),
         "channels": channels,
     }
     out = pathlib.Path("data/viral_candidates_latest.json")
