@@ -8,7 +8,7 @@
   },
   "reproducibility_rule": "AI 재현 가능 = 실사 촬영 없이 이미지·그래픽·TTS로 제작 가능한 소재",
   "count_scanned": 607,
-  "count_passed": 83,
+  "count_passed": 82,
   "axes": {
     "생활·과학": 13,
     "제도·사회": 39,
@@ -107,19 +107,6 @@
       "ai_reproducible": true,
       "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
       "target_channel": "@조선야사실록tv"
-    },
-    {
-      "rank": 21,
-      "title": "24층 아파트에 엘리베이터가 없다. 그런데 알고 보면 고급 아파트라고? 아파트 내부에 없는 게 없는 중국의 희한한 주상복합｜세모기행｜#세계테마기행",
-      "url": "https://www.youtube.com/watch?v=jto26aJji0I",
-      "video_id": "jto26aJji0I",
-      "views": 800000,
-      "age_days": 13,
-      "axis": "제도·사회",
-      "query": "p2",
-      "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
-      "target_channel": "@justagewell"
     },
     {
       "rank": 7,
@@ -1103,5 +1090,55 @@
     "@justagewell": 18,
     "@세상돌아가는꼴tv": 22,
     "@돈이닿는곳": 30
-  }
+  },
+  "top_pilots": [
+    {
+      "rank": 1,
+      "channel": "@조선야사실록tv",
+      "label": "조선야사",
+      "score100": 100,
+      "title": "세종은 뚱뚱했고 태종은 말랐다 | 실록으로 그려본 조선 왕 27명의 얼굴",
+      "views": 960000,
+      "age_days": 7,
+      "video_id": "r6AbcUnUxw4",
+      "url": "https://www.youtube.com/watch?v=r6AbcUnUxw4",
+      "template": "거푸집 B (AI 수묵/무협 웹툰)"
+    },
+    {
+      "rank": 2,
+      "channel": "@세상돌아가는꼴tv",
+      "label": "세상돌아가는꼴",
+      "score100": 70,
+      "title": "추락하는 엘리베이터에서 생존 확률을 높이는 단 하나의 자세",
+      "views": 280000,
+      "age_days": 2,
+      "video_id": "stea9WYc0yg",
+      "url": "https://www.youtube.com/watch?v=stea9WYc0yg",
+      "template": "거푸집 A (도표·AI 단면 그림)"
+    },
+    {
+      "rank": 3,
+      "channel": "@돈이닿는곳",
+      "label": "돈이닿는곳",
+      "score100": 70,
+      "title": "2027년 기초수급자 혜택, 달라지는 것 총정리",
+      "views": 600000,
+      "age_days": 6,
+      "video_id": "ZiyPv6BQpbI",
+      "url": "https://www.youtube.com/watch?v=ZiyPv6BQpbI",
+      "template": "거푸집 A (계산표·공문 캡처)"
+    },
+    {
+      "rank": 4,
+      "channel": "@justagewell",
+      "label": "잘늙어가자",
+      "score100": 62,
+      "title": "매일 무심코 하는 운전습관 9가지, 멀쩡한 차에 수리비가 쌓이는 이유",
+      "views": 330000,
+      "age_days": 3,
+      "video_id": "LnAnovqsf5o",
+      "url": "https://www.youtube.com/watch?v=LnAnovqsf5o",
+      "template": "거푸집 A (9챕터 도표·AI 그림)"
+    }
+  ]
 }
