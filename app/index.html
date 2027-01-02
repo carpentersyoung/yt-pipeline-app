@@ -136,12 +136,11 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
             b.onclick = function(){ curCh = b.getAttribute('data-ch'); expanded = false; drawTabs(); render(); };
           });
         }
-        function tierBadge(raw){
-          var n = Number(raw)||0;
-          if(n >= 100000) return '<div style="font-size:9px;font-weight:800;color:#fca5a5;white-space:nowrap;">🔥 초특급 상승</div>';
-          if(n >= 30000) return '<div style="font-size:9px;font-weight:700;color:#fcd34d;white-space:nowrap;">⚡ 강한 화제</div>';
-          if(n >= 10000) return '<div style="font-size:9px;font-weight:600;color:#7dd3fc;white-space:nowrap;">보통</div>';
-          return '<div style="font-size:9px;color:#94a3b8;white-space:nowrap;">평범·대기</div>';
+        function tierBadge(s100){
+          if(s100 >= 80) return '<div style="font-size:9px;font-weight:800;color:#fca5a5;white-space:nowrap;">🔥 초특급 상승</div>';
+          if(s100 >= 50) return '<div style="font-size:9px;font-weight:700;color:#fcd34d;white-space:nowrap;">⚡ 강한 화제</div>';
+          if(s100 >= 25) return '<div style="font-size:9px;font-weight:600;color:#7dd3fc;white-space:nowrap;">👍 제작 유력</div>';
+          return '<div style="font-size:9px;color:#94a3b8;white-space:nowrap;">후순위(보류)</div>';
         }
         function render(){
           var arr = getRows();
@@ -163,7 +162,7 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
               +'</div>'
               +'<div style="text-align:right;flex-shrink:0;min-width:56px;">'
                 +'<div style="font-size:13px;font-weight:900;color:#fbbf24;line-height:1.1;">'+s100+'점</div>'
-                +tierBadge(x.viral_score)
+                +tierBadge(s100)
                 +'<div style="font-size:10px;color:#34d399;font-weight:700;">보기 ↗</div>'
               +'</div>'
             +'</a>';
