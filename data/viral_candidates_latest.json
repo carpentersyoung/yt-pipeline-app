@@ -1,14 +1,14 @@
 {
-  "updated_at": "2027-01-02T04:10:34+09:00",
+  "updated_at": "2027-01-02T09:19:40+09:00",
   "source": "Google News KR RSS (GitHub Actions daily cron 04:00 KST)",
-  "total_candidates": 23,
+  "total_candidates": 22,
   "channels": {
     "@돈이닿는곳": [
       {
         "query": "테슬라 주가 일론머스크",
-        "title": "일론 머스크, 테슬라 주가 폭락 경고. 전 직원 비용절감 아이디어 내라",
-        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBXdG1lMTVVUVZLa1ZoNTZBRFJtRVZBb2UtMjVGRkJTeEpKSk5HVzNUelhSd3JYUnNfV1l2S29IUXlRN1RmSFMxQW9ObE5ZSHE4REJpRHpmbWRNVXM3X3c?oc=5",
-        "published": "Thu, 31 Dec 2026 22:46:52 GMT"
+        "title": "서학 개미들 어쩌지, 일론 머스크 절친 CFO도 테슬라 주식 팔아 치워",
+        "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9tai1sZGhpY0dlZndabVhMOXZzTVhaVlc2dXo4SUowNVREOHhPeW5aRWp5SVZtUnFGb2ZvaWxQYXlRUWRSbkI5SzJSdG5HTzh2LXhScGNsM1Y4RzQ1MmltTExCRUhZUQ?oc=5",
+        "published": "Fri, 01 Jan 2027 20:30:24 GMT"
       },
       {
         "query": "테슬라 주가 일론머스크",
@@ -36,9 +36,9 @@
       },
       {
         "query": "엔비디아 AI 반도체 투자",
-        "title": "엔비디아, 올해만 700억 달러 투자...AI의 '중앙은행'",
-        "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBFYTh2T1N6aDZQRmlKSkllLV9qWFBIa2xKbGU2Mk5uUW1RbnoyangyOXRtWFZVX1dNSUFlVldXVGZHNzdqc2dxbUEzUzBXcFV4bmYzUUdzYWRCYzNZbHVF?oc=5",
-        "published": "Sat, 26 Dec 2026 22:00:01 GMT"
+        "title": "[단독] 엔비디아, 삼성전기 기판 설비에 9조 투자",
+        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0xWklmTEdIUDlNV09Xejc1eVh1eEFySTU4RG4xWmlNR2MtZlhUb1V6N3pJQmx6aXozM2ZUSndKWmlITVoxTmdKbmNQSV9RZ19TUUNzaWV3aGpjZw?oc=5",
+        "published": "Thu, 31 Dec 2026 05:14:37 GMT"
       },
       {
         "query": "환율 금리 미국주식",
@@ -57,20 +57,20 @@
       {
         "query": "논란 화제 반전 미담",
         "title": "음주운전 했는데 반전 미담? 고경표, 논란 11일 만에 '대리운전·접촉사고' 파묘[Oh!쎈 이슈]",
-        "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ZSXpLUWdMM1V1TlRFMDZVMkV3MnlGc1VkSnR5b2JyVUUtYkdrdjNqRUpINGx5NXAyNWJNRlFLVzFNMlpvOFVuMDk5SjNVTFItYjhoSA?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQMVFHUnBFOU5TVzZXdkRVNDk0ZkxtR1czWENUMWFjTHBCVWpHTmkyV1lRcmVySHo1ZzI0YnlyTkhUNWx3Z3ZweDk3cm1WNGZCYmkySm9hbVc4Vk5TeDdSak5abkFyZTRsbk5JMm8tNkxSRG16WDhhc29tbFBaTHRBUFBJTU5vNk5EVnpVdDA0QQ?oc=5",
         "published": "Thu, 26 Nov 2026 08:00:00 GMT"
-      },
-      {
-        "query": "논란 화제 반전 미담",
-        "title": "김원효 \"후배 확인하러\"…트젠바 논란, 알고 보니 미담 '반전'",
-        "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9rYVJLaDJMYWhaeWJSTVo3dE5HV3FvaGpNMEg3elR4VTNGN010RWstWnFOekZmZ1d4b1RMbjV0alhoY3FIdXFfLXpvanNPUzBMbVl6VWh5c0dKdw?oc=5",
-        "published": "Mon, 23 Nov 2026 08:00:00 GMT"
       },
       {
         "query": "논란 화제 반전 미담",
         "title": "‘성매매 벌금형’ 지나, 심각한 얼굴 노화 화제 되더니…반전 해명",
         "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5BaHNWU1ozdjJPNVhmb1RYVHBGNTh1MEZwUVk2dkU3b1d6RU9lRGpCamtPMTJ3UTFxQnV3aDJJT3JtUnBDdm55djdxakFxWDAxYVBRaTNR?oc=5",
         "published": "Fri, 27 Nov 2026 08:00:00 GMT"
+      },
+      {
+        "query": "논란 화제 반전 미담",
+        "title": "[스경X이슈] ‘인성 논란 사과’ 더보이즈 선우, 뒤늦게 전해진 반전 미담",
+        "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE42Q2FXZ0IxbTVhaFp1NHlYTWYwLUY4RUl0R2VETjJDeXdNdTlRdVo4MFpZQ3pTSTdHX3dPUU1MZEgyNWE3MWctX2tvWGNxeGlvTFBLNHRTR3p1N3ZJM0HSAWNBVV95cUxPSTV4eExCMDhFVEVscXhxbE5DeHVNUWtRM2c1ZG5aV19zMmJtWVd5NS05VXFMc1ZxNGE0SVVNWTJSdl9DdTdzZEhBWWpqV1hqek91c1VyamVnYXdKTFJZRUM4cFE?oc=5",
+        "published": "Fri, 18 Apr 2025 07:00:00 GMT"
       },
       {
         "query": "기업 기부 총회 이슈",
@@ -103,12 +103,6 @@
         "title": "\"비우는 법보다 비우지 못하는 이유를 묻다\"-『비울수록 자유로워진다』(차미랑 지음)",
         "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1oMjhJRVp0NmlGV2dFWDROeXM4MWY3TlZTbTY1R2NWRnVXXzVQTGJuRjhPdEJQOV9EYkxUUU00UW95ZWxBdzAzN2tZNUF6UWxxS0lGUXpqdU9NeW5QNmpsVEFsakJfamNRR3fSAW5BVV95cUxOQzQ3QVpFanpRZWRZMDA1Wjh2aTBRZGNvZklVak5EUjRNZ1JhSU84ZXNyTDI0ZTdTc05FeFZ2dDFZcV8xNzlsQTRYZ216azVLdlhNRENoUVF3RFlSNTktY3lfWU1WNm1YUkEwUkkzZw?oc=5",
         "published": "Sat, 11 Jul 2026 07:00:00 GMT"
-      },
-      {
-        "query": "정리 수납 미니멀리즘 습관",
-        "title": "[ET 핫 트렌드] 깔끔 단순의 미니멀리즘, 수납용품 트렌드로 만나보자!",
-        "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1EZ1c5Y3VId1oxd0RQRkJrXzVoOWFOX1JodzF2VkpCSDdwYzVFM0ZBOEZKQ2U5T0xSSnRhOHdPYVJ6eng4NGk0bE9zaS1oQQ?oc=5",
-        "published": "Wed, 11 Oct 2017 07:00:00 GMT"
       }
     ],
     "@조선야사실록tv": [
