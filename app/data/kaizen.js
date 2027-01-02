@@ -1,5 +1,6 @@
 /* 자동 생성 — data/kaizen.json 을 고치고 tools/build_kaizen.py 를 돌린다. */
 window.APP_KAIZEN = {
+  longform2Templates: "주력 롱폼 2거푸집(매주 제작): ① 거푸집 A(도표·계산표·캡처·AI 그림 해설형) = 돈이닿는곳·세상돌아가는꼴·잘늙어가자 공용 ② 거푸집 B(AI 수묵/무협 웹툰 스토리형 + 원문 카드) = 조선야사 전용 · 월 1회 @세상돌아가는꼴tv TOP 5~7 합본은 보너스 (2027-01-02 대표님 확정)",
   seukpikPrimaryRef: "영구 쇼츠 레퍼런스(넘어설 목표): 슥픽 https://youtube.com/shorts/w_q3rzNn0zc — 상단 제목 살짝 작게 · 화면 대본 크고 깔끔한 굵은 폰트 · 대사 한 줄↔배경화면 1:1 찰떡 매칭 · 1차 원문 근거와 -14 LUFS 음량으로 이 품질을 넘어설 것 (2027-01-02 대표님 지정)",
  "longformVisualMix": "[롱폼 고정] 조사 우선(실화/방송 클립 제외) · AI 재현 가능 3유형만 스캔 · 핵심 15~20컷 AI그림/애니/짧은영상 + 나머지 실사/캡처/모션 배합(CJhXogKPmwk 기준) · AI 팀이 포맷 1개+샘플 제안 후 대표 Go/No-Go",
  "antiStall3Fixes": "[재발방지 3대 고정] ① 승인진위=GitHub directives.json 단일 ② 활성 4채널 쇼츠·티스토리=몽실이 PASS 즉시 자동발행(대기 제거) ③ P0/발행 30분 정체 시 ntfy 경보",
