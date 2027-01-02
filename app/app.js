@@ -590,7 +590,7 @@
     var K = window.APP_KAIZEN || {};
     var lead = document.getElementById("kaizenLead");
     if (lead) {
-      lead.textContent = (K.routine || "일요일 21:00 회고") + "가 채우는 카드입니다. 규칙 승격과 편성 변경은 제안까지만 하고 자동 적용하지 않습니다.";
+      lead.textContent = K.note || ((K.routine || "일요일 21:00 회고") + "가 채우는 카드입니다.");
     }
     (K.lines || []).forEach(function (t) {
       box.appendChild(el("p", "kline", t));
