@@ -115,9 +115,9 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
         var moreBtn = document.getElementById('vrMoreBtn');
         function statusBadge(x, idx){
           var st = String(x.prod_status || x.status || '');
-          if(st==='PUBLISHED' || st==='DONE') return '<span style="padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(16,185,129,0.24);color:#6ee7b7;font-weight:700;">제작 완료</span>';
-          if(st==='IN_PROGRESS' || st==='PRODUCING' || st==='TOP_3_SELECTED') return '<span style="padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:700;">제작 중</span>';
-          return '<span style="padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(255,255,255,0.08);color:#cbd5e1;">'+(idx+1)+'순위 후보</span>';
+          if(st==='PUBLISHED' || st==='DONE') return '<span style="display:inline-block;white-space:nowrap;padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(16,185,129,0.24);color:#6ee7b7;font-weight:700;">제작 완료</span>';
+          if(st==='IN_PROGRESS' || st==='PRODUCING' || st==='TOP_3_SELECTED') return '<span style="display:inline-block;white-space:nowrap;padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(56,189,248,0.22);color:#7dd3fc;font-weight:700;">제작 중</span>';
+          return '<span style="display:inline-block;white-space:nowrap;padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(255,255,255,0.08);color:#cbd5e1;">'+(idx+1)+'순위 후보</span>';
         }
         function getRows(){
           var arr = curCh === 'ALL' ? all : (chMap[curCh] || []).slice().sort(function(a,b){ return (b.viral_score||0)-(a.viral_score||0); });
