@@ -14,6 +14,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python3 tools/daily_viral_scout.py
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
