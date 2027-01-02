@@ -43,14 +43,30 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
     <div id="authAlert" hidden style="margin-top:8px;padding:10px 12px;border-radius:10px;background:rgba(245,158,11,0.14);border:1px solid rgba(251,191,36,0.45);color:#fde68a;font-size:12.5px;font-weight:700;line-height:1.45;"></div>
   </header>
 
-  <nav><div class="tabs" role="tablist">
+  <nav><div class="tabs" role="tablist" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
     <button class="tab" role="tab" data-tab="board" aria-selected="true" aria-label="공정 보드"><span class="tn">①</span>보드</button>
-    <button class="tab" role="tab" data-tab="cuts" aria-selected="false" aria-label="컷 보기"><span class="tn">②</span>컷</button>
-    <button class="tab" role="tab" data-tab="compare" aria-selected="false" aria-label="기준 프레임 비교"><span class="tn">③</span>비교</button>
-    <button class="tab" role="tab" data-tab="rules" aria-selected="false" aria-label="규칙표"><span class="tn">④</span>규칙</button>
-    <button class="tab" role="tab" data-tab="approve" aria-selected="false" aria-label="승인·반려"><span class="tn">⑤</span>승인</button>
-    <button class="tab" role="tab" data-tab="longform" aria-selected="false" aria-label="롱폼 검토"><span class="tn">⑥</span>롱폼</button>
+    <button id="toggleInternalTabs" type="button" style="margin-left:auto;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#94a3b8;font-size:11px;cursor:pointer;">⚙ 내부용 보기</button>
+    <div id="internalTabsWrap" style="display:none;width:100%;gap:5px;flex-wrap:wrap;margin-top:4px;">
+      <button class="tab" role="tab" data-tab="cuts" aria-selected="false" aria-label="컷 보기"><span class="tn">②</span>컷</button>
+      <button class="tab" role="tab" data-tab="compare" aria-selected="false" aria-label="기준 프레임 비교"><span class="tn">③</span>비교</button>
+      <button class="tab" role="tab" data-tab="rules" aria-selected="false" aria-label="규칙표"><span class="tn">④</span>규칙</button>
+      <button class="tab" role="tab" data-tab="approve" aria-selected="false" aria-label="승인·반려"><span class="tn">⑤</span>승인</button>
+      <button class="tab" role="tab" data-tab="longform" aria-selected="false" aria-label="롱폼 검토"><span class="tn">⑥</span>롱폼</button>
+    </div>
   </div></nav>
+  <script>
+  (function(){
+    var btn = document.getElementById('toggleInternalTabs');
+    var wrap = document.getElementById('internalTabsWrap');
+    if(btn && wrap){
+      btn.onclick = function(){
+        var open = wrap.style.display === 'flex';
+        wrap.style.display = open ? 'none' : 'flex';
+        btn.textContent = open ? '⚙ 내부용 보기' : '⚙ 내부용 접기';
+      };
+    }
+  })();
+  </script>
 
   <section id="board" class="on">
     <div class="kpis" id="kpiRow"></div>
