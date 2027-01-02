@@ -284,7 +284,7 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
           if(s==='APPROVED' || s==='READY_PUBLISH') return ['발행 대기','#10b981',95];
           if(s==='PUBLISHED' || s==='DONE') return ['공개 완료','#22c55e',100];
           if(s==='PRODUCING' || s==='IN_PROGRESS') return ['인스팅트 제작 중','#dc2626',35];
-          return ['선정·대기 (인스팅트 대기)','#0284c7',10];
+          return ['제작 대기','#475569',null];
         };
         var activeRows = Array.isArray(d.top12) ? d.top12 : [];
         var inProgCnt = document.getElementById('inProgCount');
@@ -294,13 +294,15 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
           inProgList.innerHTML = activeRows.length ? activeRows.map(function(x){
             var sl = prodStateLabel(x.prod_status || x.status);
             var chShort = shortCh[x.handle] || x.handle || '';
+            var pctTxt = sl[2] !== null ? (' · '+sl[2]+'%') : '';
+            var barHtml = sl[2] !== null
+              ? '<div style="height:5px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;"><div style="height:100%;width:'+sl[2]+'%;background:'+sl[1]+';border-radius:99px;"></div></div>'
+              : '';
             return '<a href="'+x.url+'" target="_blank" rel="noopener" style="display:flex;flex-direction:column;gap:5px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.09);text-decoration:none;color:#e5eef7;">'
-              +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">'
-                +'<span style="min-width:0;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;"><b style="color:#7dd3fc;font-size:10px;margin-right:4px;">['+chShort+']</b>'+(x.title||'').replace(/</g,'&lt;')+'</span>'
-                +'<span style="white-space:nowrap;flex-shrink:0;padding:1px 7px;border-radius:99px;font-size:10px;font-weight:700;background:'+sl[1]+';color:#fff;">'+sl[0]+' · '+sl[2]+'%</span>'
-              +'</div>'
-              +'<div style="height:5px;border-radius:99px;background:rgba(255,255,255,0.08);overflow:hidden;">'
-                +'<div style="height:100%;width:'+sl[2]+'%;background:'+sl[1]+';border-radius:99px;"></div>'
+              +'<div style="font-size:12px;line-height:1.35;color:#f1f5f9;"><b style="color:#7dd3fc;font-size:10.5px;margin-right:5px;">['+chShort+']</b>'+(x.title||'').replace(/</g,'&lt;')+'</div>'
+              +'<div style="display:flex;align-items:center;gap:8px;">'
+                +'<span style="white-space:nowrap;flex-shrink:0;padding:1px 8px;border-radius:99px;font-size:10px;font-weight:700;background:'+sl[1]+';color:#fff;">'+sl[0]+pctTxt+'</span>'
+                +(sl[2]!==null ? '<span style="flex:1;">'+barHtml+'</span>' : '<span style="font-size:10px;color:#94a3b8;">실제 착수 시 단계·% 표시</span>')
               +'</div>'
             +'</a>';
           }).join('') : '<div style="color:#94a3b8;font-size:11px;">현재 제작 진행 중인 항목이 없습니다.</div>';
