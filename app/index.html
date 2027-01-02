@@ -161,12 +161,12 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
               +'<img src="'+(x.thumbnail||('https://i.ytimg.com/vi/'+x.video_id+'/mqdefault.jpg'))+'" alt="" style="width:68px;height:40px;object-fit:cover;border-radius:6px;flex-shrink:0;" loading="lazy">'
               +'<div style="min-width:0;flex:1;">'
                 +'<div style="font-size:12px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">'+(x.title||'').replace(/</g,'&lt;')+'</div>'
-                +'<div style="font-size:10px;color:#94a3b8;margin-top:2px;">'+(curCh==='ALL'?x.handle+' · ':'')+'조회 '+fmt(x.views)+' · 좋아요 '+fmt(x.likes)+' · 댓글 '+fmt(x.comments)+' · '+((x.published_at||'').slice(5).replace('-','/'))+' '+statusBadge(x, idx, s100)+'</div>'
+                +'<div style="font-size:10px;color:#94a3b8;margin-top:2px;">'+(curCh==='ALL'?x.handle+' · ':'')+'조회 '+fmt(x.views)+' · 좋아요 '+fmt(x.likes)+' · 댓글 '+fmt(x.comments)+' · '+((x.published_at||'').slice(5).replace('-','/'))+'</div>'
                 +q
               +'</div>'
-              +'<div style="text-align:right;flex-shrink:0;min-width:56px;">'
+              +'<div style="text-align:right;flex-shrink:0;min-width:62px;">'
                 +'<div style="font-size:13px;font-weight:900;color:#fbbf24;line-height:1.1;">'+s100+'점</div>'
-                +rightTier
+                +'<div style="margin:3px 0 2px;">'+(isActive ? statusBadge(x, idx, s100) : tierBadge(s100))+'</div>'
                 +'<div style="font-size:10px;color:#34d399;font-weight:700;">보기 ↗</div>'
               +'</div>'
             +'</a>';
