@@ -88,6 +88,12 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
         </div>
       </div>
       <div id="vrChTabs" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px;"></div>
+      <div id="vrFormulaBox" style="margin-bottom:8px;padding:8px 10px;border-radius:9px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.32);font-size:11px;color:#e0f2fe;line-height:1.45;">
+        <strong>📐 순위 산정 기준 (v2 · 속도 보정)</strong><br>
+        <code>점수 = [조회수 ÷ (경과일)^0.7] × (1 + 10×좋아요비율 + 40×댓글비율)</code><br>
+        <span style="color:#94a3b8;">· 조사 기간: 돈·세상 <b>7일</b> / 살림·역사 <b>14일</b> (매일 04:00 자동 재계산)</span><br>
+        <span style="color:#94a3b8;">· 다음 고도화: 채널 구독자 대비 조회 배수(<b>VSR 3배↑</b>) · 채널 중앙값 배수(<b>Outlier 5배↑</b>) 추가 예정</span>
+      </div>
       <div id="vrList" style="display:flex;flex-direction:column;gap:6px;"></div>
       <button id="vrMoreBtn" type="button" style="display:none;width:100%;margin-top:8px;padding:8px;border-radius:9px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#7dd3fc;font-size:12px;font-weight:700;cursor:pointer;"></button>
     </div>
