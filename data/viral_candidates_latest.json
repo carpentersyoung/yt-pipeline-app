@@ -1,14 +1,18 @@
 {
-  "updated_at": "2027-01-02T16:50:43+09:00",
+  "updated_at": "2027-01-02T17:07:52+09:00",
   "source": "YouTube Data API v3 (views + likes + comments + top comment questions · Joseon+World history enabled)",
   "ranking_formula": "(views / max(age_days, 1)^0.7) * (1 + 10*like_ratio + 40*comment_ratio)",
   "note": "saveCount is private in YouTube Data API v3; commentCount/viewCount ratio + top comment questions used.",
-  "total_candidates": 91,
+  "total_candidates": 88,
   "rolling_buffer": {
     "capacity": 12,
     "daily_publish_batch": 4,
     "excluded_uploaded_video_count": 16,
-    "selection": "Three highest-ranked remaining candidates per destination channel; unique global-rank backfill to 12."
+    "excluded_recent_topic_count": 3,
+    "excluded_suspected_unverified_claim_count": 1,
+    "selection": "Three highest-ranked remaining candidates per destination channel; unique global-rank backfill to 12.",
+    "topic_match_rule": "Same-channel uploads within seven days: two shared non-generic title keywords or one distinctive keyword of four or more characters.",
+    "claim_suspicion_rule": "Keyword and manual-ID suspicion flags exclude candidates from the buffer; this is not fact verification."
   },
   "top12": [
     {
@@ -21,18 +25,18 @@
       "published_at": "2026-12-26",
       "age_days": 6.8,
       "duration": "PT1M33S",
-      "views": 280145,
-      "likes": 17970,
-      "comments": 972,
+      "views": 280297,
+      "likes": 17973,
+      "comments": 973,
       "comment_to_view_ratio": 0.00347,
-      "viral_score": 130551.9,
+      "viral_score": 130449.7,
       "channel_rank": 1,
       "top_comment_questions": [
         "정치보복? 돈찍어 내라는데 동의안하니 정치보복이죠",
         "청와대도 가야되는거아냐? ㅋㅋ.."
       ],
       "status": "TOP_3_SELECTED",
-      "global_rank": 9,
+      "global_rank": 8,
       "buffer_rank": 1,
       "buffer_status": "queued"
     },
@@ -46,11 +50,11 @@
       "published_at": "2026-12-30",
       "age_days": 2.4,
       "duration": "PT1H39M37S",
-      "views": 153129,
-      "likes": 4461,
+      "views": 153249,
+      "likes": 4464,
       "comments": 180,
-      "comment_to_view_ratio": 0.00118,
-      "viral_score": 112403.6,
+      "comment_to_view_ratio": 0.00117,
+      "viral_score": 112090.0,
       "channel_rank": 2,
       "top_comment_questions": [
         "박사님, 회장님 2026년 고생하셨습니다. 새벽에 일어나셔서 준비하는게 정말 어려운일인데 하루도 빠짐없이 또 추가 강의까지, 고 퀄러티방송을 해주시니 감사합니다. 여러 전망과 왜 그런 전망이 나오는지 알려주시고 스스로 어려운 환경에서 버티고 대비하게 ",
@@ -71,44 +75,19 @@
       "published_at": "2026-12-26",
       "age_days": 6.9,
       "duration": "PT18M43S",
-      "views": 289609,
-      "likes": 3320,
+      "views": 289626,
+      "likes": 3321,
       "comments": 571,
       "comment_to_view_ratio": 0.00197,
-      "viral_score": 89737.0,
+      "viral_score": 89635.2,
       "channel_rank": 3,
       "top_comment_questions": [
         "아니 어떻게 정치인이 저걸 모르지? 그냥 국가 전복 세력인가 했음",
         "한은 진짜 세종 가는게 아니고 돈 풀라고 길들이기용이었구나"
       ],
       "status": "TOP_3_SELECTED",
-      "global_rank": 13,
+      "global_rank": 12,
       "buffer_rank": 3,
-      "buffer_status": "queued"
-    },
-    {
-      "handle": "@세상돌아가는꼴tv",
-      "video_id": "aKPnepG0nWw",
-      "url": "https://youtu.be/aKPnepG0nWw",
-      "thumbnail": "https://i.ytimg.com/vi/aKPnepG0nWw/mqdefault.jpg",
-      "title": "비상계엄 재평가 필요해!  한국외대 학생총회",
-      "channel_title": "별꼴TV",
-      "published_at": "2026-12-31",
-      "age_days": 1.8,
-      "duration": "PT1M36S",
-      "views": 292037,
-      "likes": 43886,
-      "comments": 1613,
-      "comment_to_view_ratio": 0.00552,
-      "viral_score": 521255.4,
-      "channel_rank": 1,
-      "top_comment_questions": [
-        "이렇게 국민들이 깨어날때 독재가 무너지는건 시간문제다! 멸공!",
-        "그들의 시커먼 속셈을 속시원하게 말해주니 고맙고 감사합니다 청년들 홧팅! 응원합니다"
-      ],
-      "status": "TOP_3_SELECTED",
-      "global_rank": 1,
-      "buffer_rank": 4,
       "buffer_status": "queued"
     },
     {
@@ -121,19 +100,19 @@
       "published_at": "2026-12-27",
       "age_days": 6.0,
       "duration": "PT41S",
-      "views": 650598,
-      "likes": 65240,
+      "views": 650750,
+      "likes": 65252,
       "comments": 5912,
-      "comment_to_view_ratio": 0.00909,
-      "viral_score": 439325.9,
-      "channel_rank": 2,
+      "comment_to_view_ratio": 0.00908,
+      "viral_score": 438793.8,
+      "channel_rank": 1,
       "top_comment_questions": [
         "싸이코들이 나라 망치는데 학생들이 저렇게 나오는거 자체가 진짜 가슴아프네...",
         "🇰🇷한 사람을 깨우면 한 가정이 깨어나고, 🇰🇷한 가정이 깨어나면 공동체가 깨어난다. 🇰🇷그리고 공동체가 깨어나면 결국 🇰🇷나라를 바꿀 수 있으니 \"세상을 깨우는 시작은 한 사람의 생각이다.\"🇰🇷"
       ],
       "status": "TOP_3_SELECTED",
-      "global_rank": 2,
-      "buffer_rank": 5,
+      "global_rank": 1,
+      "buffer_rank": 4,
       "buffer_status": "queued"
     },
     {
@@ -146,15 +125,40 @@
       "published_at": "2026-12-29",
       "age_days": 4.0,
       "duration": "PT29S",
-      "views": 762633,
+      "views": 762644,
       "likes": 4163,
-      "comments": 3707,
+      "comments": 3708,
       "comment_to_view_ratio": 0.00486,
-      "viral_score": 360797.3,
-      "channel_rank": 3,
+      "viral_score": 360067.0,
+      "channel_rank": 2,
       "top_comment_questions": [
         "한국에서 장하하는데 일본어를 써야하며 한국어 안된다는 말은 영어로하는 가겤ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 진짜 끼리끼리 살아라 제발",
         "라멘이 뭔 독보적 기술 운운할 음식이야?"
+      ],
+      "status": "TOP_3_SELECTED",
+      "global_rank": 2,
+      "buffer_rank": 5,
+      "buffer_status": "queued"
+    },
+    {
+      "handle": "@세상돌아가는꼴tv",
+      "video_id": "HAcWEy0Hr0A",
+      "url": "https://youtu.be/HAcWEy0Hr0A",
+      "thumbnail": "https://i.ytimg.com/vi/HAcWEy0Hr0A/mqdefault.jpg",
+      "title": "전쟁나면 어쩌려고? 이재명 군 인사 논란",
+      "channel_title": "한민규TV",
+      "published_at": "2026-12-31",
+      "age_days": 1.8,
+      "duration": "PT1M30S",
+      "views": 194894,
+      "likes": 21503,
+      "comments": 2856,
+      "comment_to_view_ratio": 0.01465,
+      "viral_score": 342250.3,
+      "channel_rank": 3,
+      "top_comment_questions": [
+        "신입사원도 경력직을 뽑는 나라에서 군단장은 사단장 경력이 없어도 되는 겁니까?",
+        "정은이가 지령내린거라고..이해가 않되나?"
       ],
       "status": "TOP_3_SELECTED",
       "global_rank": 3,
@@ -171,15 +175,15 @@
       "published_at": "2027-01-01",
       "age_days": 1.2,
       "duration": "PT6S",
-      "views": 207543,
+      "views": 207851,
       "likes": 118,
       "comments": 0,
       "comment_to_view_ratio": 0.0,
-      "viral_score": 181350.8,
+      "viral_score": 180390.1,
       "channel_rank": 1,
       "top_comment_questions": [],
       "status": "TOP_3_SELECTED",
-      "global_rank": 7,
+      "global_rank": 6,
       "buffer_rank": 7,
       "buffer_status": "queued"
     },
@@ -193,18 +197,18 @@
       "published_at": "2026-12-23",
       "age_days": 10.2,
       "duration": "PT1M4S",
-      "views": 661254,
-      "likes": 9995,
+      "views": 661522,
+      "likes": 10000,
       "comments": 72,
       "comment_to_view_ratio": 0.00011,
-      "viral_score": 150337.2,
+      "viral_score": 150277.0,
       "channel_rank": 2,
       "top_comment_questions": [
         "무슨통을. 어떻게 뭘넣어쓰라는거지. 답은 가르처주지도않고. 이사기꾼들",
         "왜들그래 답이안 나와"
       ],
       "status": "TOP_3_SELECTED",
-      "global_rank": 8,
+      "global_rank": 7,
       "buffer_rank": 8,
       "buffer_status": "queued"
     },
@@ -218,44 +222,19 @@
       "published_at": "2026-12-20",
       "age_days": 12.4,
       "duration": "PT11S",
-      "views": 239505,
+      "views": 239466,
       "likes": 170,
       "comments": 10,
       "comment_to_view_ratio": 4e-05,
-      "viral_score": 41542.6,
+      "viral_score": 41507.9,
       "channel_rank": 3,
       "top_comment_questions": [
         "9가지 중에 몇 번이 제일 해당되세요? 😊 오늘부터 가장 먼저 바꿔보고 싶은 번호를 댓글로 남겨 주세요! 간은 한 번 나빠지면 회복에 시간이 오래 걸리기 때문에, 평소 작은 습관과 정기적인 간 검사가 정말 중요합니다. 저장해 두셨다가 자주 확인해 보시",
         "좋은 정보입니다 고쳐야될 부분이 몆개 되네요 감사합니다"
       ],
       "status": "TOP_3_SELECTED",
-      "global_rank": 20,
+      "global_rank": 19,
       "buffer_rank": 9,
-      "buffer_status": "queued"
-    },
-    {
-      "handle": "@조선야사실록tv",
-      "video_id": "R_5YnjVEcuI",
-      "url": "https://youtu.be/R_5YnjVEcuI",
-      "thumbnail": "https://i.ytimg.com/vi/R_5YnjVEcuI/mqdefault.jpg",
-      "title": "중국 기록엔 없는 그날, 서울대 미국인 교수가 실록에서 찾은 1424년",
-      "channel_title": "국뽕특보",
-      "published_at": "2026-12-29",
-      "age_days": 3.4,
-      "duration": "PT46S",
-      "views": 208128,
-      "likes": 2360,
-      "comments": 97,
-      "comment_to_view_ratio": 0.00047,
-      "viral_score": 100695.3,
-      "channel_rank": 1,
-      "top_comment_questions": [
-        "유교는 순장을 금지하는데 유교근본국가라고 숭상하던 명나라가 패륜짓을 하니 얼마나 놀랐을까",
-        "난 중국 사료에도 있는 줄 알았네? 근데 저거는 실록에 기록 될 수 밖에 없는게 저 때 순장당한 사람 친조카가 인수대비임 뭐 그때 신분이야 잘 모르겠다만 조지워싱턴 보고 선양의 도를 실현했다며 뒤로 자빠진 조선 후기 선비들처럼 조선 전기 선비들이 놀라"
-      ],
-      "status": "TOP_3_SELECTED",
-      "global_rank": 11,
-      "buffer_rank": 10,
       "buffer_status": "queued"
     },
     {
@@ -268,18 +247,43 @@
       "published_at": "2027-01-02",
       "age_days": 0.5,
       "duration": "PT39S",
-      "views": 80474,
-      "likes": 999,
-      "comments": 116,
-      "comment_to_view_ratio": 0.00144,
-      "viral_score": 95104.0,
-      "channel_rank": 2,
+      "views": 96731,
+      "likes": 1067,
+      "comments": 119,
+      "comment_to_view_ratio": 0.00123,
+      "viral_score": 112161.0,
+      "channel_rank": 1,
       "top_comment_questions": [
         "그래서 중국 기록은 후대에서 얼마든지 조작이 가능. 일본도 마찬가지.",
         "이런 나라를 입틀막 한다고? 어떤 놈이야? 길이길이 남겨주마~~~"
       ],
       "status": "TOP_3_SELECTED",
-      "global_rank": 12,
+      "global_rank": 9,
+      "buffer_rank": 10,
+      "buffer_status": "queued"
+    },
+    {
+      "handle": "@조선야사실록tv",
+      "video_id": "R_5YnjVEcuI",
+      "url": "https://youtu.be/R_5YnjVEcuI",
+      "thumbnail": "https://i.ytimg.com/vi/R_5YnjVEcuI/mqdefault.jpg",
+      "title": "중국 기록엔 없는 그날, 서울대 미국인 교수가 실록에서 찾은 1424년",
+      "channel_title": "국뽕특보",
+      "published_at": "2026-12-29",
+      "age_days": 3.4,
+      "duration": "PT46S",
+      "views": 209057,
+      "likes": 2370,
+      "comments": 97,
+      "comment_to_view_ratio": 0.00046,
+      "viral_score": 100885.5,
+      "channel_rank": 2,
+      "top_comment_questions": [
+        "유교는 순장을 금지하는데 유교근본국가라고 숭상하던 명나라가 패륜짓을 하니 얼마나 놀랐을까",
+        "난 중국 사료에도 있는 줄 알았네? 근데 저거는 실록에 기록 될 수 밖에 없는게 저 때 순장당한 사람 친조카가 인수대비임 뭐 그때 신분이야 잘 모르겠다만 조지워싱턴 보고 선양의 도를 실현했다며 뒤로 자빠진 조선 후기 선비들처럼 조선 전기 선비들이 놀라"
+      ],
+      "status": "TOP_3_SELECTED",
+      "global_rank": 11,
       "buffer_rank": 11,
       "buffer_status": "queued"
     },
@@ -293,18 +297,18 @@
       "published_at": "2026-12-22",
       "age_days": 10.4,
       "duration": "PT1M34S",
-      "views": 328690,
+      "views": 328708,
       "likes": 1594,
       "comments": 116,
       "comment_to_view_ratio": 0.00035,
-      "viral_score": 67755.8,
+      "viral_score": 67705.0,
       "channel_rank": 3,
       "top_comment_questions": [
         "고속도로 없던 시절 서울 영등포에서 화물트럭출발 추풍령 밑에서 하루 자고 다음 날 추풍령을 넘고 왜관 사흘째 부산항 도착 그렇게 왕복 엿새 일요일 쉬면 다시 반복했다고 월간지 신동아에서 화보기사로 읽었습니다. 😊",
         "짚신인데 발은 어떻게 괜찮나요?"
       ],
       "status": "TOP_3_SELECTED",
-      "global_rank": 16,
+      "global_rank": 15,
       "buffer_rank": 12,
       "buffer_status": "queued"
     }
@@ -321,18 +325,18 @@
         "published_at": "2026-12-26",
         "age_days": 6.8,
         "duration": "PT1M33S",
-        "views": 280145,
-        "likes": 17970,
-        "comments": 972,
+        "views": 280297,
+        "likes": 17973,
+        "comments": 973,
         "comment_to_view_ratio": 0.00347,
-        "viral_score": 130551.9,
+        "viral_score": 130449.7,
         "channel_rank": 1,
         "top_comment_questions": [
           "정치보복? 돈찍어 내라는데 동의안하니 정치보복이죠",
           "청와대도 가야되는거아냐? ㅋㅋ.."
         ],
         "status": "TOP_3_SELECTED",
-        "global_rank": 9
+        "global_rank": 8
       },
       {
         "handle": "@돈이닿는곳",
@@ -344,11 +348,11 @@
         "published_at": "2026-12-30",
         "age_days": 2.4,
         "duration": "PT1H39M37S",
-        "views": 153129,
-        "likes": 4461,
+        "views": 153249,
+        "likes": 4464,
         "comments": 180,
-        "comment_to_view_ratio": 0.00118,
-        "viral_score": 112403.6,
+        "comment_to_view_ratio": 0.00117,
+        "viral_score": 112090.0,
         "channel_rank": 2,
         "top_comment_questions": [
           "박사님, 회장님 2026년 고생하셨습니다. 새벽에 일어나셔서 준비하는게 정말 어려운일인데 하루도 빠짐없이 또 추가 강의까지, 고 퀄러티방송을 해주시니 감사합니다. 여러 전망과 왜 그런 전망이 나오는지 알려주시고 스스로 어려운 환경에서 버티고 대비하게 ",
@@ -367,18 +371,18 @@
         "published_at": "2026-12-26",
         "age_days": 6.9,
         "duration": "PT18M43S",
-        "views": 289609,
-        "likes": 3320,
+        "views": 289626,
+        "likes": 3321,
         "comments": 571,
         "comment_to_view_ratio": 0.00197,
-        "viral_score": 89737.0,
+        "viral_score": 89635.2,
         "channel_rank": 3,
         "top_comment_questions": [
           "아니 어떻게 정치인이 저걸 모르지? 그냥 국가 전복 세력인가 했음",
           "한은 진짜 세종 가는게 아니고 돈 풀라고 길들이기용이었구나"
         ],
         "status": "TOP_3_SELECTED",
-        "global_rank": 13
+        "global_rank": 12
       },
       {
         "handle": "@돈이닿는곳",
@@ -390,14 +394,14 @@
         "published_at": "2026-12-29",
         "age_days": 3.9,
         "duration": "PT37M47S",
-        "views": 148975,
+        "views": 149173,
         "likes": 728,
         "comments": 32,
         "comment_to_view_ratio": 0.00021,
-        "viral_score": 60917.3,
+        "viral_score": 60863.4,
         "channel_rank": 4,
         "status": "RANKED",
-        "global_rank": 17
+        "global_rank": 16
       },
       {
         "handle": "@돈이닿는곳",
@@ -409,14 +413,14 @@
         "published_at": "2026-12-27",
         "age_days": 6.1,
         "duration": "PT17M14S",
-        "views": 152910,
+        "views": 152930,
         "likes": 586,
         "comments": 38,
         "comment_to_view_ratio": 0.00025,
-        "viral_score": 45109.5,
+        "viral_score": 45053.8,
         "channel_rank": 5,
         "status": "RANKED",
-        "global_rank": 19
+        "global_rank": 18
       },
       {
         "handle": "@돈이닿는곳",
@@ -428,14 +432,14 @@
         "published_at": "2026-12-31",
         "age_days": 2.1,
         "duration": "PT19M23S",
-        "views": 51587,
+        "views": 51693,
         "likes": 179,
         "comments": 11,
         "comment_to_view_ratio": 0.00021,
-        "viral_score": 32266.4,
+        "viral_score": 32200.9,
         "channel_rank": 6,
         "status": "RANKED",
-        "global_rank": 23
+        "global_rank": 22
       },
       {
         "handle": "@돈이닿는곳",
@@ -451,10 +455,10 @@
         "likes": 2150,
         "comments": 54,
         "comment_to_view_ratio": 0.00084,
-        "viral_score": 28754.8,
+        "viral_score": 28706.2,
         "channel_rank": 7,
         "status": "RANKED",
-        "global_rank": 25
+        "global_rank": 24
       },
       {
         "handle": "@돈이닿는곳",
@@ -466,14 +470,14 @@
         "published_at": "2026-12-30",
         "age_days": 2.9,
         "duration": "PT10M46S",
-        "views": 51043,
+        "views": 51077,
         "likes": 230,
         "comments": 98,
         "comment_to_view_ratio": 0.00192,
-        "viral_score": 26976.9,
+        "viral_score": 26916.4,
         "channel_rank": 8,
         "status": "RANKED",
-        "global_rank": 27
+        "global_rank": 26
       },
       {
         "handle": "@돈이닿는곳",
@@ -485,33 +489,33 @@
         "published_at": "2026-12-31",
         "age_days": 1.7,
         "duration": "PT17M26S",
-        "views": 31901,
+        "views": 32019,
         "likes": 586,
         "comments": 21,
         "comment_to_view_ratio": 0.00066,
-        "viral_score": 26604.4,
+        "viral_score": 26555.8,
         "channel_rank": 9,
         "status": "RANKED",
-        "global_rank": 28
+        "global_rank": 27
       },
       {
         "handle": "@돈이닿는곳",
-        "video_id": "dkyndGTuTnE",
-        "url": "https://youtu.be/dkyndGTuTnE",
-        "thumbnail": "https://i.ytimg.com/vi/dkyndGTuTnE/mqdefault.jpg",
-        "title": "“IMF 때보다 더 무섭다” 환율 2000원 시대 오나? 요즘 벌어지는 무서운 현상｜김경필 작가 풀버전",
-        "channel_title": "김정호의 경제TV",
+        "video_id": "QwUr5p1Z7zU",
+        "url": "https://youtu.be/QwUr5p1Z7zU",
+        "thumbnail": "https://i.ytimg.com/vi/QwUr5p1Z7zU/mqdefault.jpg",
+        "title": "환율 1,250원까지 떨어질까? 전 한국은행 부총재가 내다본 2027년",
+        "channel_title": "아시아경제",
         "published_at": "2026-12-31",
-        "age_days": 1.9,
-        "duration": "PT1H9M54S",
-        "views": 29938,
-        "likes": 887,
-        "comments": 17,
-        "comment_to_view_ratio": 0.00057,
-        "viral_score": 24915.7,
+        "age_days": 1.4,
+        "duration": "PT22M39S",
+        "views": 16973,
+        "likes": 340,
+        "comments": 22,
+        "comment_to_view_ratio": 0.0013,
+        "viral_score": 16960.6,
         "channel_rank": 10,
         "status": "RANKED",
-        "global_rank": 29
+        "global_rank": 32
       },
       {
         "handle": "@돈이닿는곳",
@@ -527,10 +531,10 @@
         "likes": 621,
         "comments": 36,
         "comment_to_view_ratio": 0.00085,
-        "viral_score": 13018.5,
+        "viral_score": 13002.7,
         "channel_rank": 11,
         "status": "RANKED",
-        "global_rank": 37
+        "global_rank": 36
       },
       {
         "handle": "@돈이닿는곳",
@@ -546,10 +550,10 @@
         "likes": 171,
         "comments": 43,
         "comment_to_view_ratio": 0.00134,
-        "viral_score": 9169.1,
+        "viral_score": 9158.1,
         "channel_rank": 12,
         "status": "RANKED",
-        "global_rank": 41
+        "global_rank": 39
       },
       {
         "handle": "@돈이닿는곳",
@@ -561,14 +565,14 @@
         "published_at": "2026-12-27",
         "age_days": 6.0,
         "duration": "PT1M3S",
-        "views": 3687,
+        "views": 3688,
         "likes": 41,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 1175.5,
+        "viral_score": 1174.1,
         "channel_rank": 13,
         "status": "RANKED",
-        "global_rank": 58
+        "global_rank": 54
       },
       {
         "handle": "@돈이닿는곳",
@@ -584,10 +588,10 @@
         "likes": 5,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 742.8,
+        "viral_score": 740.2,
         "channel_rank": 14,
         "status": "RANKED",
-        "global_rank": 64
+        "global_rank": 60
       },
       {
         "handle": "@돈이닿는곳",
@@ -603,10 +607,10 @@
         "likes": 22,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 569.8,
+        "viral_score": 569.1,
         "channel_rank": 15,
         "status": "RANKED",
-        "global_rank": 66
+        "global_rank": 62
       },
       {
         "handle": "@돈이닿는곳",
@@ -622,10 +626,10 @@
         "likes": 0,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 140.7,
+        "viral_score": 140.3,
         "channel_rank": 16,
         "status": "RANKED",
-        "global_rank": 87
+        "global_rank": 83
       },
       {
         "handle": "@돈이닿는곳",
@@ -635,7 +639,7 @@
         "title": "2027년 1월 1일부터 내 월급·세금·연금 이렇게 바뀝니다! | 신정 특집 달라지는 돈 총정리",
         "channel_title": "부자사랑",
         "published_at": "2027-01-01",
-        "age_days": 0.8,
+        "age_days": 0.9,
         "duration": "PT5M26S",
         "views": 3,
         "likes": 0,
@@ -644,33 +648,10 @@
         "viral_score": 43.0,
         "channel_rank": 17,
         "status": "RANKED",
-        "global_rank": 91
+        "global_rank": 87
       }
     ],
     "@세상돌아가는꼴tv": [
-      {
-        "handle": "@세상돌아가는꼴tv",
-        "video_id": "aKPnepG0nWw",
-        "url": "https://youtu.be/aKPnepG0nWw",
-        "thumbnail": "https://i.ytimg.com/vi/aKPnepG0nWw/mqdefault.jpg",
-        "title": "비상계엄 재평가 필요해!  한국외대 학생총회",
-        "channel_title": "별꼴TV",
-        "published_at": "2026-12-31",
-        "age_days": 1.8,
-        "duration": "PT1M36S",
-        "views": 292037,
-        "likes": 43886,
-        "comments": 1613,
-        "comment_to_view_ratio": 0.00552,
-        "viral_score": 521255.4,
-        "channel_rank": 1,
-        "top_comment_questions": [
-          "이렇게 국민들이 깨어날때 독재가 무너지는건 시간문제다! 멸공!",
-          "그들의 시커먼 속셈을 속시원하게 말해주니 고맙고 감사합니다 청년들 홧팅! 응원합니다"
-        ],
-        "status": "TOP_3_SELECTED",
-        "global_rank": 1
-      },
       {
         "handle": "@세상돌아가는꼴tv",
         "video_id": "id5RJGFpuCM",
@@ -681,18 +662,18 @@
         "published_at": "2026-12-27",
         "age_days": 6.0,
         "duration": "PT41S",
-        "views": 650598,
-        "likes": 65240,
+        "views": 650750,
+        "likes": 65252,
         "comments": 5912,
-        "comment_to_view_ratio": 0.00909,
-        "viral_score": 439325.9,
-        "channel_rank": 2,
+        "comment_to_view_ratio": 0.00908,
+        "viral_score": 438793.8,
+        "channel_rank": 1,
         "top_comment_questions": [
           "싸이코들이 나라 망치는데 학생들이 저렇게 나오는거 자체가 진짜 가슴아프네...",
           "🇰🇷한 사람을 깨우면 한 가정이 깨어나고, 🇰🇷한 가정이 깨어나면 공동체가 깨어난다. 🇰🇷그리고 공동체가 깨어나면 결국 🇰🇷나라를 바꿀 수 있으니 \"세상을 깨우는 시작은 한 사람의 생각이다.\"🇰🇷"
         ],
         "status": "TOP_3_SELECTED",
-        "global_rank": 2
+        "global_rank": 1
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -704,18 +685,18 @@
         "published_at": "2026-12-29",
         "age_days": 4.0,
         "duration": "PT29S",
-        "views": 762633,
+        "views": 762644,
         "likes": 4163,
-        "comments": 3707,
+        "comments": 3708,
         "comment_to_view_ratio": 0.00486,
-        "viral_score": 360797.3,
-        "channel_rank": 3,
+        "viral_score": 360067.0,
+        "channel_rank": 2,
         "top_comment_questions": [
           "한국에서 장하하는데 일본어를 써야하며 한국어 안된다는 말은 영어로하는 가겤ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ 진짜 끼리끼리 살아라 제발",
           "라멘이 뭔 독보적 기술 운운할 음식이야?"
         ],
         "status": "TOP_3_SELECTED",
-        "global_rank": 3
+        "global_rank": 2
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -727,14 +708,18 @@
         "published_at": "2026-12-31",
         "age_days": 1.8,
         "duration": "PT1M30S",
-        "views": 193843,
-        "likes": 21414,
-        "comments": 2845,
-        "comment_to_view_ratio": 0.01468,
-        "viral_score": 342249.0,
-        "channel_rank": 4,
-        "status": "RANKED",
-        "global_rank": 4
+        "views": 194894,
+        "likes": 21503,
+        "comments": 2856,
+        "comment_to_view_ratio": 0.01465,
+        "viral_score": 342250.3,
+        "channel_rank": 3,
+        "top_comment_questions": [
+          "신입사원도 경력직을 뽑는 나라에서 군단장은 사단장 경력이 없어도 되는 겁니까?",
+          "정은이가 지령내린거라고..이해가 않되나?"
+        ],
+        "status": "TOP_3_SELECTED",
+        "global_rank": 3
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -746,14 +731,14 @@
         "published_at": "2026-12-28",
         "age_days": 5.0,
         "duration": "PT16M23S",
-        "views": 657235,
+        "views": 657360,
         "likes": 0,
         "comments": 2912,
         "comment_to_view_ratio": 0.00443,
-        "viral_score": 249612.7,
-        "channel_rank": 5,
+        "viral_score": 249240.4,
+        "channel_rank": 4,
         "status": "RANKED",
-        "global_rank": 5
+        "global_rank": 4
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -765,14 +750,14 @@
         "published_at": "2026-12-29",
         "age_days": 4.3,
         "duration": "PT2M13S",
-        "views": 551227,
-        "likes": 9137,
+        "views": 551768,
+        "likes": 9147,
         "comments": 70,
         "comment_to_view_ratio": 0.00013,
-        "viral_score": 231693.8,
-        "channel_rank": 6,
+        "viral_score": 231477.5,
+        "channel_rank": 5,
         "status": "RANKED",
-        "global_rank": 6
+        "global_rank": 5
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -784,14 +769,14 @@
         "published_at": "2026-12-31",
         "age_days": 1.4,
         "duration": "PT1M14S",
-        "views": 68388,
-        "likes": 3640,
+        "views": 68655,
+        "likes": 3644,
         "comments": 56,
         "comment_to_view_ratio": 0.00082,
-        "viral_score": 85929.1,
-        "channel_rank": 7,
+        "viral_score": 85654.5,
+        "channel_rank": 6,
         "status": "RANKED",
-        "global_rank": 14
+        "global_rank": 13
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -807,10 +792,10 @@
         "likes": 2308,
         "comments": 2378,
         "comment_to_view_ratio": 0.01689,
-        "viral_score": 75162.0,
-        "channel_rank": 8,
+        "viral_score": 75055.2,
+        "channel_rank": 7,
         "status": "RANKED",
-        "global_rank": 15
+        "global_rank": 14
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -822,14 +807,14 @@
         "published_at": "2026-12-31",
         "age_days": 2.2,
         "duration": "PT52S",
-        "views": 45825,
+        "views": 45838,
         "likes": 1548,
         "comments": 152,
         "comment_to_view_ratio": 0.00332,
-        "viral_score": 38652.9,
-        "channel_rank": 9,
+        "viral_score": 38515.3,
+        "channel_rank": 8,
         "status": "RANKED",
-        "global_rank": 21
+        "global_rank": 20
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -841,14 +826,14 @@
         "published_at": "2026-12-28",
         "age_days": 4.3,
         "duration": "PT2M4S",
-        "views": 40742,
-        "likes": 3244,
+        "views": 40744,
+        "likes": 3245,
         "comments": 74,
         "comment_to_view_ratio": 0.00182,
-        "viral_score": 27289.5,
-        "channel_rank": 10,
+        "viral_score": 27241.4,
+        "channel_rank": 9,
         "status": "RANKED",
-        "global_rank": 26
+        "global_rank": 25
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -860,14 +845,14 @@
         "published_at": "2026-12-26",
         "age_days": 6.9,
         "duration": "PT1M",
-        "views": 27325,
-        "likes": 4575,
+        "views": 27328,
+        "likes": 4576,
         "comments": 274,
         "comment_to_view_ratio": 0.01003,
-        "viral_score": 21660.2,
-        "channel_rank": 11,
+        "viral_score": 21637.5,
+        "channel_rank": 10,
         "status": "RANKED",
-        "global_rank": 32
+        "global_rank": 30
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -879,14 +864,14 @@
         "published_at": "2026-12-26",
         "age_days": 6.4,
         "duration": "PT1M",
-        "views": 53291,
+        "views": 53300,
         "likes": 804,
         "comments": 83,
         "comment_to_view_ratio": 0.00156,
-        "viral_score": 17611.0,
-        "channel_rank": 12,
+        "viral_score": 17590.6,
+        "channel_rank": 11,
         "status": "RANKED",
-        "global_rank": 33
+        "global_rank": 31
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -902,10 +887,10 @@
         "likes": 35,
         "comments": 2,
         "comment_to_view_ratio": 0.00178,
-        "viral_score": 1368.3,
-        "channel_rank": 13,
+        "viral_score": 1358.9,
+        "channel_rank": 12,
         "status": "RANKED",
-        "global_rank": 56
+        "global_rank": 53
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -921,10 +906,10 @@
         "likes": 16,
         "comments": 7,
         "comment_to_view_ratio": 0.00601,
-        "viral_score": 800.7,
-        "channel_rank": 14,
+        "viral_score": 798.2,
+        "channel_rank": 13,
         "status": "RANKED",
-        "global_rank": 62
+        "global_rank": 58
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -936,14 +921,14 @@
         "published_at": "2026-12-31",
         "age_days": 2.1,
         "duration": "PT36S",
-        "views": 995,
+        "views": 998,
         "likes": 10,
         "comments": 4,
-        "comment_to_view_ratio": 0.00402,
-        "viral_score": 744.8,
-        "channel_rank": 15,
+        "comment_to_view_ratio": 0.00401,
+        "viral_score": 743.6,
+        "channel_rank": 14,
         "status": "RANKED",
-        "global_rank": 63
+        "global_rank": 59
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -959,10 +944,10 @@
         "likes": 10,
         "comments": 4,
         "comment_to_view_ratio": 0.00308,
-        "viral_score": 696.3,
-        "channel_rank": 16,
+        "viral_score": 694.5,
+        "channel_rank": 15,
         "status": "RANKED",
-        "global_rank": 65
+        "global_rank": 61
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -978,10 +963,10 @@
         "likes": 2,
         "comments": 1,
         "comment_to_view_ratio": 0.00096,
-        "viral_score": 488.5,
-        "channel_rank": 17,
+        "viral_score": 487.2,
+        "channel_rank": 16,
         "status": "RANKED",
-        "global_rank": 67
+        "global_rank": 63
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -993,14 +978,14 @@
         "published_at": "2026-12-26",
         "age_days": 6.5,
         "duration": "PT55S",
-        "views": 1387,
+        "views": 1388,
         "likes": 7,
         "comments": 1,
         "comment_to_view_ratio": 0.00072,
-        "viral_score": 402.7,
-        "channel_rank": 18,
+        "viral_score": 402.4,
+        "channel_rank": 17,
         "status": "RANKED",
-        "global_rank": 70
+        "global_rank": 66
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -1016,10 +1001,10 @@
         "likes": 13,
         "comments": 2,
         "comment_to_view_ratio": 0.00234,
-        "viral_score": 309.6,
-        "channel_rank": 19,
+        "viral_score": 309.2,
+        "channel_rank": 18,
         "status": "RANKED",
-        "global_rank": 79
+        "global_rank": 75
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -1035,10 +1020,10 @@
         "likes": 6,
         "comments": 6,
         "comment_to_view_ratio": 0.01235,
-        "viral_score": 265.8,
-        "channel_rank": 20,
+        "viral_score": 265.4,
+        "channel_rank": 19,
         "status": "RANKED",
-        "global_rank": 80
+        "global_rank": 76
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -1050,14 +1035,14 @@
         "published_at": "2026-12-27",
         "age_days": 6.0,
         "duration": "PT21M51S",
-        "views": 650,
+        "views": 657,
         "likes": 17,
         "comments": 2,
-        "comment_to_view_ratio": 0.00308,
-        "viral_score": 257.0,
-        "channel_rank": 21,
+        "comment_to_view_ratio": 0.00304,
+        "viral_score": 258.6,
+        "channel_rank": 20,
         "status": "RANKED",
-        "global_rank": 82
+        "global_rank": 78
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -1073,10 +1058,10 @@
         "likes": 6,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 216.5,
-        "channel_rank": 22,
+        "viral_score": 215.9,
+        "channel_rank": 21,
         "status": "RANKED",
-        "global_rank": 85
+        "global_rank": 81
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -1092,10 +1077,10 @@
         "likes": 14,
         "comments": 2,
         "comment_to_view_ratio": 0.00531,
-        "viral_score": 184.1,
-        "channel_rank": 23,
+        "viral_score": 183.8,
+        "channel_rank": 22,
         "status": "RANKED",
-        "global_rank": 86
+        "global_rank": 82
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -1111,10 +1096,10 @@
         "likes": 17,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 139.5,
-        "channel_rank": 24,
+        "viral_score": 139.3,
+        "channel_rank": 23,
         "status": "RANKED",
-        "global_rank": 88
+        "global_rank": 84
       },
       {
         "handle": "@세상돌아가는꼴tv",
@@ -1130,10 +1115,29 @@
         "likes": 5,
         "comments": 1,
         "comment_to_view_ratio": 0.0049,
-        "viral_score": 84.8,
+        "viral_score": 84.6,
+        "channel_rank": 24,
+        "status": "RANKED",
+        "global_rank": 86
+      },
+      {
+        "handle": "@세상돌아가는꼴tv",
+        "video_id": "HFO9h4QfYHw",
+        "url": "https://youtu.be/HFO9h4QfYHw",
+        "thumbnail": "https://i.ytimg.com/vi/HFO9h4QfYHw/mqdefault.jpg",
+        "title": "충격 20%! 지난해 취업자 중 자영업자 비중 20%선 '턱걸이'…역대 최저 왜 이럴까? #Shorts",
+        "channel_title": "핵심 브리핑",
+        "published_at": "2026-12-29",
+        "age_days": 4.2,
+        "duration": "PT1M57S",
+        "views": 59,
+        "likes": 1,
+        "comments": 0,
+        "comment_to_view_ratio": 0.0,
+        "viral_score": 25.2,
         "channel_rank": 25,
         "status": "RANKED",
-        "global_rank": 90
+        "global_rank": 88
       }
     ],
     "@justagewell": [
@@ -1147,15 +1151,15 @@
         "published_at": "2027-01-01",
         "age_days": 1.2,
         "duration": "PT6S",
-        "views": 207543,
+        "views": 207851,
         "likes": 118,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 181350.8,
+        "viral_score": 180390.1,
         "channel_rank": 1,
         "top_comment_questions": [],
         "status": "TOP_3_SELECTED",
-        "global_rank": 7
+        "global_rank": 6
       },
       {
         "handle": "@justagewell",
@@ -1167,18 +1171,18 @@
         "published_at": "2026-12-23",
         "age_days": 10.2,
         "duration": "PT1M4S",
-        "views": 661254,
-        "likes": 9995,
+        "views": 661522,
+        "likes": 10000,
         "comments": 72,
         "comment_to_view_ratio": 0.00011,
-        "viral_score": 150337.2,
+        "viral_score": 150277.0,
         "channel_rank": 2,
         "top_comment_questions": [
           "무슨통을. 어떻게 뭘넣어쓰라는거지. 답은 가르처주지도않고. 이사기꾼들",
           "왜들그래 답이안 나와"
         ],
         "status": "TOP_3_SELECTED",
-        "global_rank": 8
+        "global_rank": 7
       },
       {
         "handle": "@justagewell",
@@ -1190,18 +1194,18 @@
         "published_at": "2026-12-20",
         "age_days": 12.4,
         "duration": "PT11S",
-        "views": 239505,
+        "views": 239466,
         "likes": 170,
         "comments": 10,
         "comment_to_view_ratio": 4e-05,
-        "viral_score": 41542.6,
+        "viral_score": 41507.9,
         "channel_rank": 3,
         "top_comment_questions": [
           "9가지 중에 몇 번이 제일 해당되세요? 😊 오늘부터 가장 먼저 바꿔보고 싶은 번호를 댓글로 남겨 주세요! 간은 한 번 나빠지면 회복에 시간이 오래 걸리기 때문에, 평소 작은 습관과 정기적인 간 검사가 정말 중요합니다. 저장해 두셨다가 자주 확인해 보시",
           "좋은 정보입니다 고쳐야될 부분이 몆개 되네요 감사합니다"
         ],
         "status": "TOP_3_SELECTED",
-        "global_rank": 20
+        "global_rank": 19
       },
       {
         "handle": "@justagewell",
@@ -1213,14 +1217,14 @@
         "published_at": "2026-12-22",
         "age_days": 10.5,
         "duration": "PT1H1M8S",
-        "views": 93808,
+        "views": 93832,
         "likes": 2382,
         "comments": 51,
         "comment_to_view_ratio": 0.00054,
-        "viral_score": 23149.6,
+        "viral_score": 23135.8,
         "channel_rank": 4,
         "status": "RANKED",
-        "global_rank": 30
+        "global_rank": 28
       },
       {
         "handle": "@justagewell",
@@ -1232,14 +1236,14 @@
         "published_at": "2026-12-23",
         "age_days": 9.8,
         "duration": "PT2M14S",
-        "views": 63918,
+        "views": 63911,
         "likes": 866,
         "comments": 3,
         "comment_to_view_ratio": 5e-05,
-        "viral_score": 14727.4,
+        "viral_score": 14713.4,
         "channel_rank": 5,
         "status": "RANKED",
-        "global_rank": 34
+        "global_rank": 33
       },
       {
         "handle": "@justagewell",
@@ -1251,33 +1255,14 @@
         "published_at": "2026-12-31",
         "age_days": 2.1,
         "duration": "PT5S",
-        "views": 22013,
+        "views": 22090,
         "likes": 15,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 13059.0,
+        "viral_score": 13053.3,
         "channel_rank": 6,
         "status": "RANKED",
-        "global_rank": 36
-      },
-      {
-        "handle": "@justagewell",
-        "video_id": "-oq2OUO1y4s",
-        "url": "https://youtu.be/-oq2OUO1y4s",
-        "thumbnail": "https://i.ytimg.com/vi/-oq2OUO1y4s/mqdefault.jpg",
-        "title": "다이소 5,500원으로 냉장고 정리 끝! 주방 살림템 3가지",
-        "channel_title": "소소한 리뷰",
-        "published_at": "2026-12-23",
-        "age_days": 10.1,
-        "duration": "PT29S",
-        "views": 60083,
-        "likes": 199,
-        "comments": 12,
-        "comment_to_view_ratio": 0.0002,
-        "viral_score": 12378.6,
-        "channel_rank": 7,
-        "status": "RANKED",
-        "global_rank": 38
+        "global_rank": 35
       },
       {
         "handle": "@justagewell",
@@ -1287,16 +1272,16 @@
         "title": "노년에 잘 사는 사람들의 5가지 습관 #명언 #인생명언 #라디오북 #좋은말 #인생조언 #시니어 #인생이야기 #하루한문장 #오디오북 #시니어명언 #shorts",
         "channel_title": "오늘의 인생 한마디",
         "published_at": "2026-12-29",
-        "age_days": 4.1,
+        "age_days": 4.2,
         "duration": "PT2M42S",
-        "views": 20969,
+        "views": 20997,
         "likes": 476,
         "comments": 4,
         "comment_to_view_ratio": 0.00019,
-        "viral_score": 9560.9,
-        "channel_rank": 8,
+        "viral_score": 9552.1,
+        "channel_rank": 7,
         "status": "RANKED",
-        "global_rank": 40
+        "global_rank": 38
       },
       {
         "handle": "@justagewell",
@@ -1312,10 +1297,10 @@
         "likes": 19,
         "comments": 1,
         "comment_to_view_ratio": 4e-05,
-        "viral_score": 8221.4,
-        "channel_rank": 9,
+        "viral_score": 8209.6,
+        "channel_rank": 8,
         "status": "RANKED",
-        "global_rank": 43
+        "global_rank": 41
       },
       {
         "handle": "@justagewell",
@@ -1327,14 +1312,14 @@
         "published_at": "2026-12-22",
         "age_days": 10.4,
         "duration": "PT9S",
-        "views": 39747,
+        "views": 39745,
         "likes": 137,
         "comments": 1,
         "comment_to_view_ratio": 3e-05,
-        "viral_score": 7984.2,
-        "channel_rank": 10,
+        "viral_score": 7977.5,
+        "channel_rank": 9,
         "status": "RANKED",
-        "global_rank": 44
+        "global_rank": 42
       },
       {
         "handle": "@justagewell",
@@ -1350,10 +1335,10 @@
         "likes": 82,
         "comments": 4,
         "comment_to_view_ratio": 0.00019,
-        "viral_score": 6216.2,
-        "channel_rank": 11,
+        "viral_score": 6207.4,
+        "channel_rank": 10,
         "status": "RANKED",
-        "global_rank": 45
+        "global_rank": 43
       },
       {
         "handle": "@justagewell",
@@ -1365,33 +1350,14 @@
         "published_at": "2026-12-26",
         "age_days": 6.3,
         "duration": "PT45S",
-        "views": 16766,
+        "views": 16697,
         "likes": 105,
         "comments": 11,
         "comment_to_view_ratio": 0.00066,
-        "viral_score": 5013.9,
-        "channel_rank": 12,
+        "viral_score": 4988.4,
+        "channel_rank": 11,
         "status": "RANKED",
-        "global_rank": 46
-      },
-      {
-        "handle": "@justagewell",
-        "video_id": "FgwpubT4VkA",
-        "url": "https://youtu.be/FgwpubT4VkA",
-        "thumbnail": "https://i.ytimg.com/vi/FgwpubT4VkA/mqdefault.jpg",
-        "title": "달걀, 냉장고 문칸에 두지 마세요! 신선 보관법 🥚",
-        "channel_title": "Cooking Hacks",
-        "published_at": "2026-12-30",
-        "age_days": 3.1,
-        "duration": "PT56S",
-        "views": 6544,
-        "likes": 155,
-        "comments": 2,
-        "comment_to_view_ratio": 0.00031,
-        "viral_score": 3672.9,
-        "channel_rank": 13,
-        "status": "RANKED",
-        "global_rank": 49
+        "global_rank": 44
       },
       {
         "handle": "@justagewell",
@@ -1401,16 +1367,16 @@
         "title": "냉장고는 꽉찼는데 먹을게 없다? 미뤄뒀던 냉장고 정리해봤어요",
         "channel_title": "정리하는 보석엄마",
         "published_at": "2026-12-24",
-        "age_days": 9.1,
+        "age_days": 9.2,
         "duration": "PT14M35S",
         "views": 14374,
         "likes": 42,
         "comments": 3,
         "comment_to_view_ratio": 0.00021,
-        "viral_score": 3167.0,
-        "channel_rank": 14,
+        "viral_score": 3164.1,
+        "channel_rank": 12,
         "status": "RANKED",
-        "global_rank": 50
+        "global_rank": 47
       },
       {
         "handle": "@justagewell",
@@ -1420,35 +1386,16 @@
         "title": "냉장고 정리 아이디어",
         "channel_title": "살공",
         "published_at": "2026-12-28",
-        "age_days": 4.3,
+        "age_days": 4.4,
         "duration": "PT32S",
         "views": 7395,
         "likes": 87,
         "comments": 2,
         "comment_to_view_ratio": 0.00027,
-        "viral_score": 2985.3,
-        "channel_rank": 15,
+        "viral_score": 2979.6,
+        "channel_rank": 13,
         "status": "RANKED",
-        "global_rank": 51
-      },
-      {
-        "handle": "@justagewell",
-        "video_id": "SZ8YVN4q2SE",
-        "url": "https://youtu.be/SZ8YVN4q2SE",
-        "thumbnail": "https://i.ytimg.com/vi/SZ8YVN4q2SE/mqdefault.jpg",
-        "title": "50대 이후 유독 젊어 보이는 사람들의 7가지 습관(표정과 분위기가 달라지는 진짜 이유)",
-        "channel_title": "심리학 사람풍경",
-        "published_at": "2026-12-23",
-        "age_days": 10.1,
-        "duration": "PT21M15S",
-        "views": 12719,
-        "likes": 47,
-        "comments": 1,
-        "comment_to_view_ratio": 8e-05,
-        "viral_score": 2612.3,
-        "channel_rank": 16,
-        "status": "RANKED",
-        "global_rank": 52
+        "global_rank": 48
       },
       {
         "handle": "@justagewell",
@@ -1458,16 +1405,35 @@
         "title": "저녁 먹고 나서 소화 돕는 8가지 습관 | 시니어정보광장",
         "channel_title": "시니어정보광장",
         "published_at": "2026-12-20",
-        "age_days": 12.9,
+        "age_days": 13.0,
         "duration": "PT6S",
         "views": 15079,
         "likes": 17,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 2540.1,
-        "channel_rank": 17,
+        "viral_score": 2538.5,
+        "channel_rank": 14,
         "status": "RANKED",
-        "global_rank": 53
+        "global_rank": 49
+      },
+      {
+        "handle": "@justagewell",
+        "video_id": "8DbZ6aV7EhQ",
+        "url": "https://youtu.be/8DbZ6aV7EhQ",
+        "thumbnail": "https://i.ytimg.com/vi/8DbZ6aV7EhQ/mqdefault.jpg",
+        "title": "1억보다 더 비싼 건강 습관 5가지 #돈버는건강습관",
+        "channel_title": "인생복습",
+        "published_at": "2026-12-28",
+        "age_days": 4.4,
+        "duration": "PT1M36S",
+        "views": 4736,
+        "likes": 148,
+        "comments": 0,
+        "comment_to_view_ratio": 0.0,
+        "viral_score": 2197.5,
+        "channel_rank": 15,
+        "status": "RANKED",
+        "global_rank": 50
       },
       {
         "handle": "@justagewell",
@@ -1483,29 +1449,10 @@
         "likes": 4,
         "comments": 1,
         "comment_to_view_ratio": 0.0001,
-        "viral_score": 2147.5,
-        "channel_rank": 18,
+        "viral_score": 2145.5,
+        "channel_rank": 16,
         "status": "RANKED",
-        "global_rank": 54
-      },
-      {
-        "handle": "@justagewell",
-        "video_id": "7Q_fBRv7u-w",
-        "url": "https://youtu.be/7Q_fBRv7u-w",
-        "thumbnail": "https://i.ytimg.com/vi/7Q_fBRv7u-w/mqdefault.jpg",
-        "title": "텅 빈 냉장고에 과일부터 채웠더니…문 닫는 순간 벌어진 일 #살림꿀팁",
-        "channel_title": "집손질노트",
-        "published_at": "2026-12-30",
-        "age_days": 3.3,
-        "duration": "PT14S",
-        "views": 2631,
-        "likes": 11,
-        "comments": 1,
-        "comment_to_view_ratio": 0.00038,
-        "viral_score": 1213.5,
-        "channel_rank": 19,
-        "status": "RANKED",
-        "global_rank": 57
+        "global_rank": 51
       },
       {
         "handle": "@justagewell",
@@ -1521,10 +1468,10 @@
         "likes": 15,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 1124.8,
-        "channel_rank": 20,
+        "viral_score": 1119.7,
+        "channel_rank": 17,
         "status": "RANKED",
-        "global_rank": 59
+        "global_rank": 55
       },
       {
         "handle": "@justagewell",
@@ -1540,10 +1487,10 @@
         "likes": 12,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 835.3,
-        "channel_rank": 21,
+        "viral_score": 831.9,
+        "channel_rank": 18,
         "status": "RANKED",
-        "global_rank": 61
+        "global_rank": 57
       },
       {
         "handle": "@justagewell",
@@ -1559,10 +1506,10 @@
         "likes": 6,
         "comments": 2,
         "comment_to_view_ratio": 0.00105,
-        "viral_score": 431.4,
-        "channel_rank": 22,
+        "viral_score": 431.0,
+        "channel_rank": 19,
         "status": "RANKED",
-        "global_rank": 68
+        "global_rank": 64
       },
       {
         "handle": "@justagewell",
@@ -1572,16 +1519,16 @@
         "title": "\"냉장고 속 정리템\" 백지영 냉장고 속 도르륵 꿀템 🥚",
         "channel_title": "쥬시쥬디",
         "published_at": "2026-12-26",
-        "age_days": 6.8,
+        "age_days": 6.9,
         "duration": "PT14S",
         "views": 1529,
         "likes": 2,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 403.0,
-        "channel_rank": 23,
+        "viral_score": 402.5,
+        "channel_rank": 20,
         "status": "RANKED",
-        "global_rank": 69
+        "global_rank": 65
       },
       {
         "handle": "@justagewell",
@@ -1597,36 +1544,13 @@
         "likes": 8,
         "comments": 1,
         "comment_to_view_ratio": 0.00073,
-        "viral_score": 262.9,
-        "channel_rank": 24,
+        "viral_score": 262.7,
+        "channel_rank": 21,
         "status": "RANKED",
-        "global_rank": 81
+        "global_rank": 77
       }
     ],
     "@조선야사실록tv": [
-      {
-        "handle": "@조선야사실록tv",
-        "video_id": "R_5YnjVEcuI",
-        "url": "https://youtu.be/R_5YnjVEcuI",
-        "thumbnail": "https://i.ytimg.com/vi/R_5YnjVEcuI/mqdefault.jpg",
-        "title": "중국 기록엔 없는 그날, 서울대 미국인 교수가 실록에서 찾은 1424년",
-        "channel_title": "국뽕특보",
-        "published_at": "2026-12-29",
-        "age_days": 3.4,
-        "duration": "PT46S",
-        "views": 208128,
-        "likes": 2360,
-        "comments": 97,
-        "comment_to_view_ratio": 0.00047,
-        "viral_score": 100695.3,
-        "channel_rank": 1,
-        "top_comment_questions": [
-          "유교는 순장을 금지하는데 유교근본국가라고 숭상하던 명나라가 패륜짓을 하니 얼마나 놀랐을까",
-          "난 중국 사료에도 있는 줄 알았네? 근데 저거는 실록에 기록 될 수 밖에 없는게 저 때 순장당한 사람 친조카가 인수대비임 뭐 그때 신분이야 잘 모르겠다만 조지워싱턴 보고 선양의 도를 실현했다며 뒤로 자빠진 조선 후기 선비들처럼 조선 전기 선비들이 놀라"
-        ],
-        "status": "TOP_3_SELECTED",
-        "global_rank": 11
-      },
       {
         "handle": "@조선야사실록tv",
         "video_id": "zcrHuOIEqlU",
@@ -1637,18 +1561,41 @@
         "published_at": "2027-01-02",
         "age_days": 0.5,
         "duration": "PT39S",
-        "views": 80474,
-        "likes": 999,
-        "comments": 116,
-        "comment_to_view_ratio": 0.00144,
-        "viral_score": 95104.0,
-        "channel_rank": 2,
+        "views": 96731,
+        "likes": 1067,
+        "comments": 119,
+        "comment_to_view_ratio": 0.00123,
+        "viral_score": 112161.0,
+        "channel_rank": 1,
         "top_comment_questions": [
           "그래서 중국 기록은 후대에서 얼마든지 조작이 가능. 일본도 마찬가지.",
           "이런 나라를 입틀막 한다고? 어떤 놈이야? 길이길이 남겨주마~~~"
         ],
         "status": "TOP_3_SELECTED",
-        "global_rank": 12
+        "global_rank": 9
+      },
+      {
+        "handle": "@조선야사실록tv",
+        "video_id": "R_5YnjVEcuI",
+        "url": "https://youtu.be/R_5YnjVEcuI",
+        "thumbnail": "https://i.ytimg.com/vi/R_5YnjVEcuI/mqdefault.jpg",
+        "title": "중국 기록엔 없는 그날, 서울대 미국인 교수가 실록에서 찾은 1424년",
+        "channel_title": "국뽕특보",
+        "published_at": "2026-12-29",
+        "age_days": 3.4,
+        "duration": "PT46S",
+        "views": 209057,
+        "likes": 2370,
+        "comments": 97,
+        "comment_to_view_ratio": 0.00046,
+        "viral_score": 100885.5,
+        "channel_rank": 2,
+        "top_comment_questions": [
+          "유교는 순장을 금지하는데 유교근본국가라고 숭상하던 명나라가 패륜짓을 하니 얼마나 놀랐을까",
+          "난 중국 사료에도 있는 줄 알았네? 근데 저거는 실록에 기록 될 수 밖에 없는게 저 때 순장당한 사람 친조카가 인수대비임 뭐 그때 신분이야 잘 모르겠다만 조지워싱턴 보고 선양의 도를 실현했다며 뒤로 자빠진 조선 후기 선비들처럼 조선 전기 선비들이 놀라"
+        ],
+        "status": "TOP_3_SELECTED",
+        "global_rank": 11
       },
       {
         "handle": "@조선야사실록tv",
@@ -1660,18 +1607,18 @@
         "published_at": "2026-12-22",
         "age_days": 10.4,
         "duration": "PT1M34S",
-        "views": 328690,
+        "views": 328708,
         "likes": 1594,
         "comments": 116,
         "comment_to_view_ratio": 0.00035,
-        "viral_score": 67755.8,
+        "viral_score": 67705.0,
         "channel_rank": 3,
         "top_comment_questions": [
           "고속도로 없던 시절 서울 영등포에서 화물트럭출발 추풍령 밑에서 하루 자고 다음 날 추풍령을 넘고 왜관 사흘째 부산항 도착 그렇게 왕복 엿새 일요일 쉬면 다시 반복했다고 월간지 신동아에서 화보기사로 읽었습니다. 😊",
           "짚신인데 발은 어떻게 괜찮나요?"
         ],
         "status": "TOP_3_SELECTED",
-        "global_rank": 16
+        "global_rank": 15
       },
       {
         "handle": "@조선야사실록tv",
@@ -1683,14 +1630,14 @@
         "published_at": "2026-12-21",
         "age_days": 11.4,
         "duration": "PT48S",
-        "views": 255644,
+        "views": 255663,
         "likes": 765,
         "comments": 125,
         "comment_to_view_ratio": 0.00049,
-        "viral_score": 48935.2,
+        "viral_score": 48902.8,
         "channel_rank": 4,
         "status": "RANKED",
-        "global_rank": 18
+        "global_rank": 17
       },
       {
         "handle": "@조선야사실록tv",
@@ -1700,16 +1647,16 @@
         "title": "조선 최고의 총애가 하루아침에 식은 이유, 인빈 김씨의 무서운 매력 #한국사 #드라마 #역사바로잡기 #역사쇼츠 #drama #중세",
         "channel_title": "역사AI5060",
         "published_at": "2026-12-31",
-        "age_days": 2.2,
+        "age_days": 2.3,
         "duration": "PT2M17S",
-        "views": 49004,
-        "likes": 1311,
-        "comments": 19,
-        "comment_to_view_ratio": 0.00039,
-        "viral_score": 35712.1,
+        "views": 49242,
+        "likes": 1317,
+        "comments": 20,
+        "comment_to_view_ratio": 0.00041,
+        "viral_score": 35771.3,
         "channel_rank": 5,
         "status": "RANKED",
-        "global_rank": 22
+        "global_rank": 21
       },
       {
         "handle": "@조선야사실록tv",
@@ -1721,14 +1668,14 @@
         "published_at": "2026-12-29",
         "age_days": 4.2,
         "duration": "PT1M5S",
-        "views": 70471,
+        "views": 70606,
         "likes": 383,
         "comments": 115,
         "comment_to_view_ratio": 0.00163,
-        "viral_score": 28886.7,
+        "viral_score": 28878.8,
         "channel_rank": 6,
         "status": "RANKED",
-        "global_rank": 24
+        "global_rank": 23
       },
       {
         "handle": "@조선야사실록tv",
@@ -1740,14 +1687,14 @@
         "published_at": "2026-12-26",
         "age_days": 6.7,
         "duration": "PT28M3S",
-        "views": 78595,
+        "views": 78744,
         "likes": 414,
         "comments": 9,
         "comment_to_view_ratio": 0.00011,
-        "viral_score": 21949.7,
+        "viral_score": 21961.7,
         "channel_rank": 7,
         "status": "RANKED",
-        "global_rank": 31
+        "global_rank": 29
       },
       {
         "handle": "@조선야사실록tv",
@@ -1759,14 +1706,14 @@
         "published_at": "2026-12-27",
         "age_days": 5.7,
         "duration": "PT2M7S",
-        "views": 42271,
+        "views": 42321,
         "likes": 223,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 13123.5,
+        "viral_score": 13119.1,
         "channel_rank": 8,
         "status": "RANKED",
-        "global_rank": 35
+        "global_rank": 34
       },
       {
         "handle": "@조선야사실록tv",
@@ -1778,14 +1725,14 @@
         "published_at": "2026-12-31",
         "age_days": 2.0,
         "duration": "PT1M44S",
-        "views": 17419,
+        "views": 17454,
         "likes": 133,
         "comments": 8,
         "comment_to_view_ratio": 0.00046,
-        "viral_score": 11595.8,
+        "viral_score": 11569.8,
         "channel_rank": 9,
         "status": "RANKED",
-        "global_rank": 39
+        "global_rank": 37
       },
       {
         "handle": "@조선야사실록tv",
@@ -1801,10 +1748,10 @@
         "likes": 390,
         "comments": 19,
         "comment_to_view_ratio": 0.00069,
-        "viral_score": 8286.0,
+        "viral_score": 8276.1,
         "channel_rank": 10,
         "status": "RANKED",
-        "global_rank": 42
+        "global_rank": 40
       },
       {
         "handle": "@조선야사실록tv",
@@ -1820,10 +1767,10 @@
         "likes": 101,
         "comments": 2,
         "comment_to_view_ratio": 0.00015,
-        "viral_score": 4067.3,
+        "viral_score": 4061.6,
         "channel_rank": 11,
         "status": "RANKED",
-        "global_rank": 47
+        "global_rank": 45
       },
       {
         "handle": "@조선야사실록tv",
@@ -1839,10 +1786,10 @@
         "likes": 517,
         "comments": 14,
         "comment_to_view_ratio": 0.00142,
-        "viral_score": 3921.3,
+        "viral_score": 3916.8,
         "channel_rank": 12,
         "status": "RANKED",
-        "global_rank": 48
+        "global_rank": 46
       },
       {
         "handle": "@조선야사실록tv",
@@ -1852,16 +1799,16 @@
         "title": "텐트를 안에서 찢고 사라진 9명…  디아틀로프 고개 사건의 미스터리 | FILE 003",
         "channel_title": "미스터리 파일 MYSTOERY FILE",
         "published_at": "2027-01-01",
-        "age_days": 1.0,
+        "age_days": 1.1,
         "duration": "PT2M16S",
         "views": 1280,
         "likes": 17,
         "comments": 1,
         "comment_to_view_ratio": 0.00078,
-        "viral_score": 1449.1,
+        "viral_score": 1437.6,
         "channel_rank": 13,
         "status": "RANKED",
-        "global_rank": 55
+        "global_rank": 52
       },
       {
         "handle": "@조선야사실록tv",
@@ -1871,16 +1818,16 @@
         "title": "결혼하러 가면 돌아오지 못하는 농장 #실화 #미스터리 #쇼츠",
         "channel_title": "세상의 뒤편",
         "published_at": "2026-12-30",
-        "age_days": 2.9,
+        "age_days": 3.0,
         "duration": "PT50S",
-        "views": 1942,
+        "views": 1945,
         "likes": 7,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 943.9,
+        "viral_score": 942.6,
         "channel_rank": 14,
         "status": "RANKED",
-        "global_rank": 60
+        "global_rank": 56
       },
       {
         "handle": "@조선야사실록tv",
@@ -1890,16 +1837,16 @@
         "title": "미제 사건 실화 | 1912년 한밤중 8명이 도끼에 숨진 집, 범인은 왜 거울까지 가렸을까?",
         "channel_title": "핫핫피플",
         "published_at": "2026-12-26",
-        "age_days": 6.8,
+        "age_days": 6.9,
         "duration": "PT51S",
         "views": 1432,
         "likes": 4,
         "comments": 1,
         "comment_to_view_ratio": 0.0007,
-        "viral_score": 393.3,
+        "viral_score": 392.8,
         "channel_rank": 15,
         "status": "RANKED",
-        "global_rank": 71
+        "global_rank": 67
       },
       {
         "handle": "@조선야사실록tv",
@@ -1911,14 +1858,14 @@
         "published_at": "2026-12-19",
         "age_days": 13.9,
         "duration": "PT2M58S",
-        "views": 2128,
+        "views": 2138,
         "likes": 25,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 377.3,
+        "viral_score": 378.7,
         "channel_rank": 16,
         "status": "RANKED",
-        "global_rank": 72
+        "global_rank": 68
       },
       {
         "handle": "@조선야사실록tv",
@@ -1934,10 +1881,10 @@
         "likes": 38,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 370.5,
+        "viral_score": 370.1,
         "channel_rank": 17,
         "status": "RANKED",
-        "global_rank": 73
+        "global_rank": 69
       },
       {
         "handle": "@조선야사실록tv",
@@ -1953,10 +1900,10 @@
         "likes": 21,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 364.6,
+        "viral_score": 364.2,
         "channel_rank": 18,
         "status": "RANKED",
-        "global_rank": 74
+        "global_rank": 70
       },
       {
         "handle": "@조선야사실록tv",
@@ -1972,10 +1919,10 @@
         "likes": 3,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 362.2,
+        "viral_score": 361.7,
         "channel_rank": 19,
         "status": "RANKED",
-        "global_rank": 75
+        "global_rank": 71
       },
       {
         "handle": "@조선야사실록tv",
@@ -1991,10 +1938,10 @@
         "likes": 10,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 328.4,
+        "viral_score": 328.0,
         "channel_rank": 20,
         "status": "RANKED",
-        "global_rank": 76
+        "global_rank": 72
       },
       {
         "handle": "@조선야사실록tv",
@@ -2010,10 +1957,10 @@
         "likes": 5,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 327.7,
+        "viral_score": 327.4,
         "channel_rank": 21,
         "status": "RANKED",
-        "global_rank": 77
+        "global_rank": 73
       },
       {
         "handle": "@조선야사실록tv",
@@ -2029,10 +1976,10 @@
         "likes": 7,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 310.6,
+        "viral_score": 310.3,
         "channel_rank": 22,
         "status": "RANKED",
-        "global_rank": 78
+        "global_rank": 74
       },
       {
         "handle": "@조선야사실록tv",
@@ -2048,10 +1995,10 @@
         "likes": 4,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 256.1,
+        "viral_score": 255.8,
         "channel_rank": 23,
         "status": "RANKED",
-        "global_rank": 83
+        "global_rank": 79
       },
       {
         "handle": "@조선야사실록tv",
@@ -2061,16 +2008,16 @@
         "title": "콜럼버스의 무덤이 두 개인 이유 #shorts #미스터리",
         "channel_title": "미제기록",
         "published_at": "2026-12-21",
-        "age_days": 11.9,
+        "age_days": 12.0,
         "duration": "PT1M34S",
         "views": 1292,
         "likes": 7,
         "comments": 0,
         "comment_to_view_ratio": 0.0,
-        "viral_score": 240.0,
+        "viral_score": 239.8,
         "channel_rank": 24,
         "status": "RANKED",
-        "global_rank": 84
+        "global_rank": 80
       },
       {
         "handle": "@조선야사실록tv",
@@ -2086,10 +2033,10 @@
         "likes": 2,
         "comments": 1,
         "comment_to_view_ratio": 0.00317,
-        "viral_score": 109.7,
+        "viral_score": 109.5,
         "channel_rank": 25,
         "status": "RANKED",
-        "global_rank": 89
+        "global_rank": 85
       }
     ]
   }
