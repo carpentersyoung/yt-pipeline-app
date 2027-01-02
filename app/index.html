@@ -91,6 +91,7 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
       <div id="vrFormulaBox" style="margin-bottom:8px;padding:8px 10px;border-radius:9px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.32);font-size:11px;color:#e0f2fe;line-height:1.45;">
         <strong>📐 순위 산정 기준 (v2 · 속도 보정)</strong><br>
         <code>점수 = [조회수 ÷ (경과일)^0.7] × (1 + 10×좋아요비율 + 40×댓글비율)</code><br>
+        <span style="color:#94a3b8;">· 화면 표기: <b>100점 만점 환산</b> (현재 목록 1등 = 100점 기준 · 아래 작은 숫자는 원래 속도 점수)</span><br>
         <span style="color:#94a3b8;">· 조사 기간: 돈·세상 <b>7일</b> / 살림·역사 <b>14일</b> (매일 04:00 자동 재계산)</span><br>
         <span style="color:#94a3b8;">· 다음 고도화: 채널 구독자 대비 조회 배수(<b>VSR 3배↑</b>) · 채널 중앙값 배수(<b>Outlier 5배↑</b>) 추가 예정</span>
       </div>
@@ -135,12 +136,22 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
             b.onclick = function(){ curCh = b.getAttribute('data-ch'); expanded = false; drawTabs(); render(); };
           });
         }
+        function tierBadge(raw){
+          var n = Number(raw)||0;
+          if(n >= 100000) return '<div style="font-size:9px;font-weight:800;color:#fca5a5;white-space:nowrap;">🔥 초특급 상승</div>';
+          if(n >= 30000) return '<div style="font-size:9px;font-weight:700;color:#fcd34d;white-space:nowrap;">⚡ 강한 화제</div>';
+          if(n >= 10000) return '<div style="font-size:9px;font-weight:600;color:#7dd3fc;white-space:nowrap;">보통</div>';
+          return '<div style="font-size:9px;color:#94a3b8;white-space:nowrap;">평범·대기</div>';
+        }
         function render(){
           var arr = getRows();
-          if(meta) meta.textContent = (curCh==='ALL'?'전체':shortCh[curCh])+' '+arr.length+'건 점수순 · '+(d.updated_at||'').slice(5,16).replace('T',' ');
+          var maxScore = arr.length ? Math.max.apply(null, arr.map(function(v){ return Number(v.viral_score)||0; })) : 1;
+          if(maxScore <= 0) maxScore = 1;
+          if(meta) meta.textContent = (curCh==='ALL'?'전체':shortCh[curCh])+' '+arr.length+'건 · 100점 환산 · '+(d.updated_at||'').slice(5,16).replace('T',' ');
           var shown = expanded ? arr : arr.slice(0, 20);
           if(!list) return;
           list.innerHTML = shown.map(function(x, idx){
+            var s100 = Math.round(((Number(x.viral_score)||0) / maxScore) * 100);
             var q = (x.top_comment_questions && x.top_comment_questions[0]) ? '<div style="font-size:10px;color:#fcd34d;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">💬 '+x.top_comment_questions[0].replace(/</g,'&lt;')+'</div>' : '';
             return '<a href="'+x.url+'" target="_blank" rel="noopener" style="display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:#e5eef7;">'
               +'<div style="min-width:26px;text-align:center;font-size:12px;font-weight:800;color:#38bdf8;">#'+(idx+1)+'</div>'
@@ -150,8 +161,9 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
                 +'<div style="font-size:10px;color:#94a3b8;margin-top:2px;">'+(curCh==='ALL'?x.handle+' · ':'')+'조회 '+fmt(x.views)+' · 좋아요 '+fmt(x.likes)+' · 댓글 '+fmt(x.comments)+' · '+((x.published_at||'').slice(5).replace('-','/'))+' '+statusBadge(x, idx)+'</div>'
                 +q
               +'</div>'
-              +'<div style="text-align:right;flex-shrink:0;">'
-                +'<div style="font-size:11px;font-weight:800;color:#fbbf24;">'+fmtScore(x.viral_score)+'</div>'
+              +'<div style="text-align:right;flex-shrink:0;min-width:56px;">'
+                +'<div style="font-size:13px;font-weight:900;color:#fbbf24;line-height:1.1;">'+s100+'점</div>'
+                +tierBadge(x.viral_score)
                 +'<div style="font-size:10px;color:#34d399;font-weight:700;">보기 ↗</div>'
               +'</div>'
             +'</a>';
