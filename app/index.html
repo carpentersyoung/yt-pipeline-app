@@ -129,7 +129,7 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
     }).then(function(d){
       var rows = Array.isArray(d.candidates) ? d.candidates : (Array.isArray(d.top12) ? d.top12 : []);
       var all = rows.slice();
-      if(!all.length){ Object.keys(d.channels||{}).forEach(function(h){ (d.channels[h]||[]).forEach(function(x){ all.push(x); }); }); }
+      if(!all.length){ Object.keys(d.channels||{}).forEach(function(k){ (d.channels[k]||[]).forEach(function(x){ all.push(x); }); }); }
       all.forEach(function(x){
         if(x.viral_score == null){
           var vw = Number(x.views)||0, age = Math.max(Number(x.age_days)||1, 1);
@@ -137,25 +137,51 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
         }
       });
       all.sort(function(a,b){ return (b.viral_score||0)-(a.viral_score||0); });
-      var meta = document.getElementById('lfMeta');
-      var ts = (d.generated_at||d.updated_at||'').slice(5,16).replace('T',' ');
-      if(meta) meta.textContent = all.length+'건 (스캔 '+(d.count_scanned||all.length)+'건) · '+ts;
       var list = document.getElementById('lfList');
+      var meta = document.getElementById('lfMeta');
       if(!list) return;
-      if(!all.length){ list.innerHTML = '<div style="font-size:12px;color:#94a3b8;padding:12px 0;">AI 재현 가능 롱폼 후보 수집 대기 중입니다.</div>'; return; }
-      var maxS = Math.max.apply(null, all.map(function(v){ return Number(v.viral_score)||0; })) || 1;
-      list.innerHTML = all.slice(0,30).map(function(x,i){
-        var s100 = Math.round(((Number(x.viral_score)||0)/maxS)*100);
-        var vwTxt = (Number(x.views)||0).toLocaleString()+'회';
-        var ageTxt = x.age_days != null ? x.age_days+'일 전' : ((x.published_at||'').slice(5).replace('-','/'));
-        var tag = x.axis || x.format_type || 'AI 재현 가능';
-        return '<a href="'+x.url+'" target="_blank" rel="noopener" style="display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:#e5eef7;">'
-          +'<div style="min-width:26px;text-align:center;font-size:12px;font-weight:800;color:#38bdf8;">#'+(i+1)+'</div>'
-          +'<img src="'+(x.thumbnail||('https://i.ytimg.com/vi/'+x.video_id+'/mqdefault.jpg'))+'" style="width:68px;height:40px;object-fit:cover;border-radius:6px;flex-shrink:0;" loading="lazy">'
-          +'<div style="min-width:0;flex:1;"><div style="font-size:12px;font-weight:600;line-height:1.3;">'+(x.title||'').replace(/</g,'&lt;')+'</div><div style="font-size:10px;color:#94a3b8;margin-top:2px;">'+tag+' · '+vwTxt+' · '+ageTxt+'</div></div>'
-          +'<div style="text-align:right;flex-shrink:0;"><div style="font-size:13px;font-weight:900;color:#fbbf24;">'+s100+'점</div><div style="font-size:10px;color:#34d399;font-weight:700;">보기 ↗</div></div>'
-        +'</a>';
-      }).join('');
+      var ts = (d.generated_at||d.updated_at||'').slice(5,16).replace('T',' ');
+      var tabsHost = document.getElementById('lfChanTabs');
+      if(!tabsHost){
+        tabsHost = document.createElement('div');
+        tabsHost.id = 'lfChanTabs';
+        tabsHost.style.cssText = 'display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px;';
+        list.parentNode.insertBefore(tabsHost, list);
+      }
+      var tabDefs = [
+        ['ALL','전체'],
+        ['@돈이닿는곳','돈이닿는곳'],
+        ['@세상돌아가는꼴tv','세상돌아가는꼴'],
+        ['@justagewell','잘늙어가자'],
+        ['@조선야사실록tv','조선야사']
+      ];
+      var curCh = 'ALL';
+      function drawLf(){
+        var filtered = curCh==='ALL' ? all : all.filter(function(x){ return x.target_channel===curCh; });
+        if(meta) meta.textContent = filtered.length+'건 (전체 '+all.length+'건) · '+ts;
+        tabsHost.innerHTML = tabDefs.map(function(td){
+          var cnt = td[0]==='ALL' ? all.length : all.filter(function(x){ return x.target_channel===td[0]; }).length;
+          var active = curCh===td[0];
+          return '<button data-lfch="'+td[0]+'" style="padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700;cursor:pointer;border:1px solid '+(active?'#fbbf24':'rgba(255,255,255,0.16)')+';background:'+(active?'#fbbf24':'rgba(255,255,255,0.05)')+';color:'+(active?'#0f172a':'#cbd5e1')+';">'+td[1]+' ('+cnt+')</button>';
+        }).join('');
+        tabsHost.querySelectorAll('button').forEach(function(b){
+          b.onclick = function(){ curCh = b.getAttribute('data-lfch'); drawLf(); };
+        });
+        if(!filtered.length){ list.innerHTML = '<div style="font-size:12px;color:#94a3b8;padding:12px 0;">이 채널 후보가 아직 없습니다.</div>'; return; }
+        var maxS = Math.max.apply(null, filtered.map(function(v){ return Number(v.viral_score)||0; })) || 1;
+        list.innerHTML = filtered.slice(0,25).map(function(x,i){
+          var s100 = Math.round(((Number(x.viral_score)||0)/maxS)*100);
+          var vwTxt = (Number(x.views)||0).toLocaleString()+'회';
+          var ageTxt = x.age_days != null ? x.age_days+'일 전' : ((x.published_at||'').slice(5).replace('-','/'));
+          var tag = (x.target_channel||'').replace('@','') || x.axis || 'AI';
+          return '<a href="'+x.url+'" target="_blank" rel="noopener" style="display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:#e5eef7;">'
+            +'<div style="min-width:26px;text-align:center;font-size:12px;font-weight:800;color:#38bdf8;">#'+(i+1)+'</div>'
+            +'<img src="'+(x.thumbnail||('https://i.ytimg.com/vi/'+x.video_id+'/mqdefault.jpg'))+'" style="width:68px;height:40px;object-fit:cover;border-radius:6px;flex-shrink:0;" loading="lazy">'
+            +'<div style="min-width:0;flex:1;"><div style="font-size:12px;font-weight:600;line-height:1.3;">'+(x.title||'').replace(/</g,'&lt;')+'</div><div style="font-size:10px;color:#94a3b8;margin-top:2px;">'+tag+' · '+vwTxt+' · '+ageTxt+'</div></div>'
+            +'<div style="text-align:right;flex-shrink:0;"><div style="font-size:13px;font-weight:900;color:#fbbf24;">'+s100+'점</div><div style="font-size:10px;color:#38bdf8;">보기 ↗</div></div></a>';
+        }).join('');
+      }
+      drawLf();
     }).catch(function(){
       var meta = document.getElementById('lfMeta');
       if(meta) meta.textContent = '조사 대기 (지시 b61496f)';

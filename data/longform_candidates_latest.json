@@ -27,7 +27,8 @@
       "axis": "역사",
       "query": "hist1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 12,
@@ -39,7 +40,8 @@
       "axis": "제도·사회",
       "query": "sys1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 3,
@@ -51,7 +53,8 @@
       "axis": "역사",
       "query": "hist1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 49,
@@ -63,7 +66,8 @@
       "axis": "제도·사회",
       "query": "%EC%83%9D%ED%99%9C%20%EA%B3%BC%ED%95%99%20%EC%9B%90%EB%A6%AC",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 27,
@@ -75,7 +79,8 @@
       "axis": "경제·세금",
       "query": "sys2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 44,
@@ -87,7 +92,8 @@
       "axis": "생활·과학",
       "query": "c3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 5,
@@ -99,7 +105,8 @@
       "axis": "역사",
       "query": "a1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 21,
@@ -111,7 +118,8 @@
       "axis": "제도·사회",
       "query": "p2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 7,
@@ -123,7 +131,8 @@
       "axis": "생활·과학",
       "query": "c2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 16,
@@ -135,7 +144,8 @@
       "axis": "경제·세금",
       "query": "eco1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 19,
@@ -147,7 +157,8 @@
       "axis": "역사",
       "query": "%EC%97%AD%EC%82%AC%20%EC%82%AC%EA%B1%B4%20%EC%84%A4%EB%AA%85",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 39,
@@ -159,7 +170,8 @@
       "axis": "생활·과학",
       "query": "c2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 33,
@@ -171,7 +183,8 @@
       "axis": "역사",
       "query": "hist1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 36,
@@ -183,7 +196,8 @@
       "axis": "제도·사회",
       "query": "p2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 15,
@@ -195,7 +209,8 @@
       "axis": "생활·과학",
       "query": "c2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 84,
@@ -207,7 +222,8 @@
       "axis": "제도·사회",
       "query": "d2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 18,
@@ -219,7 +235,8 @@
       "axis": "제도·사회",
       "query": "p4",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 6,
@@ -231,7 +248,8 @@
       "axis": "역사",
       "query": "h1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 31,
@@ -243,7 +261,8 @@
       "axis": "생활·과학",
       "query": "j2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 43,
@@ -255,7 +274,8 @@
       "axis": "생활·과학",
       "query": "j2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 8,
@@ -267,7 +287,8 @@
       "axis": "역사",
       "query": "a1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 32,
@@ -279,7 +300,8 @@
       "axis": "경제·세금",
       "query": "i3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 22,
@@ -291,7 +313,8 @@
       "axis": "역사",
       "query": "h3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 72,
@@ -303,7 +326,8 @@
       "axis": "제도·사회",
       "query": "p1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 23,
@@ -315,7 +339,8 @@
       "axis": "경제·세금",
       "query": "eco1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 93,
@@ -327,7 +352,8 @@
       "axis": "제도·사회",
       "query": "p5",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 11,
@@ -339,7 +365,8 @@
       "axis": "제도·사회",
       "query": "p3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 68,
@@ -351,7 +378,8 @@
       "axis": "생활·과학",
       "query": "c3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 70,
@@ -363,7 +391,8 @@
       "axis": "제도·사회",
       "query": "f2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 71,
@@ -375,7 +404,8 @@
       "axis": "생활·과학",
       "query": "n3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 40,
@@ -387,7 +417,8 @@
       "axis": "경제·세금",
       "query": "f2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 35,
@@ -399,7 +430,8 @@
       "axis": "제도·사회",
       "query": "sys1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 9,
@@ -411,7 +443,8 @@
       "axis": "경제·세금",
       "query": "eco1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 10,
@@ -423,7 +456,8 @@
       "axis": "역사",
       "query": "hist2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 29,
@@ -435,7 +469,8 @@
       "axis": "제도·사회",
       "query": "sys3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 47,
@@ -447,7 +482,8 @@
       "axis": "역사",
       "query": "a2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 14,
@@ -459,7 +495,8 @@
       "axis": "제도·사회",
       "query": "p2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 79,
@@ -471,7 +508,8 @@
       "axis": "경제·세금",
       "query": "b2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 54,
@@ -483,7 +521,8 @@
       "axis": "생활·과학",
       "query": "n3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 26,
@@ -495,7 +534,8 @@
       "axis": "경제·세금",
       "query": "f2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 56,
@@ -507,7 +547,8 @@
       "axis": "제도·사회",
       "query": "sys1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 97,
@@ -519,7 +560,8 @@
       "axis": "제도·사회",
       "query": "%EC%83%9D%ED%99%9C%20%EA%B3%BC%ED%95%99%20%EC%9B%90%EB%A6%AC",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 85,
@@ -531,7 +573,8 @@
       "axis": "제도·사회",
       "query": "%EC%83%9D%ED%99%9C%20%EA%B3%BC%ED%95%99%20%EC%9B%90%EB%A6%AC",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 89,
@@ -543,7 +586,8 @@
       "axis": "제도·사회",
       "query": "eco3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 28,
@@ -555,7 +599,8 @@
       "axis": "경제·세금",
       "query": "b1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 98,
@@ -567,7 +612,8 @@
       "axis": "경제·세금",
       "query": "p5",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 25,
@@ -579,7 +625,8 @@
       "axis": "제도·사회",
       "query": "f1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 30,
@@ -591,7 +638,8 @@
       "axis": "제도·사회",
       "query": "sys3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 48,
@@ -603,7 +651,8 @@
       "axis": "제도·사회",
       "query": "e3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 69,
@@ -615,7 +664,8 @@
       "axis": "경제·세금",
       "query": "i1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 52,
@@ -627,7 +677,8 @@
       "axis": "제도·사회",
       "query": "e3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 55,
@@ -639,7 +690,8 @@
       "axis": "생활·과학",
       "query": "j2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 38,
@@ -651,7 +703,8 @@
       "axis": "제도·사회",
       "query": "sys1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 57,
@@ -663,7 +716,8 @@
       "axis": "제도·사회",
       "query": "e3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 34,
@@ -675,7 +729,8 @@
       "axis": "생활·과학",
       "query": "n1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 95,
@@ -687,7 +742,8 @@
       "axis": "제도·사회",
       "query": "sys2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 42,
@@ -699,7 +755,8 @@
       "axis": "역사",
       "query": "hist1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 59,
@@ -711,7 +768,8 @@
       "axis": "경제·세금",
       "query": "i1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 62,
@@ -723,7 +781,8 @@
       "axis": "경제·세금",
       "query": "f2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 45,
@@ -735,7 +794,8 @@
       "axis": "제도·사회",
       "query": "p2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 73,
@@ -747,7 +807,8 @@
       "axis": "경제·세금",
       "query": "i1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 50,
@@ -759,7 +820,8 @@
       "axis": "경제·세금",
       "query": "i1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 82,
@@ -771,7 +833,8 @@
       "axis": "법·판례",
       "query": "m3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 75,
@@ -783,7 +846,8 @@
       "axis": "생활·과학",
       "query": "n1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 88,
@@ -795,7 +859,8 @@
       "axis": "역사",
       "query": "a2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 81,
@@ -807,7 +872,8 @@
       "axis": "경제·세금",
       "query": "i1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 90,
@@ -819,7 +885,8 @@
       "axis": "역사",
       "query": "h2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@조선야사실록tv"
     },
     {
       "rank": 91,
@@ -831,7 +898,8 @@
       "axis": "제도·사회",
       "query": "sys1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 61,
@@ -843,7 +911,8 @@
       "axis": "제도·사회",
       "query": "sys3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 76,
@@ -855,7 +924,8 @@
       "axis": "경제·세금",
       "query": "i1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 94,
@@ -867,7 +937,8 @@
       "axis": "경제·세금",
       "query": "b1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 58,
@@ -879,7 +950,8 @@
       "axis": "제도·사회",
       "query": "k2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 66,
@@ -891,7 +963,8 @@
       "axis": "법·판례",
       "query": "sys1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@justagewell"
     },
     {
       "rank": 67,
@@ -903,7 +976,8 @@
       "axis": "경제·세금",
       "query": "f2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 63,
@@ -915,7 +989,8 @@
       "axis": "경제·세금",
       "query": "f2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 99,
@@ -927,7 +1002,8 @@
       "axis": "경제·세금",
       "query": "eco1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 87,
@@ -939,7 +1015,8 @@
       "axis": "제도·사회",
       "query": "sys1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 64,
@@ -951,7 +1028,8 @@
       "axis": "경제·세금",
       "query": "%EA%B2%BD%EC%A0%9C%20%EC%A7%80%ED%91%9C%20%EC%9D%BD%EB%8A%94%20%EB%B2%95",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 65,
@@ -963,7 +1041,8 @@
       "axis": "경제·세금",
       "query": "b1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 92,
@@ -975,7 +1054,8 @@
       "axis": "제도·사회",
       "query": "k1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@세상돌아가는꼴tv"
     },
     {
       "rank": 74,
@@ -987,7 +1067,8 @@
       "axis": "경제·세금",
       "query": "i1",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 83,
@@ -999,7 +1080,8 @@
       "axis": "경제·세금",
       "query": "k2",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     },
     {
       "rank": 96,
@@ -1011,8 +1093,15 @@
       "axis": "경제·세금",
       "query": "b3",
       "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
+      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요",
+      "target_channel": "@돈이닿는곳"
     }
   ],
-  "filter_note": "2027-01-02 19:55 긴급 필터 적용: 방송사(크랩/KBS/SBS/MBC/JTBC)·뉴스·드라마(야인시대)·인물연설 키워드 제거 (얼굴 출연 추가 육안 확인 필요)"
+  "filter_note": "2027-01-02 19:55 긴급 필터 적용: 방송사(크랩/KBS/SBS/MBC/JTBC)·뉴스·드라마(야인시대)·인물연설 키워드 제거 (얼굴 출연 추가 육안 확인 필요)",
+  "channel_counts": {
+    "@조선야사실록tv": 13,
+    "@justagewell": 18,
+    "@세상돌아가는꼴tv": 22,
+    "@돈이닿는곳": 30
+  }
 }
