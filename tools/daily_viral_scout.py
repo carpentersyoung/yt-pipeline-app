@@ -8,6 +8,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import urllib.parse
 import urllib.request
 
@@ -78,15 +79,30 @@ def top_questions(api_key: str, video_id: str, limit: int = 2) -> list[str]:
     return (qs + fallback)[:limit]
 
 
-def uploaded_video_ids(api_key: str) -> set[str]:
-    """Return recent uploads from the four destination channels.
+TOPIC_STOPWORDS = {
+    "오늘", "이슈", "뉴스", "영상", "논란", "진짜", "이유", "한국", "대한민국",
+    "단독", "속보", "방송", "채널", "유튜브", "shorts", "쇼츠", "하는", "되는",
+}
+KOREAN_PARTICLE_SUFFIXES = tuple(sorted((
+    "에서", "으로", "에게", "부터", "까지", "보다", "에게서", "은", "는", "이", "가",
+    "을", "를", "과", "와", "도", "의", "로", "에", "만", "랑", "하고",
+), key=len, reverse=True))
+SUSPICIOUS_CLAIM_PATTERNS = tuple(re.compile(pattern, re.IGNORECASE) for pattern in (
+    r"부정\s*선거",
+    r"선거\s*(?:조작|부정|사기)",
+    r"(?:투표|개표)\s*(?:조작|부정)",
+    r"선관위.{0,12}(?:조작|부정|개입)",
+    r"\b(?:election|vote|voter)\s+fraud\b",
+    r"\b(?:rigged|stolen)\s+election\b",
+))
 
-    The scout ranks searchable reference videos, so this prevents a published
-    upload from re-entering the candidate buffer when YouTube search returns it.
-    If any destination channel cannot be resolved, fail closed rather than
-    refreshing a buffer that may contain an already-published upload.
-    """
+
+def uploaded_video_data(api_key: str, now_dt: dt.datetime | None = None) -> tuple[set[str], dict[str, list[str]]]:
+    """Return recent upload IDs plus same-channel titles from the last seven days."""
+    now_utc = (now_dt or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc)
+    topic_cutoff = now_utc - dt.timedelta(days=7)
     ids: set[str] = set()
+    recent_titles = {handle: [] for handle in QUERIES}
     for handle in QUERIES:
         result = yt_get("channels", {
             "part": "contentDetails",
@@ -99,10 +115,11 @@ def uploaded_video_ids(api_key: str) -> set[str]:
         uploads = (((items[0].get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads"))
         if not uploads:
             raise RuntimeError(f"Could not read uploads playlist for {handle}")
-        cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=LOOKBACK_DAYS.get(handle, 14))
+        id_cutoff = now_utc - dt.timedelta(days=LOOKBACK_DAYS.get(handle, 14))
+        scan_cutoff = min(id_cutoff, topic_cutoff)
         page_token = None
         reached_cutoff = False
-        for page_number in range(4):
+        for _ in range(4):
             params = {
                 "part": "snippet,contentDetails",
                 "playlistId": uploads,
@@ -114,21 +131,30 @@ def uploaded_video_ids(api_key: str) -> set[str]:
             page = yt_get("playlistItems", params)
             for item in page.get("items", []):
                 video_id = (item.get("contentDetails") or {}).get("videoId")
-                published_at = (item.get("snippet") or {}).get("publishedAt")
-                if video_id:
-                    if not published_at:
-                        ids.add(video_id)
-                    else:
-                        try:
-                            published = dt.datetime.fromisoformat(published_at.replace("Z", "+00:00"))
-                        except ValueError:
-                            ids.add(video_id)
-                        else:
-                            if published >= cutoff:
-                                ids.add(video_id)
-                            else:
-                                reached_cutoff = True
-                                break
+                snippet = item.get("snippet") or {}
+                published_at = snippet.get("publishedAt")
+                title = (snippet.get("title") or "").strip()
+                if not video_id:
+                    continue
+                if not published_at:
+                    ids.add(video_id)
+                    if title:
+                        recent_titles[handle].append(title)
+                    continue
+                try:
+                    published = dt.datetime.fromisoformat(published_at.replace("Z", "+00:00"))
+                except ValueError:
+                    ids.add(video_id)
+                    if title:
+                        recent_titles[handle].append(title)
+                    continue
+                if published >= id_cutoff:
+                    ids.add(video_id)
+                if published >= topic_cutoff and title:
+                    recent_titles[handle].append(title)
+                if published < scan_cutoff:
+                    reached_cutoff = True
+                    break
             if reached_cutoff:
                 break
             page_token = page.get("nextPageToken")
@@ -136,7 +162,78 @@ def uploaded_video_ids(api_key: str) -> set[str]:
                 break
         if page_token and not reached_cutoff:
             raise RuntimeError(f"Could not scan the complete recent upload window for {handle}")
-    return ids
+    return ids, recent_titles
+
+
+def topic_keywords(text: str) -> set[str]:
+    """Small title-keyword normalizer, not a semantic classifier."""
+    keywords = set()
+    for raw in re.findall(r"[a-z0-9가-힣]+", str(text or "").casefold()):
+        token = raw
+        for suffix in KOREAN_PARTICLE_SUFFIXES:
+            if token.endswith(suffix) and len(token) - len(suffix) >= 2:
+                token = token[:-len(suffix)]
+                break
+        if len(token) >= 2 and token not in TOPIC_STOPWORDS and not token.isdigit():
+            keywords.add(token)
+    return keywords
+
+
+def topic_overlaps_recent_upload(title: str, recent_titles: list[str]) -> bool:
+    """Match a same-channel recent topic by two keywords or one distinctive long keyword."""
+    current = topic_keywords(title)
+    if not current:
+        return False
+    for recent_title in recent_titles:
+        shared = current & topic_keywords(recent_title)
+        if len(shared) >= 2 or any(len(word) >= 4 for word in shared):
+            return True
+    return False
+
+
+def load_claim_suspicion_overrides(path: str | pathlib.Path = "data/claim_suspicion_overrides.json") -> set[str]:
+    """Load manually flagged IDs; these are eligibility warnings, not fact findings."""
+    source = pathlib.Path(path)
+    if not source.exists():
+        return set()
+    data = json.loads(source.read_text(encoding="utf-8"))
+    values = data.get("video_ids")
+    if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+        raise RuntimeError("Invalid claim-suspicion override file")
+    return set(values)
+
+
+def claim_suspicion_reason(row: dict, extra_text: str = "", manual_ids: set[str] | None = None) -> str | None:
+    """Flag a candidate for review by phrase only; this never verifies a claim."""
+    if row.get("video_id") in (manual_ids or set()):
+        return "manual_suspicion"
+    text = " ".join(str(row.get(field) or "") for field in (
+        "title", "description", "transcript", "transcript_text", "caption_text", "summary"
+    )) + " " + str(extra_text or "")
+    if any(pattern.search(text) for pattern in SUSPICIOUS_CLAIM_PATTERNS):
+        return "keyword_suspicion"
+    return None
+
+
+def filter_candidate_rows(
+    rows: list[dict], recent_titles: list[str], manual_ids: set[str] | None = None,
+    descriptions: dict[str, str] | None = None,
+) -> tuple[list[dict], dict[str, int]]:
+    """Exclude same-channel recent topics and suspected unsupported-claim signals."""
+    counts = {"recent_topic_overlap": 0, "suspected_unverified_claim": 0}
+    keep = []
+    descriptions = descriptions or {}
+    manual_ids = manual_ids or set()
+    for row in rows:
+        duplicate = topic_overlaps_recent_upload(row.get("title", ""), recent_titles)
+        suspect = claim_suspicion_reason(row, descriptions.get(row.get("video_id", ""), ""), manual_ids)
+        if duplicate:
+            counts["recent_topic_overlap"] += 1
+        if suspect:
+            counts["suspected_unverified_claim"] += 1
+        if not duplicate and not suspect:
+            keep.append(row)
+    return keep, counts
 
 
 def top12_buffer(channels: dict, all_ranked: list[dict]) -> list[dict]:
@@ -197,7 +294,9 @@ def main() -> int:
     now = now_dt.isoformat(timespec="seconds")
     channels = {}
     all_ranked = []
-    published_ids = uploaded_video_ids(api_key)
+    published_ids, recent_titles_by_handle = uploaded_video_data(api_key, now_dt.astimezone(dt.timezone.utc))
+    manual_suspicion_ids = load_claim_suspicion_overrides()
+    excluded_candidates = {"recent_topic_overlap": 0, "suspected_unverified_claim": 0}
     for handle, qs in QUERIES.items():
         days = LOOKBACK_DAYS.get(handle, 14)
         published_after = (now_dt - dt.timedelta(days=days)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -230,6 +329,7 @@ def main() -> int:
             "key": api_key,
         })
         rows = []
+        descriptions = {}
         for it in stats.get("items", []):
             vid = it["id"]
             if vid in published_ids:
@@ -260,7 +360,13 @@ def main() -> int:
                 "comment_to_view_ratio": c_ratio,
                 "viral_score": v_score,
             })
+            descriptions[vid] = sn.get("description") or ""
 
+        rows, filtered_counts = filter_candidate_rows(
+            rows, recent_titles_by_handle.get(handle, []), manual_suspicion_ids, descriptions
+        )
+        for key, value in filtered_counts.items():
+            excluded_candidates[key] += value
         rows.sort(key=lambda x: x["viral_score"], reverse=True)
         top_rows = rows[:25]
         for rank, row in enumerate(top_rows, 1):
@@ -287,7 +393,11 @@ def main() -> int:
             "capacity": 12,
             "daily_publish_batch": 4,
             "excluded_uploaded_video_count": len(published_ids),
+            "excluded_recent_topic_count": excluded_candidates["recent_topic_overlap"],
+            "excluded_suspected_unverified_claim_count": excluded_candidates["suspected_unverified_claim"],
             "selection": "Three highest-ranked remaining candidates per destination channel; unique global-rank backfill to 12.",
+            "topic_match_rule": "Same-channel uploads within seven days: two shared non-generic title keywords or one distinctive keyword of four or more characters.",
+            "claim_suspicion_rule": "Keyword and manual-ID suspicion flags exclude candidates from the buffer; this is not fact verification.",
         },
         "top12": top12_buffer(channels, all_ranked),
         "channels": channels,
