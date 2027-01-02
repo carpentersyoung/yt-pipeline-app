@@ -8,7 +8,7 @@
   },
   "reproducibility_rule": "AI 재현 가능 = 실사 촬영 없이 이미지·그래픽·TTS로 제작 가능한 소재",
   "count_scanned": 607,
-  "count_passed": 91,
+  "count_passed": 83,
   "axes": {
     "생활·과학": 13,
     "제도·사회": 39,
@@ -18,18 +18,6 @@
   },
   "candidates": [
     {
-      "rank": 24,
-      "title": "27년이 정말 무서워집니다...",
-      "url": "https://www.youtube.com/watch?v=_7ERzcnQDKc",
-      "video_id": "_7ERzcnQDKc",
-      "views": 720000,
-      "age_days": 2,
-      "axis": "제도·사회",
-      "query": "f2",
-      "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
-    },
-    {
       "rank": 17,
       "title": "세종은 뚱뚱했고 태종은 말랐다 | 실록으로 그려본 조선 왕 27명의 얼굴",
       "url": "https://www.youtube.com/watch?v=r6AbcUnUxw4",
@@ -38,18 +26,6 @@
       "age_days": 7,
       "axis": "역사",
       "query": "hist1",
-      "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
-    },
-    {
-      "rank": 53,
-      "title": "부동산 대출 또 조이나, 앞으로 부동산 시장에 벌어질 일들",
-      "url": "https://www.youtube.com/watch?v=jBoBik6GYQE",
-      "video_id": "jBoBik6GYQE",
-      "views": 240000,
-      "age_days": 1,
-      "axis": "경제·세금",
-      "query": "f2",
       "ai_reproducible": true,
       "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
     },
@@ -98,18 +74,6 @@
       "age_days": 6,
       "axis": "경제·세금",
       "query": "sys2",
-      "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
-    },
-    {
-      "rank": 1,
-      "title": "\"과학적으로 증명된 최고의 엉덩이운동!\" 10분 후 엉덩이 근육 생기는 운동을 정형외과 전문의가 알려드립니다.",
-      "url": "https://www.youtube.com/watch?v=ZmWBKuwAW1I",
-      "video_id": "ZmWBKuwAW1I",
-      "views": 3830000,
-      "age_days": 90,
-      "axis": "생활·과학",
-      "query": "n3",
       "ai_reproducible": true,
       "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
     },
@@ -210,30 +174,6 @@
       "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
     },
     {
-      "rank": 77,
-      "title": "계엄 설명하라는 지시에 “절대 전달하면 안 된다” 재판장이 거듭 묻자 북미국장이 한 답",
-      "url": "https://www.youtube.com/watch?v=vymQUyVVULY",
-      "video_id": "vymQUyVVULY",
-      "views": 100000,
-      "age_days": 1,
-      "axis": "법·판례",
-      "query": "%EC%A0%95%EC%B1%85%20%ED%95%B4%EC%84%A4",
-      "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
-    },
-    {
-      "rank": 78,
-      "title": "(중요) 2027년 고용보험과 실업급여, 달라지는 6가지! 직장인·재취업자·방문 요양보호사 까지 필수 시청!!",
-      "url": "https://www.youtube.com/watch?v=WnZQp5wiiRQ",
-      "video_id": "WnZQp5wiiRQ",
-      "views": 100000,
-      "age_days": 1,
-      "axis": "경제·세금",
-      "query": "sys1",
-      "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
-    },
-    {
       "rank": 36,
       "title": "겨울철 자동차 A/C 버튼, 켜둘까 꺼둘까? 알고 보면 뜻밖의 역할",
       "url": "https://www.youtube.com/watch?v=Xp6VNakH-fo",
@@ -242,18 +182,6 @@
       "age_days": 7,
       "axis": "제도·사회",
       "query": "p2",
-      "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
-    },
-    {
-      "rank": 13,
-      "title": "일본 역사상 가장 기괴하고 역겨운 사건",
-      "url": "https://www.youtube.com/watch?v=t5BgBYoW_zg",
-      "video_id": "t5BgBYoW_zg",
-      "views": 1070000,
-      "age_days": 30,
-      "axis": "제도·사회",
-      "query": "d2",
       "ai_reproducible": true,
       "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
     },
@@ -530,18 +458,6 @@
       "age_days": 90,
       "axis": "제도·사회",
       "query": "p2",
-      "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
-    },
-    {
-      "rank": 41,
-      "title": "[긴급] FOMC 금리 인상.. 그런데 시장이 놓친 '진짜 신호'는 따로 있습니다 | 김영익 교수",
-      "url": "https://www.youtube.com/watch?v=pGmnLf1-DUY",
-      "video_id": "pGmnLf1-DUY",
-      "views": 340000,
-      "age_days": 21,
-      "axis": "경제·세금",
-      "query": "eco1",
       "ai_reproducible": true,
       "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
     },
@@ -984,18 +900,6 @@
       "video_id": "p0iXbpSQcks",
       "views": 160000,
       "age_days": 60,
-      "axis": "경제·세금",
-      "query": "f2",
-      "ai_reproducible": true,
-      "note": "이미지·그래픽·TTS로 재현 가능 여부는 축 기준 1차 판정, 제작 전 소재별 재확인 필요"
-    },
-    {
-      "rank": 86,
-      "title": "주택담보대출 금리 7% 가능성까지…2027년 집값 어떻게 될까? | 경읽남과 토론합시다 | 김경민 교수 [3편]",
-      "url": "https://www.youtube.com/watch?v=VNr9sUcHKKI",
-      "video_id": "VNr9sUcHKKI",
-      "views": 87000,
-      "age_days": 28,
       "axis": "경제·세금",
       "query": "f2",
       "ai_reproducible": true,
