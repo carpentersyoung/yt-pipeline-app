@@ -30,7 +30,7 @@ window.APP_KAIZEN = {
   {
    "name": "타 채널 바이럴 포맷 분석",
    "last": "",
-   "now": "CJhXogKPmwk(34만회)",
+   "now": "짧주·슥픽 / 선택의10년뒤·512LLypVJfQ",
    "unit": "",
    "state": "반영 대기(일 21:00)"
   }
