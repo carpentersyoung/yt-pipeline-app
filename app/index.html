@@ -571,5 +571,37 @@ fetch('./data/buffer.json?v='+Date.now()).then(r=>r.json()).then(b=>{
   el.innerHTML='<strong>📦 쇼츠 배치·버퍼</strong> · 초안창고 <b>'+b.draft_bank_count+'편</b> → 검수완료 <b>'+b.approved_buffer_count+'편</b> ('+b.days_of_runway+'일치 · 일 '+b.daily_target+'편 인출) · <span style="color:#93c5fd;">'+b.fast_follower_verified_ratio+'</span>';
 }).catch(()=>{});
 </script>
+<script>
+(function liveSyncPublishedCards(){
+  fetch('https://carpentersyoung.github.io/channel-stats/live_stats.json?v='+Date.now())
+    .then(function(r){ return r.json(); })
+    .then(function(ls){
+      var card = document.getElementById('publishedLinksCard');
+      if (!card) return;
+      var shortMap = {'@조선야사실록tv':'조선','@돈이닿는곳':'돈','@세상돌아가는꼴tv':'세상','@justagewell':'살림'};
+      var all = [];
+      (ls.channels || []).forEach(function(ch){
+        var sh = shortMap[ch.handle];
+        if (!sh) return;
+        (ch.videos || []).forEach(function(v){
+          if (!v.published_at || !v.video_id) return;
+          var dt = new Date(v.published_at);
+          if (isNaN(dt.getTime())) return;
+          all.push({sh:sh, title:v.title||'', url:'https://youtube.com/shorts/'+v.video_id, ts:dt.getTime(), kst:new Date(dt.getTime()+9*3600*1000)});
+        });
+      });
+      all.sort(function(a,b){ return b.ts - a.ts; });
+      var latest = all.slice(0, 7);
+      if (!latest.length) return;
+      var mTs = ls.measured_at ? ls.measured_at.slice(5,16).replace('T',' ') : '';
+      var rows = latest.map(function(x){
+        var mmdd = String(x.kst.getUTCMonth()+1).padStart(2,'0')+'/'+String(x.kst.getUTCDate()).padStart(2,'0');
+        var safeT = x.title.replace(/</g,'&lt;');
+        return '<a href="'+x.url+'" target="_blank" rel="noopener" style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,0.05);color:#e5eef7;text-decoration:none;"><span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><span style="display:inline-block;padding:1px 6px;border-radius:5px;background:rgba(56,189,248,0.18);color:#7dd3fc;font-size:10.5px;font-weight:700;margin-right:6px;">'+mmdd+'</span><b style="color:#a7f3d0;margin-right:4px;">['+x.sh+']</b>'+safeT+'</span><span style="color:#38bdf8;white-space:nowrap;flex-shrink:0;">보기 ↗</span></a>';
+      }).join('');
+      card.innerHTML = '<h2 style="margin:0 0 8px;font-size:14px;">✅ 최근 공개 완료 (실시간 · '+mTs+' 기준)</h2><div style="display:flex;flex-direction:column;gap:7px;font-size:13px;">'+rows+'</div>';
+    }).catch(function(){});
+})();
+</script>
 </body>
 </html>

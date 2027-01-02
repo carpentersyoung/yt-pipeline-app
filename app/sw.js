@@ -1,4 +1,4 @@
-const CACHE = 'yt-pipeline-netfirst-v77';
+const CACHE = 'yt-pipeline-netfirst-v78';
 self.addEventListener('install', (e) => {
   self.skipWaiting();
 });
