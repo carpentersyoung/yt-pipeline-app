@@ -69,7 +69,7 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
   })();
   </script>
 
-  <section id="longformHub" style="display:none;padding:0;">
+  <section id="longformHub" style="padding:0;">
     <div class="card" style="padding:13px 14px;margin:6px 0 10px;border:1px solid rgba(56,189,248,0.42);background:rgba(15,23,42,0.86);">
       <h2 style="margin:0 0 8px;font-size:14px;color:#7dd3fc;">🔒 롱폼 고정 원칙 (조사 우선 · 재현 가능 필터)</h2>
       <div style="font-size:11.5px;color:#e2e8f0;line-height:1.6;">
@@ -99,20 +99,28 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
     var lSec = document.getElementById('longformHub');
     function showTop(mode){
       if(!sSec || !lSec) return;
-      document.querySelectorAll('section').forEach(function(sec){
+      document.querySelectorAll('main section').forEach(function(sec){
         if(sec.id==='board' || sec.id==='longformHub'){
-          sec.style.display = (sec.id===mode) ? '' : 'none';
-          sec.classList.toggle('on', sec.id===mode);
+          var active = (sec.id===mode);
+          sec.style.display = active ? 'block' : 'none';
+          sec.classList.toggle('on', active);
         } else {
           sec.classList.remove('on');
-          sec.style.display = 'none';
+          sec.style.display = '';
         }
       });
-      if(sBtn) sBtn.setAttribute('aria-selected', mode==='board'?'true':'false');
-      if(lBtn) lBtn.setAttribute('aria-selected', mode==='longformHub'?'true':'false');
+      document.querySelectorAll('nav .tab').forEach(function(t){
+        t.setAttribute('aria-selected', (t.getAttribute('data-tab')===mode)?'true':'false');
+      });
     }
-    if(sBtn) sBtn.addEventListener('click', function(e){ e.stopPropagation(); showTop('board'); });
-    if(lBtn) lBtn.addEventListener('click', function(e){ e.stopPropagation(); showTop('longformHub'); });
+    if(sBtn) sBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopImmediatePropagation(); showTop('board'); }, true);
+    if(lBtn) lBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopImmediatePropagation(); showTop('longformHub'); }, true);
+    document.querySelectorAll('#internalTabsWrap .tab').forEach(function(t){
+      t.addEventListener('click', function(){
+        if(lSec){ lSec.style.display='none'; lSec.classList.remove('on'); }
+        if(sSec){ sSec.style.display=''; }
+      }, true);
+    });
     fetch('../data/longform_candidates_latest.json?v='+Date.now()).then(function(r){
       if(!r.ok) throw new Error('missing');
       return r.json();
