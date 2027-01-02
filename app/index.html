@@ -65,15 +65,17 @@ body.auth-alert-active::after {
           <div id="vrMeta" style="font-size:11px;color:#94a3b8;margin-top:2px;">조회수·좋아요·댓글 비율 자동 채점 중...</div>
         </div>
         <div style="display:flex;gap:4px;">
-          <button id="vrBtnTop12" type="button" style="padding:4px 9px;font-size:11px;border-radius:7px;border:1px solid #34d399;background:rgba(16,185,129,0.22);color:#d1fae5;font-weight:700;cursor:pointer;">TOP 12</button>
-          <button id="vrBtnAll" type="button" style="padding:4px 9px;font-size:11px;border-radius:7px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.05);color:#cbd5e1;cursor:pointer;">전체</button>
+          <button id="vrBtnTop12" type="button" style="padding:4px 9px;font-size:11px;border-radius:7px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.05);color:#cbd5e1;cursor:pointer;">TOP 12</button>
+          <button id="vrBtnTop20" type="button" style="padding:4px 9px;font-size:11px;border-radius:7px;border:1px solid #34d399;background:rgba(16,185,129,0.22);color:#d1fae5;font-weight:700;cursor:pointer;">1~20위</button>
         </div>
       </div>
-      <div id="vrList" style="display:flex;flex-direction:column;gap:6px;max-height:540px;overflow-y:auto;"></div>
+      <div id="vrList" style="display:flex;flex-direction:column;gap:6px;"></div>
+      <button id="vrMoreBtn" type="button" style="display:none;width:100%;margin-top:8px;padding:8px;border-radius:9px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.12);color:#7dd3fc;font-size:12px;font-weight:700;cursor:pointer;"></button>
     </div>
     <script>
     (function(){
       var fmt = function(n){ n = Number(n)||0; if(n>=10000) return (n/10000).toFixed(1).replace(/\.0$/,'')+'만'; if(n>=1000) return (n/1000).toFixed(1).replace(/\.0$/,'')+'천'; return String(n); };
+      var fmtScore = function(s){ s = Number(s)||0; return s>=10000 ? (s/10000).toFixed(1).replace(/\.0$/,'')+'만점' : Math.round(s).toLocaleString()+'점'; };
       fetch('../data/viral_candidates_latest.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
         var all = [];
         Object.keys(d.channels||{}).forEach(function(h){ (d.channels[h]||[]).forEach(function(x){ all.push(x); }); });
@@ -82,8 +84,14 @@ body.auth-alert-active::after {
         var meta = document.getElementById('vrMeta');
         if(meta) meta.textContent = '총 '+all.length+'건 순위화 · TOP '+top12.length+' 선정 · '+(d.updated_at||'').slice(5,16).replace('T',' ');
         var list = document.getElementById('vrList');
-        var btnTop = document.getElementById('vrBtnTop12'), btnAll = document.getElementById('vrBtnAll');
-        function render(rows){
+        var moreBtn = document.getElementById('vrMoreBtn');
+        var btnTop = document.getElementById('vrBtnTop12'), btn20 = document.getElementById('vrBtnTop20');
+        var expanded = false;
+        function setTab(isTop12){
+          if(btnTop){ btnTop.style.borderColor = isTop12?'#34d399':'rgba(255,255,255,0.18)'; btnTop.style.background = isTop12?'rgba(16,185,129,0.22)':'rgba(255,255,255,0.05)'; btnTop.style.color = isTop12?'#d1fae5':'#cbd5e1'; btnTop.style.fontWeight = isTop12?'700':'400'; }
+          if(btn20){ btn20.style.borderColor = !isTop12?'#34d399':'rgba(255,255,255,0.18)'; btn20.style.background = !isTop12?'rgba(16,185,129,0.22)':'rgba(255,255,255,0.05)'; btn20.style.color = !isTop12?'#d1fae5':'#cbd5e1'; btn20.style.fontWeight = !isTop12?'700':'400'; }
+        }
+        function render(rows, showMore){
           if(!list) return;
           list.innerHTML = rows.map(function(x){
             var badge = x.status==='TOP_3_SELECTED' ? '<span style="padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(16,185,129,0.22);color:#6ee7b7;font-weight:700;">TOP 선정</span>' : '<span style="padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(255,255,255,0.08);color:#94a3b8;">후보</span>';
@@ -96,13 +104,25 @@ body.auth-alert-active::after {
                 +'<div style="font-size:10px;color:#94a3b8;margin-top:2px;">'+x.handle+' · 조회 '+fmt(x.views)+' · 좋아요 '+fmt(x.likes)+' · 댓글 '+fmt(x.comments)+' · '+((x.published_at||'').slice(5).replace('-','/'))+' '+badge+'</div>'
                 +q
               +'</div>'
-              +'<div style="font-size:11px;color:#34d399;font-weight:700;flex-shrink:0;">보기 ↗</div>'
+              +'<div style="text-align:right;flex-shrink:0;">'
+                +'<div style="font-size:11px;font-weight:800;color:#fbbf24;">'+fmtScore(x.viral_score)+'</div>'
+                +'<div style="font-size:10px;color:#34d399;font-weight:700;">보기 ↗</div>'
+              +'</div>'
             +'</a>';
           }).join('');
+          if(moreBtn){
+            if(showMore && all.length > 20){
+              moreBtn.style.display = 'block';
+              moreBtn.textContent = expanded ? '21~'+all.length+'위 접기 ▲' : '21~'+all.length+'위 더 보기 ▼ ('+(all.length-20)+'건)';
+            } else {
+              moreBtn.style.display = 'none';
+            }
+          }
         }
-        render(top12);
-        if(btnTop) btnTop.onclick = function(){ btnTop.style.borderColor='#34d399'; btnTop.style.background='rgba(16,185,129,0.22)'; btnAll.style.borderColor='rgba(255,255,255,0.18)'; btnAll.style.background='rgba(255,255,255,0.05)'; render(top12); };
-        if(btnAll) btnAll.onclick = function(){ btnAll.style.borderColor='#34d399'; btnAll.style.background='rgba(16,185,129,0.22)'; btnTop.style.borderColor='rgba(255,255,255,0.18)'; btnTop.style.background='rgba(255,255,255,0.05)'; render(all); };
+        render(all.slice(0, 20), true);
+        if(moreBtn) moreBtn.onclick = function(){ expanded = !expanded; render(expanded ? all : all.slice(0, 20), true); if(!expanded){ list.scrollIntoView({behavior:'smooth', block:'start'}); } };
+        if(btnTop) btnTop.onclick = function(){ setTab(true); expanded = false; render(top12, false); };
+        if(btn20) btn20.onclick = function(){ setTab(false); expanded = false; render(all.slice(0, 20), true); };
       }).catch(function(){ var m=document.getElementById('vrMeta'); if(m) m.textContent='순위표 불러오기 실패'; });
     })();
     </script>
