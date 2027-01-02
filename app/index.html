@@ -58,6 +58,55 @@ body.auth-alert-active::after {
       </div>
     </div>
 
+    <div id="viralRankBoard" class="card" style="padding:12px 14px;margin:0 0 10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div>
+          <h2 style="margin:0;font-size:14px;">🏆 바이럴 주제 순위표 (YouTube API v3 실측)</h2>
+          <div id="vrMeta" style="font-size:11px;color:#94a3b8;margin-top:2px;">조회수·좋아요·댓글 비율 자동 채점 중...</div>
+        </div>
+        <div style="display:flex;gap:4px;">
+          <button id="vrBtnTop12" type="button" style="padding:4px 9px;font-size:11px;border-radius:7px;border:1px solid #34d399;background:rgba(16,185,129,0.22);color:#d1fae5;font-weight:700;cursor:pointer;">TOP 12</button>
+          <button id="vrBtnAll" type="button" style="padding:4px 9px;font-size:11px;border-radius:7px;border:1px solid rgba(255,255,255,0.18);background:rgba(255,255,255,0.05);color:#cbd5e1;cursor:pointer;">전체</button>
+        </div>
+      </div>
+      <div id="vrList" style="display:flex;flex-direction:column;gap:6px;max-height:540px;overflow-y:auto;"></div>
+    </div>
+    <script>
+    (function(){
+      var fmt = function(n){ n = Number(n)||0; if(n>=10000) return (n/10000).toFixed(1).replace(/\.0$/,'')+'만'; if(n>=1000) return (n/1000).toFixed(1).replace(/\.0$/,'')+'천'; return String(n); };
+      fetch('../data/viral_candidates_latest.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
+        var all = [];
+        Object.keys(d.channels||{}).forEach(function(h){ (d.channels[h]||[]).forEach(function(x){ all.push(x); }); });
+        all.sort(function(a,b){ return (b.viral_score||0)-(a.viral_score||0); });
+        var top12 = (d.top12||[]).slice().sort(function(a,b){ return (a.global_rank||999)-(b.global_rank||999); });
+        var meta = document.getElementById('vrMeta');
+        if(meta) meta.textContent = '총 '+all.length+'건 순위화 · TOP '+top12.length+' 선정 · '+(d.updated_at||'').slice(5,16).replace('T',' ');
+        var list = document.getElementById('vrList');
+        var btnTop = document.getElementById('vrBtnTop12'), btnAll = document.getElementById('vrBtnAll');
+        function render(rows){
+          if(!list) return;
+          list.innerHTML = rows.map(function(x){
+            var badge = x.status==='TOP_3_SELECTED' ? '<span style="padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(16,185,129,0.22);color:#6ee7b7;font-weight:700;">TOP 선정</span>' : '<span style="padding:1px 6px;border-radius:99px;font-size:10px;background:rgba(255,255,255,0.08);color:#94a3b8;">후보</span>';
+            var q = (x.top_comment_questions && x.top_comment_questions[0]) ? '<div style="font-size:10px;color:#fcd34d;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">💬 '+x.top_comment_questions[0].replace(/</g,'&lt;')+'</div>' : '';
+            return '<a href="'+x.url+'" target="_blank" rel="noopener" style="display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:#e5eef7;">'
+              +'<div style="min-width:26px;text-align:center;font-size:12px;font-weight:800;color:#38bdf8;">#'+(x.global_rank||'-')+'</div>'
+              +'<img src="'+(x.thumbnail||('https://i.ytimg.com/vi/'+x.video_id+'/mqdefault.jpg'))+'" alt="" style="width:68px;height:40px;object-fit:cover;border-radius:6px;flex-shrink:0;" loading="lazy">'
+              +'<div style="min-width:0;flex:1;">'
+                +'<div style="font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'+(x.title||'').replace(/</g,'&lt;')+'</div>'
+                +'<div style="font-size:10px;color:#94a3b8;margin-top:2px;">'+x.handle+' · 조회 '+fmt(x.views)+' · 좋아요 '+fmt(x.likes)+' · 댓글 '+fmt(x.comments)+' · '+((x.published_at||'').slice(5).replace('-','/'))+' '+badge+'</div>'
+                +q
+              +'</div>'
+              +'<div style="font-size:11px;color:#34d399;font-weight:700;flex-shrink:0;">보기 ↗</div>'
+            +'</a>';
+          }).join('');
+        }
+        render(top12);
+        if(btnTop) btnTop.onclick = function(){ btnTop.style.borderColor='#34d399'; btnTop.style.background='rgba(16,185,129,0.22)'; btnAll.style.borderColor='rgba(255,255,255,0.18)'; btnAll.style.background='rgba(255,255,255,0.05)'; render(top12); };
+        if(btnAll) btnAll.onclick = function(){ btnAll.style.borderColor='#34d399'; btnAll.style.background='rgba(16,185,129,0.22)'; btnTop.style.borderColor='rgba(255,255,255,0.18)'; btnTop.style.background='rgba(255,255,255,0.05)'; render(all); };
+      }).catch(function(){ var m=document.getElementById('vrMeta'); if(m) m.textContent='순위표 불러오기 실패'; });
+    })();
+    </script>
+
     <div class="summary">
       <div class="sum-left">
         <span class="sum-pct" id="sumPct">0%</span>

@@ -1,77 +1,182 @@
 #!/usr/bin/env python3
-"""매일 04:00 KST 자동 실행: 5채널 바이럴(똑똑한 2등) 주제 후보 수집기 (API 키 0개 · 한도 0%)."""
-import datetime as dt, json, pathlib, re, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+"""매일 04:00 KST 자동 실행: YouTube Data API v3 기반 4활성 채널 바이럴 주제 순위 수집기 (~100건).
+수집 지표: thumbnail, viewCount, likeCount, commentCount, comment_to_view_ratio, viral_score, 상위 댓글 질문 1~2개.
+(@조선야사실록tv는 조선사 + 세계사 제한 없이 점수 상위 순번대로 수집; @따라하며배우는AI는 PAUSE.)
+"""
+import datetime as dt
+import json
+import os
+import pathlib
+import urllib.parse
+import urllib.request
 
 QUERIES = {
     "@돈이닿는곳": [
-        "테슬라 주가 일론머스크",
-        "엔비디아 AI 반도체 투자",
-        "환율 금리 미국주식",
-        "지원금 연금 세금 개정 100만원",
+        "주식 돈 경제 충격",
+        "테슬라 엔비디아 금리 연금",
+        "부자 습관 월급 재테크",
     ],
     "@세상돌아가는꼴tv": [
-        "논란 화제 반전 미담",
-        "기업 기부 총회 이슈",
+        "논란 반전 실화 이슈",
+        "재판 기업 사회 뉴스",
+        "사건 충격 진실",
     ],
     "@justagewell": [
-        "정리 수납 미니멀리즘 습관",
+        "50대 60대 노후 습관 건강",
+        "살림 정리 물건 버리기",
+        "인간관계 나이들면",
     ],
     "@조선야사실록tv": [
-        "조선왕조실록 야사 인물",
-    ],
-    "@따라하며배우는AI": [
-        "AI 에이전트 자동화 활용",
+        "조선왕조실록 충격 야사",
+        "세계사 기이한 실화 미스터리",
+        "역사 충격 사건",
     ],
 }
 
-def fetch_rss(query: str, limit: int = 3):
-    url = (
-        "https://news.google.com/rss/search?q="
-        + urllib.parse.quote(query)
-        + "&hl=ko&gl=KR&ceid=KR:ko"
-    )
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            xml_data = r.read()
-        root = ET.fromstring(xml_data)
-    except Exception as e:
-        return []
-    out = []
-    for item in root.findall("./channel/item")[:limit]:
-        title = (item.findtext("title") or "").strip()
-        title = re.sub(r"\s*-\s*[^-]+$", "", title).strip()
-        link = (item.findtext("link") or "").strip()
-        pub = (item.findtext("pubDate") or "").strip()
-        if title:
-            out.append({"query": query, "title": title, "url": link, "published": pub})
-    return out
+YT_BASE = "https://www.googleapis.com/youtube/v3"
 
-def main():
+
+def yt_get(path: str, params: dict) -> dict:
+    url = f"{YT_BASE}/{path}?{urllib.parse.urlencode(params)}"
+    req = urllib.request.Request(url, headers={"User-Agent": "yt-daily-viral-scout/2.1"})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read().decode("utf-8"))
+
+
+def top_questions(api_key: str, video_id: str, limit: int = 2) -> list[str]:
+    try:
+        d = yt_get("commentThreads", {
+            "part": "snippet",
+            "videoId": video_id,
+            "order": "relevance",
+            "maxResults": 10,
+            "textFormat": "plainText",
+            "key": api_key,
+        })
+    except Exception:
+        return []
+    qs, fallback = [], []
+    for it in d.get("items", []):
+        txt = ((it.get("snippet", {}).get("topLevelComment", {}).get("snippet", {}) or {}).get("textDisplay") or "").strip()
+        txt = " ".join(txt.split())[:140]
+        if not txt:
+            continue
+        if "?" in txt or any(k in txt for k in ("왜", "어떻게", "진짜", "언제", "얼마", "누구")):
+            qs.append(txt)
+        else:
+            fallback.append(txt)
+        if len(qs) >= limit:
+            break
+    return (qs + fallback)[:limit]
+
+
+def score_video(views: int, likes: int, comments: int) -> float:
+    if views <= 0:
+        return 0.0
+    comment_ratio = comments / views
+    like_ratio = likes / views
+    return round(views * (1.0 + like_ratio * 10.0 + comment_ratio * 40.0), 1)
+
+
+def main() -> int:
+    api_key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    if not api_key:
+        raise RuntimeError("Missing YOUTUBE_API_KEY environment variable")
+
     kst = dt.timezone(dt.timedelta(hours=9))
-    now = dt.datetime.now(kst).isoformat(timespec="seconds")
+    now_dt = dt.datetime.now(kst)
+    now = now_dt.isoformat(timespec="seconds")
+    published_after = (now_dt - dt.timedelta(days=30)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
     channels = {}
-    total = 0
+    all_ranked = []
     for handle, qs in QUERIES.items():
-        items = []
-        seen = set()
+        video_ids, seen = [], set()
         for q in qs:
-            for row in fetch_rss(q, limit=3):
-                if row["title"] not in seen:
-                    seen.add(row["title"])
-                    items.append(row)
-        channels[handle] = items[:8]
-        total += len(channels[handle])
+            res = yt_get("search", {
+                "part": "snippet",
+                "q": q,
+                "type": "video",
+                "order": "viewCount",
+                "publishedAfter": published_after,
+                "regionCode": "KR",
+                "relevanceLanguage": "ko",
+                "maxResults": 12,
+                "key": api_key,
+            })
+            for it in res.get("items", []):
+                vid = (it.get("id") or {}).get("videoId")
+                if vid and vid not in seen:
+                    seen.add(vid)
+                    video_ids.append(vid)
+
+        if not video_ids:
+            channels[handle] = []
+            continue
+
+        stats = yt_get("videos", {
+            "part": "snippet,statistics,contentDetails",
+            "id": ",".join(video_ids[:30]),
+            "key": api_key,
+        })
+        rows = []
+        for it in stats.get("items", []):
+            vid = it["id"]
+            sn = it.get("snippet") or {}
+            st = it.get("statistics") or {}
+            thumbs = sn.get("thumbnails") or {}
+            thumb_url = (thumbs.get("medium") or thumbs.get("high") or thumbs.get("default") or {}).get("url") or f"https://i.ytimg.com/vi/{vid}/mqdefault.jpg"
+            views = int(st.get("viewCount") or 0)
+            likes = int(st.get("likeCount") or 0)
+            comments = int(st.get("commentCount") or 0)
+            c_ratio = round(comments / views, 5) if views > 0 else 0.0
+            rows.append({
+                "handle": handle,
+                "video_id": vid,
+                "url": f"https://youtu.be/{vid}",
+                "thumbnail": thumb_url,
+                "title": sn.get("title", ""),
+                "channel_title": sn.get("channelTitle", ""),
+                "published_at": (sn.get("publishedAt") or "")[:10],
+                "duration": (it.get("contentDetails") or {}).get("duration", ""),
+                "views": views,
+                "likes": likes,
+                "comments": comments,
+                "comment_to_view_ratio": c_ratio,
+                "viral_score": score_video(views, likes, comments),
+            })
+
+        rows.sort(key=lambda x: x["viral_score"], reverse=True)
+        top_rows = rows[:25]
+        for rank, row in enumerate(top_rows, 1):
+            row["channel_rank"] = rank
+            if rank <= 3:
+                row["top_comment_questions"] = top_questions(api_key, row["video_id"], limit=2)
+                row["status"] = "TOP_3_SELECTED"
+            else:
+                row["status"] = "RANKED"
+            all_ranked.append(row)
+        channels[handle] = top_rows
+
+    all_ranked.sort(key=lambda x: x["viral_score"], reverse=True)
+    for g_rank, row in enumerate(all_ranked, 1):
+        row["global_rank"] = g_rank
+
     payload = {
         "updated_at": now,
-        "source": "Google News KR RSS (GitHub Actions daily cron 04:00 KST)",
-        "total_candidates": total,
+        "source": "YouTube Data API v3 (views + likes + comments + top comment questions · Joseon+World history enabled)",
+        "ranking_formula": "views * (1 + 10*like_ratio + 40*comment_ratio)",
+        "note": "saveCount is private in YouTube Data API v3; commentCount/viewCount ratio + top comment questions used.",
+        "total_candidates": len(all_ranked),
+        "top12": [r for h in QUERIES for r in channels.get(h, [])[:3]],
         "channels": channels,
     }
     out = pathlib.Path("data/viral_candidates_latest.json")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"OK: wrote {total} candidates to {out} at {now}")
+    print(f"OK: wrote {len(all_ranked)} ranked YouTube candidates (TOP 12 selected) to {out} at {now}")
+    return 0
+
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
