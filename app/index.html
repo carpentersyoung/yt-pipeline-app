@@ -44,7 +44,8 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
   </header>
 
   <nav><div class="tabs" role="tablist" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-    <button class="tab" role="tab" data-tab="board" aria-selected="true" aria-label="공정 보드"><span class="tn">①</span>보드</button>
+    <button id="topTabShorts" class="tab" role="tab" data-tab="board" aria-selected="true" aria-label="쇼츠 보드" style="font-weight:800;padding:7px 14px;">📱 쇼츠</button>
+    <button id="topTabLongform" class="tab" role="tab" data-tab="longformHub" aria-selected="false" aria-label="롱폼 보드" style="font-weight:800;padding:7px 14px;">🎬 롱폼</button>
     <button id="toggleInternalTabs" type="button" style="margin-left:auto;padding:5px 10px;border-radius:99px;border:1px solid rgba(255,255,255,0.16);background:rgba(255,255,255,0.04);color:#94a3b8;font-size:11px;cursor:pointer;">⚙ 내부용 보기</button>
     <div id="internalTabsWrap" style="display:none;width:100%;gap:5px;flex-wrap:wrap;margin-top:4px;">
       <button class="tab" role="tab" data-tab="cuts" aria-selected="false" aria-label="컷 보기"><span class="tn">②</span>컷</button>
@@ -65,6 +66,83 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
         btn.textContent = open ? '⚙ 내부용 보기' : '⚙ 내부용 접기';
       };
     }
+  })();
+  </script>
+
+  <section id="longformHub" style="display:none;padding:0;">
+    <div class="card" style="padding:13px 14px;margin:6px 0 10px;border:1px solid rgba(56,189,248,0.42);background:rgba(15,23,42,0.86);">
+      <h2 style="margin:0 0 8px;font-size:14px;color:#7dd3fc;">🔒 롱폼 고정 원칙 (조사 우선 · 재현 가능 필터)</h2>
+      <div style="font-size:11.5px;color:#e2e8f0;line-height:1.6;">
+        · <b>순서:</b> 임의 제작 금지 → <b>AI 재현 가능 100건 스캔</b> → 상위 3~5편 해부 → <b>1개 고정 포맷 + 샘플</b> 제안 → 대표님 <b>Go/No-Go</b><br>
+        · <b>✅ 포함 (3유형):</b> ① AI 그림/애니 스토리형 (<code>CJhXogKPmwk</code>) · ② 자료·표·기사 캡처 해설형 · ③ 자체 검증 쇼츠 9~10편 합본형 (오프닝·브릿지·16:9·요약 필수)<br>
+        · <b>❌ 제외:</b> 실화 현장 촬영 영상 · TV/방송 뉴스 클립 재편집 · 인물 인터뷰/토크쇼 중심<br>
+        · <b>비주얼 배합:</b> 10분 기준 <b>핵심 15~20컷</b>만 AI 그림/애니/짧은 영상 + 나머지는 실사·캡처·모션 (<code>scene_map.json</code>)
+      </div>
+    </div>
+    <div class="card" style="padding:13px 14px;margin:0 0 10px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <h2 style="margin:0;font-size:14px;">🏆 롱폼 후보 순위 (8~20분 · 100점 환산)</h2>
+        <span id="lfMeta" style="font-size:10px;color:#94a3b8;">확인 중…</span>
+      </div>
+      <div id="lfFormula" style="margin:0 0 8px;padding:8px 10px;border-radius:8px;background:rgba(15,23,42,0.72);border:1px solid rgba(56,189,248,0.28);font-size:11px;color:#cbd5e1;line-height:1.5;">
+        <b>산식:</b> 쇼츠와 동일 <code>[조회수 ÷ (경과일)^0.7] × (1 + 10×좋아요비율 + 40×댓글비율)</code> → 목록 내 <b>100점 환산</b><br>
+        <b>필터:</b> 8분(480초) 이상(중간광고 기준) · 돈·세상 14일 / 살림·역사 30일 · <b>AI 재현 가능 3유형만</b>
+      </div>
+      <div id="lfList" style="display:flex;flex-direction:column;gap:7px;"></div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    var sBtn = document.getElementById('topTabShorts');
+    var lBtn = document.getElementById('topTabLongform');
+    var sSec = document.getElementById('board');
+    var lSec = document.getElementById('longformHub');
+    function showTop(mode){
+      if(!sSec || !lSec) return;
+      document.querySelectorAll('section').forEach(function(sec){
+        if(sec.id==='board' || sec.id==='longformHub'){
+          sec.style.display = (sec.id===mode) ? '' : 'none';
+          sec.classList.toggle('on', sec.id===mode);
+        } else {
+          sec.classList.remove('on');
+          sec.style.display = 'none';
+        }
+      });
+      if(sBtn) sBtn.setAttribute('aria-selected', mode==='board'?'true':'false');
+      if(lBtn) lBtn.setAttribute('aria-selected', mode==='longformHub'?'true':'false');
+    }
+    if(sBtn) sBtn.addEventListener('click', function(e){ e.stopPropagation(); showTop('board'); });
+    if(lBtn) lBtn.addEventListener('click', function(e){ e.stopPropagation(); showTop('longformHub'); });
+    fetch('../data/longform_candidates_latest.json?v='+Date.now()).then(function(r){
+      if(!r.ok) throw new Error('missing');
+      return r.json();
+    }).then(function(d){
+      var rows = Array.isArray(d.top12) ? d.top12 : [];
+      var all = [];
+      Object.keys(d.channels||{}).forEach(function(h){ (d.channels[h]||[]).forEach(function(x){ all.push(x); }); });
+      if(!all.length) all = rows;
+      all.sort(function(a,b){ return (b.viral_score||0)-(a.viral_score||0); });
+      var meta = document.getElementById('lfMeta');
+      if(meta) meta.textContent = all.length+'건 · '+(d.updated_at||'').slice(5,16).replace('T',' ');
+      var list = document.getElementById('lfList');
+      if(!list) return;
+      if(!all.length){ list.innerHTML = '<div style="font-size:12px;color:#94a3b8;padding:12px 0;">AI 재현 가능 롱폼 후보 수집 대기 중입니다.</div>'; return; }
+      var maxS = Math.max.apply(null, all.map(function(v){ return Number(v.viral_score)||0; })) || 1;
+      list.innerHTML = all.slice(0,20).map(function(x,i){
+        var s100 = Math.round(((Number(x.viral_score)||0)/maxS)*100);
+        return '<a href="'+x.url+'" target="_blank" rel="noopener" style="display:flex;gap:8px;align-items:center;padding:7px 8px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);text-decoration:none;color:#e5eef7;">'
+          +'<div style="min-width:26px;text-align:center;font-size:12px;font-weight:800;color:#38bdf8;">#'+(i+1)+'</div>'
+          +'<img src="'+(x.thumbnail||('https://i.ytimg.com/vi/'+x.video_id+'/mqdefault.jpg'))+'" style="width:68px;height:40px;object-fit:cover;border-radius:6px;flex-shrink:0;" loading="lazy">'
+          +'<div style="min-width:0;flex:1;"><div style="font-size:12px;font-weight:600;line-height:1.3;">'+(x.title||'').replace(/</g,'&lt;')+'</div><div style="font-size:10px;color:#94a3b8;margin-top:2px;">'+(x.format_type||'AI 재현 가능')+' · '+((x.published_at||'').slice(5).replace('-','/'))+'</div></div>'
+          +'<div style="text-align:right;flex-shrink:0;"><div style="font-size:13px;font-weight:900;color:#fbbf24;">'+s100+'점</div><div style="font-size:10px;color:#34d399;font-weight:700;">보기 ↗</div></div>'
+        +'</a>';
+      }).join('');
+    }).catch(function(){
+      var meta = document.getElementById('lfMeta');
+      if(meta) meta.textContent = '조사 대기 (지시 b61496f)';
+      var list = document.getElementById('lfList');
+      if(list) list.innerHTML = '<div style="padding:14px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px dashed rgba(148,163,184,0.35);font-size:12px;color:#cbd5e1;line-height:1.55;">📡 <b>AI 재현 가능 롱폼 100건 스캔 지시(<code>b61496f</code>) 등록 완료!</b><br><span style="color:#94a3b8;">수집 결과가 <code>data/longform_candidates_latest.json</code>에 올라오면 이 탭에 자동으로 <b>1~20위 · 100점 환산</b> 표가 뜹니다.</span></div>';
+    });
   })();
   </script>
 
