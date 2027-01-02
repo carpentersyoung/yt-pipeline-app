@@ -69,7 +69,7 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
   })();
   </script>
 
-  <section id="longformHub" style="padding:0;">
+  <section id="longformHub" style="padding:0;display:none;">
     <div class="card" style="padding:13px 14px;margin:6px 0 10px;border:1px solid rgba(56,189,248,0.42);background:rgba(15,23,42,0.86);">
       <h2 style="margin:0 0 8px;font-size:14px;color:#7dd3fc;">🔒 롱폼 고정 원칙 (조사 우선 · 재현 가능 필터)</h2>
       <div style="font-size:11.5px;color:#e2e8f0;line-height:1.6;">
@@ -93,13 +93,11 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
   </section>
   <script>
   (function(){
-    var sBtn = document.getElementById('topTabShorts');
-    var lBtn = document.getElementById('topTabLongform');
-    var sSec = document.getElementById('board');
-    var lSec = document.getElementById('longformHub');
     function showTop(mode){
+      var sSec = document.getElementById('board');
+      var lSec = document.getElementById('longformHub');
       if(!sSec || !lSec) return;
-      document.querySelectorAll('main section').forEach(function(sec){
+      document.querySelectorAll('section').forEach(function(sec){
         if(sec.id==='board' || sec.id==='longformHub'){
           var active = (sec.id===mode);
           sec.style.display = active ? 'block' : 'none';
@@ -113,10 +111,14 @@ header h1 { font-size: 19px !important; margin-bottom: 2px !important; }
         t.setAttribute('aria-selected', (t.getAttribute('data-tab')===mode)?'true':'false');
       });
     }
+    var sBtn = document.getElementById('topTabShorts');
+    var lBtn = document.getElementById('topTabLongform');
     if(sBtn) sBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopImmediatePropagation(); showTop('board'); }, true);
     if(lBtn) lBtn.addEventListener('click', function(e){ e.preventDefault(); e.stopImmediatePropagation(); showTop('longformHub'); }, true);
     document.querySelectorAll('#internalTabsWrap .tab').forEach(function(t){
       t.addEventListener('click', function(){
+        var lSec = document.getElementById('longformHub');
+        var sSec = document.getElementById('board');
         if(lSec){ lSec.style.display='none'; lSec.classList.remove('on'); }
         if(sSec){ sSec.style.display=''; }
       }, true);
