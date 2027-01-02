@@ -77,12 +77,19 @@ def top_questions(api_key: str, video_id: str, limit: int = 2) -> list[str]:
     return (qs + fallback)[:limit]
 
 
-def score_video(views: int, likes: int, comments: int) -> float:
+def score_video(views: int, likes: int, comments: int, published_at_iso: str, now_dt: dt.datetime) -> tuple[float, float]:
     if views <= 0:
-        return 0.0
+        return 0.0, 1.0
+    age_days = 1.0
+    try:
+        pub = dt.datetime.fromisoformat(published_at_iso.replace("Z", "+00:00"))
+        age_days = max((now_dt.astimezone(dt.timezone.utc) - pub).total_seconds() / 86400.0, 0.5)
+    except Exception:
+        age_days = 1.0
+    velocity = views / (max(age_days, 1.0) ** 0.7)
     comment_ratio = comments / views
     like_ratio = likes / views
-    return round(views * (1.0 + like_ratio * 10.0 + comment_ratio * 40.0), 1)
+    return round(velocity * (1.0 + like_ratio * 10.0 + comment_ratio * 40.0), 1), round(age_days, 1)
 
 
 def main() -> int:
@@ -137,6 +144,8 @@ def main() -> int:
             likes = int(st.get("likeCount") or 0)
             comments = int(st.get("commentCount") or 0)
             c_ratio = round(comments / views, 5) if views > 0 else 0.0
+            pub_iso = sn.get("publishedAt") or ""
+            v_score, age_days = score_video(views, likes, comments, pub_iso, now_dt)
             rows.append({
                 "handle": handle,
                 "video_id": vid,
@@ -144,13 +153,14 @@ def main() -> int:
                 "thumbnail": thumb_url,
                 "title": sn.get("title", ""),
                 "channel_title": sn.get("channelTitle", ""),
-                "published_at": (sn.get("publishedAt") or "")[:10],
+                "published_at": pub_iso[:10],
+                "age_days": age_days,
                 "duration": (it.get("contentDetails") or {}).get("duration", ""),
                 "views": views,
                 "likes": likes,
                 "comments": comments,
                 "comment_to_view_ratio": c_ratio,
-                "viral_score": score_video(views, likes, comments),
+                "viral_score": v_score,
             })
 
         rows.sort(key=lambda x: x["viral_score"], reverse=True)
@@ -172,7 +182,7 @@ def main() -> int:
     payload = {
         "updated_at": now,
         "source": "YouTube Data API v3 (views + likes + comments + top comment questions · Joseon+World history enabled)",
-        "ranking_formula": "views * (1 + 10*like_ratio + 40*comment_ratio)",
+        "ranking_formula": "(views / max(age_days, 1)^0.7) * (1 + 10*like_ratio + 40*comment_ratio)",
         "note": "saveCount is private in YouTube Data API v3; commentCount/viewCount ratio + top comment questions used.",
         "total_candidates": len(all_ranked),
         "top12": [r for h in QUERIES for r in channels.get(h, [])[:3]],
