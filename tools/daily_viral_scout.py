@@ -33,6 +33,13 @@ QUERIES = {
     ],
 }
 
+LOOKBACK_DAYS = {
+    "@돈이닿는곳": 7,
+    "@세상돌아가는꼴tv": 7,
+    "@justagewell": 14,
+    "@조선야사실록tv": 14,
+}
+
 YT_BASE = "https://www.googleapis.com/youtube/v3"
 
 
@@ -86,11 +93,11 @@ def main() -> int:
     kst = dt.timezone(dt.timedelta(hours=9))
     now_dt = dt.datetime.now(kst)
     now = now_dt.isoformat(timespec="seconds")
-    published_after = (now_dt - dt.timedelta(days=30)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
     channels = {}
     all_ranked = []
     for handle, qs in QUERIES.items():
+        days = LOOKBACK_DAYS.get(handle, 14)
+        published_after = (now_dt - dt.timedelta(days=days)).astimezone(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
         video_ids, seen = [], set()
         for q in qs:
             res = yt_get("search", {
