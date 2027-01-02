@@ -1,6 +1,7 @@
 /* 자동 생성 — data/kaizen.json 을 고치고 tools/build_kaizen.py 를 돌린다. */
 window.APP_KAIZEN = {
  "longformVisualMix": "[롱폼 고정] 조사 우선(실화/방송 클립 제외) · AI 재현 가능 3유형만 스캔 · 핵심 15~20컷 AI그림/애니/짧은영상 + 나머지 실사/캡처/모션 배합(CJhXogKPmwk 기준) · AI 팀이 포맷 1개+샘플 제안 후 대표 Go/No-Go",
+ "antiStall3Fixes": "[재발방지 3대 고정] ① 승인진위=GitHub directives.json 단일 ② 활성 4채널 쇼츠·티스토리=몽실이 PASS 즉시 자동발행(대기 제거) ③ P0/발행 30분 정체 시 ntfy 경보",
  "note": "자가발전 주기 — 매일 04:00엔 주제·제목·조회수 비율만 수집하고, 주 1회(일 21:00) 상위 3편만 직접 포맷 해부(첫 3초·컷·실사/AI 배합)해 4대 객관 지표 근거로 1~2개만 규칙 승격한다.",
  "week_of": "2026-12-30",
  "routine": "일요일 21:00 주간 회고",
